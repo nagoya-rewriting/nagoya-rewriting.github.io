@@ -1,0 +1,12 @@
+(COMMENT
+  This is obtained from zip.trs by transforming zip into tail
+  recusion. 
+)
+(VAR x xs y ys k z)
+(RULES
+  zip(xs,ys) -> zip_tail(xs,ys,id)
+  zip_tail(nil,nil,k) -> eval(k,nil)
+  zip_tail(cons(x,xs),cons(y,ys),k) -> zip_tail(xs,ys,cont(k,x,y))
+  eval(id,x) -> x
+  eval(cont(k,x,y),z) -> eval(k,cons(tuple2(x,y),z))
+)

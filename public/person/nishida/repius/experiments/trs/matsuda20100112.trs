@@ -1,0 +1,9 @@
+(VAR l r)
+(RULES
+ f( Leaf )        -> Tip(0)
+ f( Node(0,l,r) ) -> Fork( f(l), f(r) )
+ f( Node(1,l,r) ) -> Fork( f(l), g(r) )
+ g( Leaf )        -> Tip(1)
+ g( Node(0,l,r) ) -> Fork( g(l), f(r) )
+ g( Node(1,l,r) ) -> Fork( g(l), g(r) )
+)

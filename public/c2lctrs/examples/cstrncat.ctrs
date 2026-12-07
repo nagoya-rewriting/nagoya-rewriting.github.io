@@ -1,0 +1,72 @@
+THEORY arrays
+LOGIC  QF_INTARRAY
+SOLVER arrsolver
+
+SIGNATURE
+  cstrncat: IntArray * IntArray * Int => result_1;
+  error_1: result_1;
+  u_1: IntArray * IntArray * Int * Int => result_1;
+  u_2: IntArray * IntArray * Int * Int * Int => result_1;
+  u_3: IntArray * IntArray * Int * Int * Int => result_1;
+  u_4: IntArray * IntArray * Int * Int * Int => result_1;
+  u_5: IntArray * IntArray * Int * Int * Int => result_1;
+  u_6: IntArray * IntArray * Int * Int * Int => result_1;
+  u_7: IntArray * IntArray * Int * Int * Int => result_1;
+  u_8: IntArray * IntArray * Int * Int * Int => result_1;
+  u_9: IntArray * IntArray * Int * Int * Int => result_1;
+  u_10: IntArray * IntArray * Int * Int * Int => result_1;
+  u_11: IntArray * IntArray * Int * Int * Int => result_1;
+  u_12: IntArray * IntArray * Int * Int * Int => result_1;
+  u_13: IntArray * IntArray * Int * Int * Int => result_1;
+  u_14: IntArray * IntArray * Int * Int * Int => result_1;
+  u_15: IntArray * IntArray * Int * Int * Int => result_1;
+  u_16: IntArray * IntArray * Int => result_1;
+  u_17: IntArray * IntArray * Int => result_1;
+  return_1: IntArray * IntArray => result_1;
+  main: Int * Int * Int * IntArray * IntArray => result_2;
+  error_2: result_2;
+  return_2: IntArray * IntArray * Int => result_2;
+  u_18: Int * Int * Int * IntArray * IntArray => result_2;
+  u_19: Int * Int * Int * IntArray * IntArray => result_2;
+  u_20: Int * Int * Int * IntArray * IntArray * result_1 => result_2;
+  u_21: Int * Int * Int * IntArray * IntArray => result_2;
+
+RULES
+  cstrncat(dst_1, src_1, n_1) -> u_1(dst_1, src_1, n_1, 0)  [(n_1 # 0)];
+  u_1(dst_1, src_1, n_1, d_3) -> u_2(dst_1, src_1, n_1, d_3, 0);
+  u_2(dst_1, src_1, n_1, d_3, s_3) -> u_3(dst_1, src_1, n_1, d_3, s_3);
+  u_3(dst_1, src_1, n_1, d_3, s_3) -> error_1  [(0 > d_3 \/ d_3 >= size(dst_1))];
+  u_3(dst_1, src_1, n_1, d_3, s_3) -> u_4(dst_1, src_1, n_1, (d_3 + 1), s_3)  [((select(dst_1, d_3) # 0) /\ (0 <= d_3 < size(dst_1)))];
+  u_4(dst_1, src_1, n_1, d_3, s_3) -> u_3(dst_1, src_1, n_1, d_3, s_3);
+  u_3(dst_1, src_1, n_1, d_3, s_3) -> u_5(dst_1, src_1, n_1, d_3, s_3)  [((select(dst_1, d_3) = 0) /\ (0 <= d_3 < size(dst_1)))];
+  u_5(dst_1, src_1, n_1, d_3, s_3) -> u_6(store(dst_1, d_3, select(src_1, s_3)), src_1, n_1, d_3, s_3)  [((0 <= s_3 < size(src_1)) /\ (0 <= d_3 < size(dst_1)))];
+  u_5(dst_1, src_1, n_1, d_3, s_3) -> error_1  [((0 > s_3 \/ s_3 >= size(src_1)) \/ (0 > d_3 \/ d_3 >= size(dst_1)))];
+  u_6(dst_1, src_1, n_1, d_3, s_3) -> u_7(dst_1, src_1, n_1, d_3, (s_3 + 1));
+  u_7(dst_1, src_1, n_1, d_3, s_3) -> error_1  [(0 > s_3 \/ s_3 >= size(src_1))];
+  u_7(dst_1, src_1, n_1, d_3, s_3) -> u_8(dst_1, src_1, n_1, d_3, s_3)  [((select(src_1, s_3) # 0) /\ (0 <= s_3 < size(src_1)))];
+  u_8(dst_1, src_1, n_1, d_3, s_3) -> u_9(dst_1, src_1, n_1, (d_3 + 1), s_3);
+  u_9(dst_1, src_1, n_1, d_3, s_3) -> u_10(dst_1, src_1, (n_1 - 1), d_3, s_3);
+  u_10(dst_1, src_1, n_1, d_3, s_3) -> u_11(dst_1, src_1, n_1, d_3, s_3);
+  u_7(dst_1, src_1, n_1, d_3, s_3) -> u_12(dst_1, src_1, n_1, d_3, s_3)  [((select(src_1, s_3) = 0) /\ (0 <= s_3 < size(src_1)))];
+  u_12(dst_1, src_1, n_1, d_3, s_3) -> u_13(dst_1, src_1, n_1, d_3, s_3);
+  u_11(dst_1, src_1, n_1, d_3, s_3) -> u_14(dst_1, src_1, n_1, d_3, s_3);
+  u_14(dst_1, src_1, n_1, d_3, s_3) -> u_5(dst_1, src_1, n_1, d_3, s_3)  [(n_1 # 0)];
+  u_14(dst_1, src_1, n_1, d_3, s_3) -> u_13(dst_1, src_1, n_1, d_3, s_3)  [(n_1 = 0)];
+  u_13(dst_1, src_1, n_1, d_3, s_3) -> u_15(store(dst_1, d_3, 0), src_1, n_1, d_3, s_3)  [(0 <= d_3 < size(dst_1))];
+  u_13(dst_1, src_1, n_1, d_3, s_3) -> error_1  [(0 > d_3 \/ d_3 >= size(dst_1))];
+  u_15(dst_1, src_1, n_1, d_3, s_3) -> u_16(dst_1, src_1, n_1);
+  u_16(dst_1, src_1, n_1) -> u_17(dst_1, src_1, n_1);
+  cstrncat(dst_1, src_1, n_1) -> u_17(dst_1, src_1, n_1)  [(n_1 = 0)];
+  u_17(dst_1, src_1, n_1) -> return_1(dst_1, src_1);
+  main(length1_1, length2_1, n_1, a_1, b_1) -> return_2(a_1, b_1, 0)  [((length1_1 < n_1) \/ ((length1_1 - n_1) < length2_1))];
+  main(length1_1, length2_1, n_1, a_1, b_1) -> u_18(length1_1, length2_1, n_1, store(a_1, ((length1_1 - n_1) - 1), 0), b_1)  [(((length1_1 >= n_1) /\ ((length1_1 - n_1) >= length2_1)) /\ (0 <= ((length1_1 - n_1) - 1) < size(a_1)))];
+  main(length1_1, length2_1, n_1, a_1, b_1) -> error_2  [(((length1_1 >= n_1) /\ ((length1_1 - n_1) >= length2_1)) /\ (0 > ((length1_1 - n_1) - 1) \/ ((length1_1 - n_1) - 1) >= size(a_1)))];
+  u_18(length1_1, length2_1, n_1, a_1, b_1) -> u_19(length1_1, length2_1, n_1, a_1, store(b_1, (length2_1 - 1), 0))  [(0 <= (length2_1 - 1) < size(b_1))];
+  u_18(length1_1, length2_1, n_1, a_1, b_1) -> error_2  [(0 > (length2_1 - 1) \/ (length2_1 - 1) >= size(b_1))];
+  u_19(length1_1, length2_1, n_1, a_1, b_1) -> u_20(length1_1, length2_1, n_1, a_1, b_1, cstrncat(a_1, b_1, n_1));
+  u_20(length1_1, length2_1, n_1, a_1, b_1, error_1) -> error_2;
+  u_20(length1_1, length2_1, n_1, a_1, b_1, return_1(w_2, w_3)) -> u_21(length1_1, length2_1, n_1, w_2, w_3);
+  u_21(length1_1, length2_1, n_1, a_1, b_1) -> return_2(a_1, b_1, 0);
+
+QUERY print-simplification [cstrncat main]
+

@@ -1,0 +1,11 @@
+(COMMENT
+  This is obtained by applying LRinv to treepaths.trs.
+)
+(VAR x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x y)
+(RULES
+  inv-treepaths(cons(x1,x2)) -> g0(leaf,x1,x2)
+  g0(x0,nil,nil) -> x0
+  g0(x0,cons(0,x4),cons(x5,x6)) -> g0(x7,x8,x9) | g8(leaf,x5,x6,x4,x0) -> tp3(x7,x8,x9)
+  g8(x0,cons(1,x3),x2,x3,x4) -> tp3(bin(x4,x0),x3,x2)
+  g8(x0,cons(0,x6),cons(x7,x8),x3,x4) -> g8(x9,x10,x11,x3,x4) | g8(leaf,x7,x8,x6,x0) -> tp3(x9,x10,x11)
+)

@@ -1,0 +1,30 @@
+THEORY ints;
+LOGIC QF_LIA;
+SOLVER internal;
+
+SIGNATURE
+  sum: Int => result_sum;
+  u_1: Int * Int => result_sum;
+  u_2: Int * Int * Int => result_sum;
+  u_3: Int * Int * Int => result_sum;
+  u_4: Int * Int * Int => result_sum;
+  u_5: Int * Int * Int => result_sum;
+  u_6: Int * Int * Int => result_sum;
+  u_7: Int * Int => result_sum;
+  ret_sum: Int => result_sum;
+  !INTEGER;
+
+RULES
+  sum(x_1) -> u_1(x_1, 0);
+  u_1(x_1, z_2) -> u_2(x_1, z_2, 1);
+  u_2(x_1, z_2, i_3) -> u_3(x_1, (z_2 + i_3), i_3)  [(i_3 <= x_1)];
+  u_3(x_1, z_2, i_3) -> u_4(x_1, z_2, i_3);
+  u_4(x_1, z_2, i_3) -> u_5(x_1, z_2, i_3);
+  u_5(x_1, z_2, i_3) -> u_6(x_1, z_2, (i_3 + 1));
+  u_6(x_1, z_2, i_3) -> u_2(x_1, z_2, i_3);
+  u_2(x_1, z_2, i_3) -> u_7(x_1, z_2)  [(i_3 > x_1)];
+  u_7(x_1, z_2) -> ret_sum(z_2);
+
+QUERY print-simplification [sum]
+
+END OF FILE

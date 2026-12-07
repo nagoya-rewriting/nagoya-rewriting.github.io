@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<link rel="stylesheet" type="text/css" href="master.css">
+<script src="definitions.js"></script>
+ <title>Experiments for CADE 2021</title>
+</head>
+<body>
+ <h1>Experiments for CADE 2021 <span class="headerFollower">
+  
+  <span id=configToggler class=button></span>
+  <span id=scoreToggler class=button></span>
+  <span id=columnToggler class=button></span>
+ </span>
+</h1>
+<script>
+var configToggler = StyleToggler(
+	document.getElementById("configToggler"), ".config", [
+		{ text: "Show configs", assign: { display: "none" } },
+		{ text: "Hide configs", assign: { display: "" } },
+	],
+	1);
+var scoreToggler = StyleToggler(
+	document.getElementById("scoreToggler"), ".score", [
+		{ text: "Hide scores", assign: { display: "" } },
+		{ text: "Show scores", assign: { display: "none" } },
+	]
+);
+var columnToggler = StyleToggler(
+	document.getElementById("columnToggler"), "span.category", [
+		{ text: "One column", assign: { display: "inline" } },
+		{ text: "Many column", assign: { display: "block" } },
+	]
+);
+</script>
+<h2>Combined Strategies <span id=stat0 class=stats></span></h2>
+ <script>
+  var progress0 = [];
+  function updateProgress0() {
+   var sum = progress0.reduce(function(a,b){return {done: a.done + b.done, cpu: a.cpu + b.cpu, time: a.time + b.time, togo: a.togo + b.togo}});
+   document.getElementById("stat0").innerHTML =
+    "Progress: " + Math.floor(1000 * sum.done / (sum.done + sum.togo))/10 +
+    "%, CPU Time: " + seconds2str(sum.cpu) + ", Node Time: "+ seconds2str(sum.time);
+  }
+</script>
+ <span id="45294_45293" class=category></span>
+ <script>
+  function load45294_45293() {
+   var elm = document.getElementById("45294_45293");
+   loadURL("graph_45294_45293.html", function(xhttp) {
+    elm.innerHTML = xhttp.responseText;
+    scoreToggler.apply(elm);
+    configToggler.apply(elm);
+   });
+   loadURL("Job45294_45293.json", function(xhttp) {
+    progress0[0] = JSON.parse(xhttp.responseText)["all"];
+    updateProgress0();
+   });
+  }
+  load45294_45293();
+  setInterval(load45294_45293, 10000);
+ </script>
+ <span id="45294_41483" class=category></span>
+ <script>
+  function load45294_41483() {
+   var elm = document.getElementById("45294_41483");
+   loadURL("graph_45294_41483.html", function(xhttp) {
+    elm.innerHTML = xhttp.responseText;
+    scoreToggler.apply(elm);
+    configToggler.apply(elm);
+   });
+   loadURL("Job45294_41483.json", function(xhttp) {
+    progress0[1] = JSON.parse(xhttp.responseText)["all"];
+    updateProgress0();
+   });
+  }
+  load45294_41483();
+  setInterval(load45294_41483, 10000);
+ </script>
+<h2>Experiments <span id=stat1 class=stats></span></h2>
+ <script>
+  var progress1 = [];
+  function updateProgress1() {
+   var sum = progress1.reduce(function(a,b){return {done: a.done + b.done, cpu: a.cpu + b.cpu, time: a.time + b.time, togo: a.togo + b.togo}});
+   document.getElementById("stat1").innerHTML =
+    "Progress: " + Math.floor(1000 * sum.done / (sum.done + sum.togo))/10 +
+    "%, CPU Time: " + seconds2str(sum.cpu) + ", Node Time: "+ seconds2str(sum.time);
+  }
+</script>
+ <span id="45342_45293" class=category></span>
+ <script>
+  function load45342_45293() {
+   var elm = document.getElementById("45342_45293");
+   loadURL("graph_45342_45293.html", function(xhttp) {
+    elm.innerHTML = xhttp.responseText;
+    scoreToggler.apply(elm);
+    configToggler.apply(elm);
+   });
+   loadURL("Job45342_45293.json", function(xhttp) {
+    progress1[0] = JSON.parse(xhttp.responseText)["all"];
+    updateProgress1();
+   });
+  }
+  load45342_45293();
+  setInterval(load45342_45293, 10000);
+ </script>
+ <span id="45343_45293" class=category></span>
+ <script>
+  function load45343_45293() {
+   var elm = document.getElementById("45343_45293");
+   loadURL("graph_45343_45293.html", function(xhttp) {
+    elm.innerHTML = xhttp.responseText;
+    scoreToggler.apply(elm);
+    configToggler.apply(elm);
+   });
+   loadURL("Job45343_45293.json", function(xhttp) {
+    progress1[1] = JSON.parse(xhttp.responseText)["all"];
+    updateProgress1();
+   });
+  }
+  load45343_45293();
+  setInterval(load45343_45293, 10000);
+ </script>
+ <span id="45344_45293" class=category></span>
+ <script>
+  function load45344_45293() {
+   var elm = document.getElementById("45344_45293");
+   loadURL("graph_45344_45293.html", function(xhttp) {
+    elm.innerHTML = xhttp.responseText;
+    scoreToggler.apply(elm);
+    configToggler.apply(elm);
+   });
+   loadURL("Job45344_45293.json", function(xhttp) {
+    progress1[2] = JSON.parse(xhttp.responseText)["all"];
+    updateProgress1();
+   });
+  }
+  load45344_45293();
+  setInterval(load45344_45293, 10000);
+ </script>
+ <span id="45345_45293" class=category></span>
+ <script>
+  function load45345_45293() {
+   var elm = document.getElementById("45345_45293");
+   loadURL("graph_45345_45293.html", function(xhttp) {
+    elm.innerHTML = xhttp.responseText;
+    scoreToggler.apply(elm);
+    configToggler.apply(elm);
+   });
+   loadURL("Job45345_45293.json", function(xhttp) {
+    progress1[3] = JSON.parse(xhttp.responseText)["all"];
+    updateProgress1();
+   });
+  }
+  load45345_45293();
+  setInterval(load45345_45293, 10000);
+ </script>
+ <span id="45373_45293" class=category></span>
+ <script>
+  function load45373_45293() {
+   var elm = document.getElementById("45373_45293");
+   loadURL("graph_45373_45293.html", function(xhttp) {
+    elm.innerHTML = xhttp.responseText;
+    scoreToggler.apply(elm);
+    configToggler.apply(elm);
+   });
+   loadURL("Job45373_45293.json", function(xhttp) {
+    progress1[4] = JSON.parse(xhttp.responseText)["all"];
+    updateProgress1();
+   });
+  }
+  load45373_45293();
+  setInterval(load45373_45293, 10000);
+ </script>
+ <span id="45839_45293" class=category></span>
+ <script>
+  function load45839_45293() {
+   var elm = document.getElementById("45839_45293");
+   loadURL("graph_45839_45293.html", function(xhttp) {
+    elm.innerHTML = xhttp.responseText;
+    scoreToggler.apply(elm);
+    configToggler.apply(elm);
+   });
+   loadURL("Job45839_45293.json", function(xhttp) {
+    progress1[5] = JSON.parse(xhttp.responseText)["all"];
+    updateProgress1();
+   });
+  }
+  load45839_45293();
+  setInterval(load45839_45293, 10000);
+ </script>
+ <span id="44082_45293" class=category></span>
+ <script>
+  function load44082_45293() {
+   var elm = document.getElementById("44082_45293");
+   loadURL("graph_44082_45293.html", function(xhttp) {
+    elm.innerHTML = xhttp.responseText;
+    scoreToggler.apply(elm);
+    configToggler.apply(elm);
+   });
+   loadURL("Job44082_45293.json", function(xhttp) {
+    progress1[6] = JSON.parse(xhttp.responseText)["all"];
+    updateProgress1();
+   });
+  }
+  load44082_45293();
+  setInterval(load44082_45293, 10000);
+ </script>
+
+</body>
+</html>

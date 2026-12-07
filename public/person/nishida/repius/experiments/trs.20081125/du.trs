@@ -1,0 +1,8 @@
+(VAR x y)
+(RULES
+  Du( Tp1(x) ) -> Tp2( x, x )
+  Du( Tp2( x, y ) ) -> EqCheck( EQ( x, y ) )
+  EqCheck( Tp1(x) ) -> Tp1( x )
+  EqCheck( EQ( x, y ) ) -> Tp2( x, y )
+  EQ( x, x ) -> Tp1( x )
+)

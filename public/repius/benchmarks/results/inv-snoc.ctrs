@@ -1,0 +1,5 @@
+(VAR x xs y ys)
+(RULES
+  inv-snoc(cons(y,nil)) -> tp2(nil,y)
+  inv-snoc(cons(x,ys)) -> tp2(cons(x,xs),y) | inv-snoc(ys) -> tp2(xs,y)
+)

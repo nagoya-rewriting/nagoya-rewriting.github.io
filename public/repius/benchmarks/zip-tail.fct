@@ -1,0 +1,23 @@
+(define (zip xs ys)
+  (let ((z) (zip_tail xs ys (make id)))
+    (return z)))
+
+(define (zip_tail xs0 ys0 k)
+  (case xs0
+    ((nil) 
+      (case ys0
+        ((nil)
+          (let ((z) (eval k (make nil)))
+            (return z)))))
+    ((cons x xs)
+      (case ys0
+        ((cons y ys)
+          (let ((z) (zip_tail xs ys (make cont k x y)))
+            (return z)))))))
+
+(define (eval f z)
+  (case f
+    ((id) (return z))
+    ((cont k x y)
+      (let ((w) (eval k (make cons (make tuple2 x y) z)))
+        (return w)))))

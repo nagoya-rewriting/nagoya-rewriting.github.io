@@ -1,0 +1,67 @@
+THEORY ints;
+LOGIC NIA;
+SOLVER internal;
+
+SIGNATURE
+  fact: Int => result_fact;
+  ret_fact: Int => result_fact;
+  ncr: Int * Int => result_ncr;
+  u_1: Int * Int * result_fact => result_ncr;
+  u_2: Int * Int * Int => result_ncr;
+  err_ncr: result_ncr;
+  u_3: Int * Int * Int => result_ncr;
+  u_4: Int * Int * Int * result_fact => result_ncr;
+  u_5: Int * Int * Int * Int => result_ncr;
+  u_6: Int * Int * Int * Int * result_fact => result_ncr;
+  u_7: Int * Int * Int * Int * Int => result_ncr;
+  u_8: Int * Int * Int * Int => result_ncr;
+  ret_ncr: Int => result_ncr;
+  ncr2: Int * Int => result_ncr2;
+  u_9: Int * Int * result_fact => result_ncr2;
+  u_10: Int * Int * Int => result_ncr2;
+  err_ncr2: result_ncr2;
+  u_11: Int * Int * Int => result_ncr2;
+  u_12: Int * Int * Int * result_fact => result_ncr2;
+  u_13: Int * Int * Int * Int => result_ncr2;
+  u_14: Int * Int * Int * Int => result_ncr2;
+  u_15: Int * Int * Int * Int * result_fact => result_ncr2;
+  u_16: Int * Int * Int * Int * Int => result_ncr2;
+  u_17: Int * Int * Int * Int * Int => result_ncr2;
+  u_18: Int * Int * Int * Int * Int * Int => result_ncr2;
+  ret_ncr2: Int => result_ncr2;
+  !INTEGER;
+
+RULES
+  fact(x_1) -> ret_fact(x_1);
+  ncr(x_1, y_1) -> u_1(x_1, y_1, fact(x_1));
+  u_1(x_1, y_1, ret_fact(w_1)) -> u_2(x_1, y_1, w_1);
+  u_1(x_1, y_1, err_fact) -> err_ncr;
+  u_2(x_1, y_1, w_1) -> u_3(x_1, y_1, w_1);
+  u_3(x_1, y_1, a_2) -> u_4(x_1, y_1, a_2, fact(y_1));
+  u_4(x_1, y_1, a_2, ret_fact(w_2)) -> u_5(x_1, y_1, a_2, w_2);
+  u_4(x_1, y_1, a_2, err_fact) -> err_ncr;
+  u_5(x_1, y_1, a_2, w_2) -> u_6(x_1, y_1, a_2, w_2, fact((x_1 - y_1)));
+  u_6(x_1, y_1, a_2, w_2, ret_fact(w_3)) -> u_7(x_1, y_1, a_2, w_2, w_3);
+  u_6(x_1, y_1, a_2, w_2, err_fact) -> err_ncr;
+  u_7(x_1, y_1, a_2, w_2, w_3) -> u_8(x_1, y_1, a_2, (w_2 * w_3));
+  u_8(x_1, y_1, a_2, b_2) -> ret_ncr((a_2 div b_2))  [(b_2 # 0)];
+  u_8(x_1, y_1, a_2, b_2) -> err_ncr  [(b_2 = 0)];
+  ncr2(x_1, y_1) -> u_9(x_1, y_1, fact(x_1));
+  u_9(x_1, y_1, ret_fact(w_4)) -> u_10(x_1, y_1, w_4);
+  u_9(x_1, y_1, err_fact) -> err_ncr2;
+  u_10(x_1, y_1, w_4) -> u_11(x_1, y_1, w_4);
+  u_11(x_1, y_1, a_2) -> u_12(x_1, y_1, a_2, fact(y_1));
+  u_12(x_1, y_1, a_2, ret_fact(w_5)) -> u_13(x_1, y_1, a_2, w_5);
+  u_12(x_1, y_1, a_2, err_fact) -> err_ncr2;
+  u_13(x_1, y_1, a_2, w_5) -> u_14(x_1, y_1, a_2, w_5);
+  u_14(x_1, y_1, a_2, tmp1_2) -> u_15(x_1, y_1, a_2, tmp1_2, fact((x_1 - y_1)));
+  u_15(x_1, y_1, a_2, tmp1_2, ret_fact(w_6)) -> u_16(x_1, y_1, a_2, tmp1_2, w_6);
+  u_15(x_1, y_1, a_2, tmp1_2, err_fact) -> err_ncr2;
+  u_16(x_1, y_1, a_2, tmp1_2, w_6) -> u_17(x_1, y_1, a_2, tmp1_2, w_6);
+  u_17(x_1, y_1, a_2, tmp1_2, tmp2_2) -> u_18(x_1, y_1, a_2, tmp1_2, tmp2_2, (tmp1_2 * tmp2_2));
+  u_18(x_1, y_1, a_2, tmp1_2, tmp2_2, b_2) -> ret_ncr2((a_2 div b_2))  [(b_2 # 0)];
+  u_18(x_1, y_1, a_2, tmp1_2, tmp2_2, b_2) -> err_ncr2  [(b_2 = 0)];
+
+QUERY print-simplification [fact ncr ncr2]
+
+END OF FILE

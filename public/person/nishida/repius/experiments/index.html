@@ -1,0 +1,290 @@
+<html>
+<head>
+</head>
+<body>
+
+<H2>Experiments of Program Inversion by REPIUS and Completion</H2>
+
+<p><i>last modified: Dec 01, 2008</i></p>
+<hr size="5">
+
+<H3>Materials</H3>
+<ul>
+<!--
+<li>
+<a href="nishida-rta08-full.pdf">
+RTA'08 draft paper</a>
+</li>
+-->
+<li>
+<a href="nishida-wrs08.pdf">
+WRS'08 preproceedings paper
+</a>
+(<i>Jul 14, 2008</i>)
+</li>
+<li>
+<a href="nishida-wrs08-entcs.pdf">
+WRS'08 postproceedings paper (to appear in ENTCS)
+</a>
+(<i>Dec 01, 2008</i>)
+</li>
+</ul>
+
+<hr>
+
+<H3>Results (Nov. 30, 2008)</H3>
+
+<table border bgcolor="lightcyan">
+<tr>
+ <td bgcolor="white"></td>
+ <td bgcolor="white"></td>
+ <td bgcolor="white"></td>
+ <td bgcolor="white"></td>
+ <th colspan="3">modified completion <br> with AProVE 1.2</th>
+ <th colspan="3">simplified completion <br> with AProVE 1.2</th>
+ <td bgcolor="white"></td>
+</tr>
+<tr>
+ <th>example</th>
+ <th>TRS</th>
+ <th>inverse TRS</th>
+ <th>completion with <br> a fixed LPO</th>
+ <th>result (cycles)</th>
+ <th>call <br> AProVE</th>
+ <th>time</th>
+ <th>result (cycles)</th>
+ <th>call <br> AProVE</th>
+ <th>time</th>
+ <th>inverse program</th>
+</tr>
+<!--%%%%% DU %%%%%-->
+<tr>
+ <td align="center">du (primitive)</td>
+ <td align="center"><a href="trs/du.trs">du.trs</a></td>
+ <td align="center"><a href="trs/du.trs">du.trs</a></td>
+ <td align="center">success</td>
+ <td align="center"><a href="result/du-full.txt">fail (1 cycle)</a></td>
+ <td align="right">1 time</td>
+ <td align="right">0.71 s</td>
+ <td align="center"><a href="result/du.txt">success (0 cycle)</a></td>
+ <td align="right">1 time</td>
+ <td align="right">0.71 s</td>
+ <td align="center"><a href="sml/du.sml">du.sml</a></td>
+</tr>
+<!--%%%%% SNOC %%%%%-->
+<tr>
+ <td align="center"><a href="fct/snoc.fct">snoc.fct</a></td>
+ <td align="center"><a href="trs/snoc.trs">snoc.trs</a></td>
+ <td align="center"><a href="trs/invsnoc.trs">invsnoc.trs</a></td>
+ <td align="center">success</td>
+ <td align="center"><a href="result/invsnoc-full.txt">success (1 cycle)</a></td>
+ <td align="right">2 times</td>
+ <td align="right">2.08 s</td>
+ <td align="center"><a href="result/invsnoc.txt">success (1 cycle)</a></td>
+ <td align="right">2 times</td>
+ <td align="right">2.07 s</td>
+ <td align="center"><a href="sml/invsnoc.sml">invsnoc.sml</a></td>
+</tr>
+<!--%%%%% SNOCREV %%%%%-->
+<tr>
+ <td align="center"><a href="fct/snocrev.fct">snocrev.fct</a></td>
+ <td align="center"><a href="trs/snocrev.trs">snocrev.trs</a></td>
+ <td align="center"><a href="trs/invsnocrev.trs">invsnocrev.trs</a></td>
+ <td align="center">---</td>
+ <td align="center"><a href="result/invsnocrev-full.txt">success (2 cycles)</a></td>
+ <td align="right">3 times</td>
+ <td align="right">4.29 s</td>
+ <td align="center"><a href="result/invsnocrev.txt">success (2 cycles)</a></td>
+ <td align="right">3 times</td>
+ <td align="right">4.28 s</td>
+ <td align="center"><a href="sml/invsnocrev.sml">invsnocrev.sml</a></td>
+</tr>
+<!--%%%%% DOUBLE %%%%%-->
+<tr>
+ <td align="center"><a href="fct/double.fct">double.fct</a></td>
+ <td align="center"><a href="trs/double.trs">double.trs</a></td>
+ <td align="center"><a href="trs/invdouble.trs">invdouble.trs</a></td>
+ <td align="center">---</td>
+ <td align="center"><a href="result/invdouble-full.txt">fail (2 cycles)</a></td>
+ <td align="right">2 times</td>
+ <td align="right">2.84 s</td>
+ <td align="center"><a href="result/invdouble.txt">success (1 cycle)</a></td>
+ <td align="right">2 times</td>
+ <td align="right">2.83 s</td>
+ <td align="center"><a href="sml/invdouble.sml">invdouble.sml</a></td>
+</tr>
+<!--%%%%% MIRROR %%%%%-->
+<tr>
+ <td align="center"><a href="fct/mirror.fct">mirror.fct</a></td>
+ <td align="center"><a href="trs/mirror.trs">mirror.trs</a></td>
+ <td align="center"><a href="trs/invmirror.trs">invmirror.trs</a></td>
+ <td align="center">---</td>
+ <td align="center"><a href="result/invmirror-full.txt">fail (3 cycles)</a></td>
+ <td align="right">3 times</td>
+ <td align="right">5.97 s</td>
+ <td align="center"><a href="result/invmirror.txt">success (2 cycles)</a></td>
+ <td align="right">3 times</td>
+ <td align="right">5.96 s</td>
+ <td align="center"><a href="sml/invmirror.sml">invmirror.sml</a></td>
+</tr>
+<!--%%%%% ZIP %%%%%-->
+<tr>
+ <td align="center"><a href="fct/zip.fct">zip.fct</a></td>
+ <td align="center"><a href="trs/zip.trs">zip.trs</a></td>
+ <td align="center"><a href="trs/invzip.trs">invzip.trs</a></td>
+ <td align="center">success</td>
+ <td align="center"><a href="result/invzip-full.txt">success (0 cycle)</a></td>
+ <td align="right">1 time</td>
+ <td align="right">1.04 s</td>
+ <td align="center"><a href="result/invzip.txt">success (0 cycle)</a></td>
+ <td align="right">1 time</td>
+ <td align="right">1.03 s</td>
+ <td align="center"><a href="sml/invzip.sml">invzip.sml</a></td>
+</tr>
+<!--%%%%% INC %%%%%-->
+<tr>
+ <td align="center"><a href="fct/inc.fct">inc.fct</a></td>
+ <td align="center"><a href="trs/inc.trs">inc.trs</a></td>
+ <td align="center"><a href="trs/invinc.trs">invinc.trs</a></td>
+ <td align="center">success</td>
+ <td align="center"><a href="result/invinc-full.txt">success (1 cycle)</a></td>
+ <td align="right">2 times</td>
+ <td align="right">2.80 s</td>
+ <td align="center"><a href="result/invinc.txt">success (1 cycle)</a></td>
+ <td align="right">2 times</td>
+ <td align="right">2.80 s</td>
+ <td align="center"><a href="sml/invinc.sml">invinc.sml</a></td>
+</tr>
+<!--%%%%% OCTBIN %%%%%-->
+<tr>
+ <td align="center"><a href="fct/octbin.fct">octbin.fct</a></td>
+ <td align="center"><a href="trs/octbin.trs">octbin.trs</a></td>
+ <td align="center"><a href="trs/invoctbin.trs">invoctbin.trs</a></td>
+ <td align="center">success</td>
+ <td align="center"><a href="result/invoctbin-full.txt">success (0 cycle)</a></td>
+ <td align="right">1 time</td>
+ <td align="right">7.33 s</td>
+ <td align="center"><a href="result/invoctbin.txt">success (0 cycle)</a></td>
+ <td align="right">1 time</td>
+ <td align="right">7.33 s</td>
+ <td align="center"><a href="sml/invoctbin.sml">invoctbin.sml</a></td>
+</tr>
+<!--%%%%% TREELIST %%%%%-->
+<tr>
+ <td align="center"><a href="fct/treelist.fct">treelist.fct</a></td>
+ <td align="center"><a href="trs/treelist.trs">treelist.trs</a></td>
+ <td align="center"><a href="trs/invtreelist.trs">invtreelist.trs</a></td>
+ <td align="center">---</td>
+ <td align="center"><a href="result/invtreelist-full.txt">success (4 cycles)</a></td>
+ <td align="right">5 times</td>
+ <td align="right">159.02 s</td>
+ <td align="center"><a href="result/invtreelist.txt">fail (2 cycles)</a></td>
+ <td align="right">2 times</td>
+ <td align="right">67.43 s</td>
+ <td align="center"><a href="sml/invtreelist.sml">invtreelist.sml</a></td>
+</tr>
+<!--%%%%% PRINT-SEXP %%%%%-->
+<tr>
+ <td align="center"><a href="fct/print-sexp.fct">print-sexp.fct</a></td>
+ <td align="center"><a href="trs/print-sexp.trs">print-sexp.trs</a></td>
+ <td align="center"><a href="trs/invprint-sexp.trs">invprint-sexp.trs</a></td>
+ <td align="center">---</td>
+ <td align="center"><a href="result/invprint-sexp-full.txt">success (6 cycles)</a></td>
+ <td align="right">7 times</td>
+ <td align="right">28.20 s</td>
+ <td align="center"><a href="result/invprint-sexp.txt">success (6 cycles)</a></td>
+ <td align="right">7 times</td>
+ <td align="right">28.28 s</td>
+ <td align="center"><a href="sml/invprint-sexp.sml">invprint-sexp.sml</a></td>
+</tr>
+<!--%%%%% PRINT-XML %%%%%-->
+<tr>
+ <td align="center"><a href="fct/print-xml.fct">print-xml.fct</a></td>
+ <td align="center"><a href="trs/print-xml.trs">print-xml.trs</a></td>
+ <td align="center"><a href="trs/invprint-xml.trs">invprint-xml.trs</a></td>
+ <td align="center">---</td>
+ <td align="center"><a href="result/invprint-xml-full.txt">fail (3 cycles)</a></td>
+ <td align="right">3 times</td>
+ <td align="right">9.49 s</td>
+ <td align="center"><a href="result/invprint-xml.txt">success (2 cycles)</a></td>
+ <td align="right">3 times</td>
+ <td align="right">9.47 s</td>
+ <td align="center"><a href="sml/invprint-xml.sml">invprint-xml.sml</a></td>
+</tr>
+<!--%%%%% TREELIST (with the improved U) %%%%%-->
+<!--
+<tr>
+ <td align="center"><a href="fct/treelist.fct">treelist.fct</a></td>
+ <td align="center"><a href="trs/treelist.trs">treelist.trs</a></td>
+ <td align="center"><a href="trs/invtreelist1.trs">invtreelist1.trs</a>
+<br>by the improved U
+</td>
+ <td align="center">---</td>
+ <td align="center"><a href="result/invtreelist1-full.txt">success (5 cycles)</a></td>
+ <td align="right">5 times</td>
+ <td align="right">16.25 s</td>
+ <td align="center"><a href="result/invtreelist1.txt">fail (3 cycles)</a></td>
+ <td align="right">3 times</td>
+ <td align="right">8.66 s</td>
+</tr>
+-->
+</table>
+<ul>
+ <li>(OS Vine Linux 4.2, Intel Pentium 4 CPU at 3 GHz, 1 GByte primary
+memory)</li>
+ <li>"---" means "not applicable".</li>
+ <li>"fail" was caused by "no orientable rules in equation sets".</li>
+</ul>
+
+
+<hr>
+
+<H3>Results (Cases of Non-Terminating Inverses)</H3>
+
+<table border bgcolor="lightcyan">
+<tr>
+ <th>example</th>
+ <th>TRS</th>
+ <th>inverse TRS</th>
+</tr>
+<!--%%%%% REVERSE %%%%%-->
+<tr>
+ <td align="center"><a href="fct/reverse.fct">reverse.fct</a></td>
+ <td align="center"><a href="trs/reverse.trs">reverse.trs</a></td>
+ <td align="center"><a href="trs/invreverse.trs">invreverse.trs</a></td>
+</tr>
+<!--%%%%% UNBIN %%%%%-->
+<tr>
+ <td align="center"><a href="fct/unbin.fct">unbin.fct</a></td>
+ <td align="center"><a href="trs/unbin.trs">unbin.trs</a></td>
+ <td align="center"><a href="trs/invunbin.trs">invunbin.trs</a></td>
+</tr>
+<!--%%%%% TREEPATH %%%%%-->
+<tr>
+ <td align="center"><a href="fct/treepath.fct">treepath.fct</a></td>
+ <td align="center"><a href="trs/treepath.trs">treepath.trs</a></td>
+ <td align="center"><a href="trs/invtreepath.trs">invtreepath.trs</a></td>
+</tr>
+<!--%%%%% PACK %%%%%-->
+<tr>
+ <td align="center"><a href="fct/pack.fct">pack.fct</a></td>
+ <td align="center"><a href="trs/pack.trs">pack.trs</a></td>
+ <td align="center"><a href="trs/invpack.trs">invpack.trs</a></td>
+</tr>
+<!--%%%%% PACK-BIN %%%%%-->
+<tr>
+ <td align="center"><a href="fct/pack-bin.fct">pack-bin.fct</a></td>
+ <td align="center"><a href="trs/pack-bin.trs">pack-bin.trs</a></td>
+ <td align="center"><a href="trs/invpack-bin.trs">invpack-bin.trs</a></td>
+</tr>
+</table>
+
+<hr size="5">
+<ADDRESS>
+Produced by <A HREF="http://www.sakabe.i.is.nagoya-u.ac.jp/person/nishida/">N.Nishida</A> (nishida @ is.nagoya-u.ac.jp)<BR>
+</ADDRESS>
+
+</body>
+</html>
+
+

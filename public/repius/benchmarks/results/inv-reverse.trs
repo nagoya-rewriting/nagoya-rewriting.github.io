@@ -1,0 +1,7 @@
+(VAR x xs ys)
+(RULES
+  inv-reverse(ys) -> u1( inv-rev(nil,ys), ys)
+  u1(tp1(xs),ys) -> tp1(xs)
+  inv-rev(xs,nil) -> tp1(xs)
+  inv~rev(xs,cons(x,ys)) -> inv-rev(cons(x,xs),ys)
+)

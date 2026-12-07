@@ -1,0 +1,16 @@
+# このリポジトリは GitHub Pages 用（Public）。public/ 配下が公開される。
+# 公開してはいけないファイルを置かないこと（リポジトリ自体も公開される）。
+
+# 旧サイトの残骸（移設時に混入しやすいもの）
+*~
+*.bak
+*.old
+.htaccess
+.htaccess-*
+.htaccess.bk*
+.nfs*
+
+# OS / エディタ
+.DS_Store
+._*
+*.swp

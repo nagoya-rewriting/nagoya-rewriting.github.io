@@ -1,0 +1,62 @@
+%%%%%%%% INPUT TRS %%%%%%%%
+(VAR xs v_1)
+(RULES
+  InvOctbin(1) -> Tp1(1)
+  InvOctbin(Cons(0, 1)) -> Tp1(2)
+  InvOctbin(Cons(1, 1)) -> Tp1(3)
+  InvOctbin(Cons(0, Cons(0, 1))) -> Tp1(4)
+  InvOctbin(Cons(1, Cons(0, 1))) -> Tp1(5)
+  InvOctbin(Cons(0, Cons(1, 1))) -> Tp1(6)
+  InvOctbin(Cons(1, Cons(1, 1))) -> Tp1(7)
+  InvOctbin(Cons(0, Cons(0, Cons(0, v_1)))) -> U_1(InvOctbin(v_1), v_1)
+  U_1(Tp1(xs), v_1) -> Tp1(Cons(0, xs))
+  InvOctbin(Cons(1, Cons(0, Cons(0, v_1)))) -> U_2(InvOctbin(v_1), v_1)
+  U_2(Tp1(xs), v_1) -> Tp1(Cons(1, xs))
+  InvOctbin(Cons(0, Cons(1, Cons(0, v_1)))) -> U_3(InvOctbin(v_1), v_1)
+  U_3(Tp1(xs), v_1) -> Tp1(Cons(2, xs))
+  InvOctbin(Cons(1, Cons(1, Cons(0, v_1)))) -> U_4(InvOctbin(v_1), v_1)
+  U_4(Tp1(xs), v_1) -> Tp1(Cons(3, xs))
+  InvOctbin(Cons(0, Cons(0, Cons(1, v_1)))) -> U_5(InvOctbin(v_1), v_1)
+  U_5(Tp1(xs), v_1) -> Tp1(Cons(4, xs))
+  InvOctbin(Cons(1, Cons(0, Cons(1, v_1)))) -> U_6(InvOctbin(v_1), v_1)
+  U_6(Tp1(xs), v_1) -> Tp1(Cons(5, xs))
+  InvOctbin(Cons(0, Cons(1, Cons(1, v_1)))) -> U_7(InvOctbin(v_1), v_1)
+  U_7(Tp1(xs), v_1) -> Tp1(Cons(6, xs))
+  InvOctbin(Cons(1, Cons(1, Cons(1, v_1)))) -> U_8(InvOctbin(v_1), v_1)
+  U_8(Tp1(xs), v_1) -> Tp1(Cons(7, xs))
+)
+%%%%%%%% TRY COMPLETION %%%%%%%%
+# Check SIN of input TRS: ok
+=== 0 step (preprocess) ===
+R =
+[ InvOctbin(1) -> Tp1(1),
+  InvOctbin(Cons(0, 1)) -> Tp1(2),
+  InvOctbin(Cons(1, 1)) -> Tp1(3),
+  InvOctbin(Cons(0, Cons(0, 1))) -> Tp1(4),
+  InvOctbin(Cons(1, Cons(0, 1))) -> Tp1(5),
+  InvOctbin(Cons(0, Cons(1, 1))) -> Tp1(6),
+  InvOctbin(Cons(1, Cons(1, 1))) -> Tp1(7),
+  InvOctbin(Cons(0, Cons(0, Cons(0, v_1)))) -> U_1(InvOctbin(v_1), v_1),
+  U_1(Tp1(xs), v_1) -> Tp1(Cons(0, xs)),
+  InvOctbin(Cons(1, Cons(0, Cons(0, v_1)))) -> U_2(InvOctbin(v_1), v_1),
+  U_2(Tp1(xs), v_1) -> Tp1(Cons(1, xs)),
+  InvOctbin(Cons(0, Cons(1, Cons(0, v_1)))) -> U_3(InvOctbin(v_1), v_1),
+  U_3(Tp1(xs), v_1) -> Tp1(Cons(2, xs)),
+  InvOctbin(Cons(1, Cons(1, Cons(0, v_1)))) -> U_4(InvOctbin(v_1), v_1),
+  U_4(Tp1(xs), v_1) -> Tp1(Cons(3, xs)),
+  InvOctbin(Cons(0, Cons(0, Cons(1, v_1)))) -> U_5(InvOctbin(v_1), v_1),
+  U_5(Tp1(xs), v_1) -> Tp1(Cons(4, xs)),
+  InvOctbin(Cons(1, Cons(0, Cons(1, v_1)))) -> U_6(InvOctbin(v_1), v_1),
+  U_6(Tp1(xs), v_1) -> Tp1(Cons(5, xs)),
+  InvOctbin(Cons(0, Cons(1, Cons(1, v_1)))) -> U_7(InvOctbin(v_1), v_1),
+  U_7(Tp1(xs), v_1) -> Tp1(Cons(6, xs)),
+  InvOctbin(Cons(1, Cons(1, Cons(1, v_1)))) -> U_8(InvOctbin(v_1), v_1),
+  U_8(Tp1(xs), v_1) -> Tp1(Cons(7, xs)) ]
+E = CP_e(R) =
+[] 
+%%%%%%%% RESULT %%%%%%%%
+Success (0 steps).
+%%%%%%%% NOTES %%%%%%%%
+1 times to call AProVE.
+R is INCR.
+----

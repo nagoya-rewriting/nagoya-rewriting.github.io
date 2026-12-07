@@ -1,0 +1,23 @@
+%%%%%%%% INPUT TRS %%%%%%%%
+(VAR x1 xs y1 ys)
+(RULES
+  Zip(Nil, Nil) -> Nil
+  Zip(Cons(x1, xs), Cons(y1, ys)) -> Cons(Tup2(x1, y1), Zip(xs, ys))
+)
+%%%%%%%% TRY COMPLETION %%%%%%%%
+# Check SIN of input TRS: ok
+=== 0 step (preprocess) ===
+(VAR x1 xs y1 ys)
+(RULES
+  Zip(Nil, Nil) -> Nil
+  Zip(Cons(x1, xs), Cons(y1, ys)) -> Cons(Tup2(x1, y1), Zip(xs, ys))
+)
+E = CP_e(R) =
+[] 
+%%%%%%%% RESULT %%%%%%%%
+Success (0 steps).
+%%%%%%%% NOTES %%%%%%%%
+1 times to call AProVE.
+R is INCR.
+----
+R is non-overlapping.

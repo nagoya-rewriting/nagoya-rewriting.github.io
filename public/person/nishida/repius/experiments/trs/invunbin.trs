@@ -1,0 +1,12 @@
+(* Repius Ver.0.4b *)
+(VAR u v v_1 b xs)
+(RULES
+  InvUnbin(v_1) -> U_1(InvUb_oi(v_1, Nil), v_1)
+  U_1(Tp1(u), v_1) -> Tp1(u)
+  InvUb_oi(b, b) -> Tp1(Suc(One))
+  InvUb_oi(v_1, b) -> U_2(InvUb_oi(v_1, Inc(b)), v_1, b)
+  U_2(Tp1(v), v_1, b) -> Tp1(Suc(v))
+  Inc(Nil) -> Cons(0, Nil)
+  Inc(Cons(0, xs)) -> Cons(1, xs)
+  Inc(Cons(1, xs)) -> Cons(0, Inc(xs))
+)

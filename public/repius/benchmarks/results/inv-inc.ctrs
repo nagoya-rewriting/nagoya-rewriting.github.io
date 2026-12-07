@@ -1,0 +1,7 @@
+(VAR xs ys)
+(RULES
+  inv-inc(cons(0,nil)) -> tp1(nil)
+  inv-inc(cons(1,xs)) -> tp1(cons(0,xs))
+  inv-inc(cons(0,ys)) -> tp1(xs) | inv-inc(ys) -> tp1(xs)
+)
+

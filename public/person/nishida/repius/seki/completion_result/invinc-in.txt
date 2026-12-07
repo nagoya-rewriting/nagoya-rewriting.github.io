@@ -1,0 +1,61 @@
+%%%%%%%% INPUT TRS %%%%%%%%
+(VAR ys xs zs v_1 x)
+(RULES
+  invinc(cons(0, nil)) -> U2(id(nil))
+  U2(tp1(xs)) -> tp1(xs)
+  invinc(cons(1, ys)) -> U3(id(cons(0, ys)), ys)
+  U3(tp1(xs), ys) -> tp1(xs)
+  invinc(cons(0, v_1)) -> U4(invinc(v_1), v_1)
+  U4(tp1(zs), v_1) -> U5(id(cons(1, zs)), zs, v_1)
+  U5(tp1(xs), zs, v_1) -> tp1(xs)
+  id(x) -> tp1(x)
+)
+%%%%%%%% TRY COMPLETION %%%%%%%%
+# Check SN of input TRS: ok
+=== 0 step (preprocess) ===
+(VAR ys xs zs v_1 x)
+(RULES
+  U2(tp1(xs)) -> tp1(xs)
+  invinc(cons(1, ys)) -> U3(id(cons(0, ys)), ys)
+  U3(tp1(xs), ys) -> tp1(xs)
+  invinc(cons(0, v_1)) -> U4(invinc(v_1), v_1)
+  U4(tp1(zs), v_1) -> U5(id(cons(1, zs)), zs, v_1)
+  U5(tp1(xs), zs, v_1) -> tp1(xs)
+  id(x) -> tp1(x)
+)
+E = CP_e(R) =
+[ U2(id(nil)) = U4(invinc(nil), nil) ]
+=== 1 step ===
+(Selected Equation): U4(invinc(nil), nil) -> U2(id(nil))
+(VAR ys xs zs v_1 x)
+(RULES
+  U2(tp1(xs)) -> tp1(xs)
+  invinc(cons(1, ys)) -> U3(id(cons(0, ys)), ys)
+  U3(tp1(xs), ys) -> tp1(xs)
+  invinc(cons(0, v_1)) -> U4(invinc(v_1), v_1)
+  U4(tp1(zs), v_1) -> U5(id(cons(1, zs)), zs, v_1)
+  U5(tp1(xs), zs, v_1) -> tp1(xs)
+  id(x) -> tp1(x)
+  U4(invinc(nil), nil) -> U2(id(nil))
+)
+E =
+[] 
+%%%%%%%% RESULT %%%%%%%%
+Success (1 steps).
+%%%%%%%% TRS %%%%%%%%
+(VAR ys xs zs v_1 x)
+(RULES
+  U2(tp1(xs)) -> tp1(xs)
+  invinc(cons(1, ys)) -> U3(id(cons(0, ys)), ys)
+  U3(tp1(xs), ys) -> tp1(xs)
+  invinc(cons(0, v_1)) -> U4(invinc(v_1), v_1)
+  U4(tp1(zs), v_1) -> U5(id(cons(1, zs)), zs, v_1)
+  U5(tp1(xs), zs, v_1) -> tp1(xs)
+  id(x) -> tp1(x)
+  U4(invinc(nil), nil) -> U2(id(nil))
+)
+%%%%%%%% NOTES %%%%%%%%
+2 times to call AProVE.
+R is INCR.
+----
+R is non-overlapping.

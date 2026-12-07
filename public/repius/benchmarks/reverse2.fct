@@ -1,0 +1,21 @@
+(define (reverse xs)
+  (let ((ys) (rev xs (make nil)))
+    (return ys)))
+
+(define (rev xs ys)
+  (case xs
+    ((nil) (return ys))
+    ((cons x xs2)
+      (case xs2
+        ((nil) 
+          (let ((ws) (snoc ys  x)) 
+            (return ws)))
+        ((cons y xs3) 
+          (let ((zs) (rev xs3 (make cons y (make cons x ys))))
+            (return zs)))))))
+
+(define (snoc x y)
+  (case x
+    ((nil) (return (make cons y (make nil))))
+    ((cons x1 xs) (let ((z) (snoc xs y))
+                    (return (make cons x1 z))))))

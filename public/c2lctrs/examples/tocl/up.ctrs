@@ -1,0 +1,19 @@
+THEORY ints;
+LOGIC QF_LIA;
+SOLVER internal;
+
+SIGNATURE
+  up: Int * Int => result_up;
+  err_up: result_up;
+  u_1: Int * Int => result_up;
+  ret_up: Int * Int => result_up;
+  !INTEGER;
+
+RULES
+  up(best, x_1) -> u_1(x_1, x_1)  [(x_1 > best)];
+  u_1(best, x_1) -> ret_up(best, 1);
+  up(best, x_1) -> ret_up(best, 0)  [(x_1 <= best)];
+
+QUERY print-simplification [up]
+
+END OF FILE

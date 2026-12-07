@@ -1,0 +1,36 @@
+sorts Loc, State;
+
+signature
+  state    : Loc Loc Bool Bool Int Int -> State,
+  noncrit0 : -> Loc,
+  wait0    : -> Loc,
+  crit0    : -> Loc,
+  noncrit1 : -> Loc,
+  wait1    : -> Loc,
+  crit1    : -> Loc,
+  success  : -> State,
+  error    : -> State;
+
+variables
+  X : Int, X1 : Int, C : Int, C1 : Int,
+  P0 : Loc, P1 : Loc,
+  B0 : Bool, B01 : Bool, B1 : Bool, B11 : Bool;
+
+rewrite-system main
+  (state noncrit0 P1 B0 B1 X C) /\ (band B01 (band (mequals X1 1) (mequals C1 1)))     => (state wait0    P1 B01 B1 X1 C1),
+  (state wait0    P1 B0 B1 X C) /\ (band (bor (mequals X 0) (bnot B1)) (mequals C1 0)) => (state crit0    P1 B0  B1 X  C1),
+  (state crit0    P1 B0 B1 X C) /\ (bnot B01)                                          => (state noncrit0 P1 B01 B1 X  C ),
+
+  (state P0 noncrit1 B0 B1 X C) /\ (band (band B11 (mequals X1 0)) (bor (band (mgt C 0) (mequals C1 (mplus C 1))) (band (mle C 0) (mequals C1 C))))     => (state P0 wait1    B0 B11 X1 C1),
+  (state P0 wait1    B0 B1 X C) /\ (band (bor (mequals X 1) (bnot B0)) (bor (band (mgt C 0) (mequals C1 (mplus C 1))) (band (mle C 0) (mequals C1 C)))) => (state P0 crit1    B0 B1  X  C1),
+  (state P0 crit1    B0 B1 X C) /\ (band (bnot B11) (bor (band (mgt C 0) (mequals C1 (mplus C 1))) (band (mle C 0) (mequals C1 C))))                    => (state P0 noncrit1 B0 B11 X  C1),
+
+  (state P0 P1 B0 B1 X C) => success,
+
+  (state P0    P1    B0 B1 X C) /\ (mgt C 4)                                                                                         => error,
+  (state wait0 wait1 B0 B1 X C) /\ (band (bnot (bor (mequals X 0) (bnot B1))) (band (bnot (bor (mequals X 1) (bnot B0))) (mgt C 0))) => error;
+
+rewrite-system apr
+  (state noncrit0 noncrit1 false false 0 0) => success;
+
+prove [10,10] in main : apr;

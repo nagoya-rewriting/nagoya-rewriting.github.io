@@ -1,0 +1,34 @@
+(define (treepaths-1 x0)
+  (case x0
+    ((cons x1 x2)
+     (let ((x3) (g0$flag$paths-1$0 (make leaf) x1 x2))
+       (return x3)))))
+
+(define (g0$flag$paths-1$0 x0 x1 x2)
+  (case x1
+    ((nil) (case x2 ((nil) (return x0))))
+    ((cons x3 x4)
+     (case x3
+       ((0)
+        (case x2
+          ((cons x5 x6)
+           (let ((x7 x8 x9)
+                 (g8$flag$paths-1$0 (make leaf) x5 x6 x4 x0))
+             (let ((x10) (g0$flag$paths-1$0 x7 x8 x9))
+               (return x10))))))))))
+
+(define (g8$flag$paths-1$0 x0 x1 x2 x3 x4)
+  (case x1
+    ((cons x5 x6)
+     (case x5
+       ((1)
+        (case (du (make tuple x6 x3))
+          ((tuple x7) (return (make bin x4 x0) x7 x2))))
+       ((0)
+        (case x2
+          ((cons x7 x8)
+           (let ((x9 x10 x11)
+                 (g8$flag$paths-1$0 (make leaf) x7 x8 x6 x0))
+             (let ((x12 x13 x14)
+                   (g8$flag$paths-1$0 x9 x10 x11 x3 x4))
+               (return x12 x13 x14))))))))))

@@ -1,0 +1,101 @@
+%%%%%%%% INPUT TRS %%%%%%%%
+(VAR v_3 v_4 v_2 xs zs z v_1 y x)
+(RULES
+  invmirror(nil) -> U2(id(nil))
+  U2(xs) -> id(xs)
+  invmirror(cons(v_4, v_2)) -> U3(invsnoc(v_2), v_4, v_2)
+  U3(tp2(v_1, v_3), v_4, v_2) -> U4(du(tp2(v_3, v_4)), v_1, v_3, v_4, v_2)
+  U4(z, v_1, v_3, v_4, v_2) -> U5(invmirror(v_1), z, v_1, v_3, v_4, v_2)
+  U5(zs, z, v_1, v_3, v_4, v_2) -> U6(id(cons(z, zs)), zs, z, v_1, v_3, v_4, v_2)
+  U6(xs, zs, z, v_1, v_3, v_4, v_2) -> id(xs)
+  invsnoc(cons(y, nil)) -> U7(id(nil), y)
+  U7(xs, y) -> id(tp2(xs, y))
+  invsnoc(cons(z, v_1)) -> U8(invsnoc(v_1), z, v_1)
+  U8(tp2(zs, y), z, v_1) -> U9(id(cons(z, zs)), zs, y, z, v_1)
+  U9(xs, zs, y, z, v_1) -> id(tp2(xs, y))
+  id(x) -> x
+  du(tp1(x)) -> tp2(x, x)
+  du(tp2(x, y)) -> eqchk(eq(x, y))
+  eqchk(tp1(x)) -> tp1(x)
+  eqchk(eq(x, y)) -> tp2(x, y)
+  eq(x, x) -> tp1(x)
+)
+%%%%%%%% TRY COMPLETION %%%%%%%%
+# Check SN of input TRS: ok
+=== 0 step (preprocess) ===
+(VAR v_3 v_4 v_2 xs zs z v_1 y x)
+(RULES
+  invmirror(nil) -> U2(id(nil))
+  U2(xs) -> id(xs)
+  invmirror(cons(v_4, v_2)) -> U3(invsnoc(v_2), v_4, v_2)
+  U3(tp2(v_1, v_3), v_4, v_2) -> U4(du(tp2(v_3, v_4)), v_1, v_3, v_4, v_2)
+  U4(z, v_1, v_3, v_4, v_2) -> U5(invmirror(v_1), z, v_1, v_3, v_4, v_2)
+  U5(zs, z, v_1, v_3, v_4, v_2) -> U6(id(cons(z, zs)), zs, z, v_1, v_3, v_4, v_2)
+  U6(xs, zs, z, v_1, v_3, v_4, v_2) -> id(xs)
+  U7(xs, y) -> id(tp2(xs, y))
+  invsnoc(cons(z, v_1)) -> U8(invsnoc(v_1), z, v_1)
+  U8(tp2(zs, y), z, v_1) -> U9(id(cons(z, zs)), zs, y, z, v_1)
+  U9(xs, zs, y, z, v_1) -> id(tp2(xs, y))
+  id(x) -> x
+  du(tp1(x)) -> tp2(x, x)
+  du(tp2(x, y)) -> eqchk(eq(x, y))
+  eqchk(tp1(x)) -> tp1(x)
+  eqchk(eq(x, y)) -> tp2(x, y)
+  eq(x, x) -> tp1(x)
+)
+E = CP_e(R) =
+[ U7(id(nil), z) = U8(invsnoc(nil), z, nil) ]
+=== 1 step ===
+(Selected Equation): U8(invsnoc(nil), z, nil) -> U7(id(nil), z)
+(VAR v_3 v_4 v_2 xs zs v_1 y x z)
+(RULES
+  invmirror(nil) -> U2(id(nil))
+  U2(xs) -> id(xs)
+  invmirror(cons(v_4, v_2)) -> U3(invsnoc(v_2), v_4, v_2)
+  U3(tp2(v_1, v_3), v_4, v_2) -> U4(du(tp2(v_3, v_4)), v_1, v_3, v_4, v_2)
+  U4(z, v_1, v_3, v_4, v_2) -> U5(invmirror(v_1), z, v_1, v_3, v_4, v_2)
+  U5(zs, z, v_1, v_3, v_4, v_2) -> U6(id(cons(z, zs)), zs, z, v_1, v_3, v_4, v_2)
+  U6(xs, zs, z, v_1, v_3, v_4, v_2) -> id(xs)
+  U7(xs, y) -> id(tp2(xs, y))
+  invsnoc(cons(z, v_1)) -> U8(invsnoc(v_1), z, v_1)
+  U8(tp2(zs, y), z, v_1) -> U9(id(cons(z, zs)), zs, y, z, v_1)
+  U9(xs, zs, y, z, v_1) -> id(tp2(xs, y))
+  id(x) -> x
+  du(tp1(x)) -> tp2(x, x)
+  du(tp2(x, y)) -> eqchk(eq(x, y))
+  eqchk(tp1(x)) -> tp1(x)
+  eqchk(eq(x, y)) -> tp2(x, y)
+  eq(x, x) -> tp1(x)
+  U8(invsnoc(nil), z, nil) -> U7(id(nil), z)
+)
+E =
+[] 
+%%%%%%%% RESULT %%%%%%%%
+Success (1 steps).
+%%%%%%%% TRS %%%%%%%%
+(VAR v_3 v_4 v_2 xs zs v_1 y x z)
+(RULES
+  invmirror(nil) -> U2(id(nil))
+  U2(xs) -> id(xs)
+  invmirror(cons(v_4, v_2)) -> U3(invsnoc(v_2), v_4, v_2)
+  U3(tp2(v_1, v_3), v_4, v_2) -> U4(du(tp2(v_3, v_4)), v_1, v_3, v_4, v_2)
+  U4(z, v_1, v_3, v_4, v_2) -> U5(invmirror(v_1), z, v_1, v_3, v_4, v_2)
+  U5(zs, z, v_1, v_3, v_4, v_2) -> U6(id(cons(z, zs)), zs, z, v_1, v_3, v_4, v_2)
+  U6(xs, zs, z, v_1, v_3, v_4, v_2) -> id(xs)
+  U7(xs, y) -> id(tp2(xs, y))
+  invsnoc(cons(z, v_1)) -> U8(invsnoc(v_1), z, v_1)
+  U8(tp2(zs, y), z, v_1) -> U9(id(cons(z, zs)), zs, y, z, v_1)
+  U9(xs, zs, y, z, v_1) -> id(tp2(xs, y))
+  id(x) -> x
+  du(tp1(x)) -> tp2(x, x)
+  du(tp2(x, y)) -> eqchk(eq(x, y))
+  eqchk(tp1(x)) -> tp1(x)
+  eqchk(eq(x, y)) -> tp2(x, y)
+  eq(x, x) -> tp1(x)
+  U8(invsnoc(nil), z, nil) -> U7(id(nil), z)
+)
+%%%%%%%% NOTES %%%%%%%%
+2 times to call AProVE.
+R is INCR.
+----
+R has overlaps but no root-overlay.

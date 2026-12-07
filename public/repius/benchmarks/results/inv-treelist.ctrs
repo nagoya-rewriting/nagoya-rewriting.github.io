@@ -1,0 +1,10 @@
+(VAR ns nss t1 t2 u1 u2 ys x ws zss xs zs)
+(RULES
+  inv-treelist(cons(nil,nil)) -> tp1(leaf)
+  inv-treelist(cons(ns,nss)) -> tp1(bin(t1,t2)) | inv-appendn(ns,nss) -> tp2(u1,u2), inv-treelist(u1) -> tp1(t1), inv-treelist(u2) -> tp1(t2)
+  inv-appendn(nil,ys) -> tp2(nil,ys)
+  inv-appendn(ws,cons(x,zss)) -> tp2(cons(x,xs),ys) | inv-inc(ws) -> tp1(zs), inv-appendn(zs,zss) -> tp2(xs,ys)
+  inv-inc(cons(0,nil)) -> tp1(nil)
+  inv-inc(cons(1,xs)) -> tp1(cons(0,xs))
+  inv-inc(cons(0,ys)) -> tp1(xs) | inv-inc(ys) -> tp1(xs)
+)

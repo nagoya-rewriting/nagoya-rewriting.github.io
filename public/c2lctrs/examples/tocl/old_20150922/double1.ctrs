@@ -1,0 +1,39 @@
+THEORY ints;
+LOGIC QF_LIA;
+SOLVER internal;
+
+SIGNATURE
+  double1: Int => result_double1;
+  u_1: Int * Int => result_double1;
+  u_2: Int * Int * Int => result_double1;
+  u_3: Int * Int * Int => result_double1;
+  u_4: Int * Int * Int * result_sucsuc => result_double1;
+  u_5: Int * Int * Int * Int => result_double1;
+  err_double1: result_double1;
+  u_6: Int * Int * Int => result_double1;
+  u_7: Int * Int * Int => result_double1;
+  u_8: Int * Int * Int => result_double1;
+  u_9: Int * Int * Int => result_double1;
+  ret_double1: Int => result_double1;
+  sucsuc: Int => result_sucsuc;
+  ret_sucsuc: Int => result_sucsuc;
+  !INTEGER;
+
+RULES
+  double1(x_1) -> u_1(x_1, 1);
+  u_1(x_1, i_2) -> u_2(x_1, i_2, 0);
+  u_2(x_1, i_2, z_2) -> u_3(x_1, 1, z_2);
+  u_3(x_1, i_2, z_2) -> u_4(x_1, i_2, z_2, sucsuc(z_2)) <-- [(i_2 <= x_1)];
+  u_4(x_1, i_2, z_2, ret_sucsuc(w_1)) -> u_5(x_1, i_2, z_2, w_1);
+  u_4(x_1, i_2, z_2, err_sucsuc) -> err_double1;
+  u_5(x_1, i_2, z_2, w_1) -> u_6(x_1, i_2, w_1);
+  u_6(x_1, i_2, z_2) -> u_7(x_1, i_2, z_2);
+  u_7(x_1, i_2, z_2) -> u_8(x_1, i_2, z_2);
+  u_8(x_1, i_2, z_2) -> u_9(x_1, (i_2 + 1), z_2);
+  u_9(x_1, i_2, z_2) -> u_3(x_1, i_2, z_2);
+  u_3(x_1, i_2, z_2) -> ret_double1(z_2) <-- [(i_2 > x_1)];
+  sucsuc(x_1) -> ret_sucsuc((x_1 + 2));
+
+QUERY simplification [sucsuc double1]
+
+END OF FILE

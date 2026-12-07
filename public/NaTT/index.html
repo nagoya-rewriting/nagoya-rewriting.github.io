@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=Shift_JIS">
+<title>The Nagoya Termination Tool</title>
+<style type="text/css">
+<!--
+  body { font:normal medium "Times New Roman",Times,serif; }
+  code { font:normal medium "Courier",monospace; }
+  var { font:italic medium "Times New Roman",Times,serif ! important; }
+  .key { color:black; }
+  .key a { color:black; text-decoration:none; }
+  .key a:hover { text-decoration:underline; }
+  .author {}
+  .author:after { font-weight:normal; white-space: pre; content:"\A"; }
+  .title { font-weight:bold; }
+  .title:after { font-weight:normal; white-space: pre; content:"."; }
+  .booktitle { font-style:italic; }
+  .institute { font-style:italic; }
+  .event { font-style:italic; }
+  .place {}
+  .month {}
+  .year {}
+  .note {}
+  table.bibliography td.anchor { font-weight:bold; }
+
+-->
+</style>
+</head>
+<body>
+
+<h1>The Nagoya Termination Tool (NaTT)</h1>
+
+<h2>Features</h2>
+
+NaTT <span class=key>[<a href='#YKS14'>YKS14</a>]</span> is a termination prover for term rewrite systems (TRSs),
+which is special for:
+<ul>
+ <li>its power due to the implementation of the
+  <i>weighted path order (WPO)</i> <span class=key>[<a href='#YKS13a'>YKS13a</a>, <a href='#YKS15'>YKS15</a>]</span>,
+ <li>its efficiency due to the strong cooperation with external SMT solvers, and
+ <li>use of the DP framework for proving <i>relative termination</i> <span class=key>[<a href='#INVY15'>INVY15</a>]</span>.
+</ul>
+
+<h2>News</h2>
+<table>
+ <tr><td>2022/07/12<td>Version 2.3: For competitions.
+ <tr><td>2022/01/17<td>Version 2.1.1: Bugfix (thanks to Kiraku Shintani and Nao Hirokawa)
+ <tr><td>2021/05/07<td>Version 2.1: New XML-based interface and new multi-dimensional intepretations.
+ <tr><td>2019/05/27<td>Version 1.9: Supported probabilistic rewriting.
+ <tr><td>2019/02/14<td>Version 1.8: Release for a TACAS paper <span class=key>[<a href='#SY19'>SY19</a>]</span>.
+ <tr><td>2016/09/12<td>Version 1.6: Competition version.
+ <tr><td>2016/04/21<td>Version 1.5: Supported AC termination
+  (certifiable, via experimental option <code>-x</code>).
+ <tr><td>2016/02/07<td>Version 1.4: A bugfix for relative termination.
+ <tr><td>2015/07/02<td>Version 1.3: Competition version.
+ <tr><td>2015/02/22<td>Version 1.2: Supported relative termination.
+ <tr><td>2014/06/17<td>Version 1.1 released.
+ <tr><td>2014/02/12<td>Version 1.0 released.
+</table>
+
+<h2>Downloads</h2>
+NaTT Version 2.3
+<a href='downloads/NaTT.2.3.tar.gz'>[OCaml code]</a>
+
+<h2>Third Party Libraries</h2>
+NaTT is linked with
+<a href='http://ocamlgraph.lri.fr/'>ocamlgraph</a>.
+
+<h2>Documentation</h2>
+
+The command line of NaTT is in the following syntax:
+
+<p><code>
+	./NaTT [<var>file</var>] [<var>option</var>]... [<var>processor</var>]...
+</code>
+</p>
+
+<p>
+The TRS whose termination should be verified is read from either
+the specified <var>file</var> or the standard input.
+The format should follow
+<a href='natt-xml.html'>an XML format</a>.
+</p>
+
+<span style="color:red">This section is under revision!</span>
+
+<p>
+To execute NaTT, an <a href='http://www.smtlib.org/'>SMT-LIB 2.0</a>
+compliant solver must be installed.
+The following options are provided for specifying such an SMT solver for
+back-end of NaTT:
+<ul>
+ <li><code>--smt &quot;<var>command</var>&quot;</code>:
+  Uses the solver invoked by <var>command</var> for back-end.
+  The solver should be configured to process SMT-LIB 2.0 scripts given
+  through the standard input.
+ <li><code>--z3</code>:
+  Specifies <a href='http://z3.codeplex.com/'>Z3</a> version 4.0 or later
+  for back-end.
+  This option, choosen by default,
+  is a shorthand for <code>--smt &quot;z3 -smt2 -in&quot;</code>.
+ <li><code>--cvc4</code>:
+  Specifies <a href='http://cvc4.cs.nyu.edu/'>CVC4</a> for backend.
+  Equivalent to <code>--smt &quot;cvc4 --incremental --produce-models&quot;</code>
+</ul>
+</p>
+
+<p>
+NaTT is based on the <i>dependency pair (DP) framework</i>
+<span class=key>[<a href='#AG00'>AG00</a>, <a href='#HM04a'>HM04a</a>, <a href='#GTS04'>GTS04</a>]</span>.
+The following DP processors are available:
+<ul>
+ <li><code>EDG</code><br>
+  The <i>estimated dependency graph</i> processor 
+  <span class=key>[<a href='#AG00'>AG00</a>, <a href='#HM04a'>HM04a</a>, <a href='#GTS05'>GTS05</a>]</span>.
+ <li><code>UNCURRY</code><br>
+  The <i>uncurrying processor</i> <span class=key>[<a href='#HMZ13'>HMZ13</a>, <a href='#ST11'>ST11</a>]</span>.
+  Currently, it can be applied only right before the <code>EDG</code> processor.
+ <li><code>LOOP</code><br>
+  A naive loop detection. Currenly, it can be applied only at the last.
+ <li><code>WPO [<var>option</var>]</code><br>
+  The <i>weighted path order</i> <span class=key>[<a href='#YKS13a'>YKS13a</a>, <a href='#YKS15'>YKS15</a>]</span> forms the core of NaTT.
+  It is applied as a <i>reduction pair processor</i>
+  if it is specified after <code>EDG</code>, and as
+  a <i>rule removal processor</i> <span class=key>[<a href='#GTS04'>GTS04</a>]</span> otherwise.
+  For the latter case,
+  a care must be taken not to break monotonicity when choosing options.
+  Following options are available:
+  <ul>
+   <li><code>-a:</code><var>algebra</var><br>
+    Specifies a template algebra for weights in 
+    <code>pol</code>,
+    <code>max</code>, or
+    <code>mpol</code>. (default: <code>pol</code>)
+   <li><code>-w[:neg]/-W</code><br>
+    Enable/disable weights.
+    Negative constants are also allowed if <code>:neg</code> is specified
+    (cf. <span class=key>[<a href='#HM04b'>HM04b</a>]</span>).
+    (default: enabled, non-negative)
+   <li><code>-c[:<var>n</var>]/-C</code><br>
+    Enable/disable coefficients.
+    If <var>n</var> is the character <code>b</code> or <code>t</code>,
+    then coefficients are in {0,1} or {0,1,2}, resp. and encoded in linear formulas.
+    If <var>n</var> is a number or omitted, then coefficients are
+    natural numbers (below <var>n</var>) and encoded in nonlinear formulas.
+    For the latter case, the back-end SMT solver must support QF-NIA logic.
+    For rule removal processors, 1 is added to (top-left elements of) coefficients
+    to maintain monotonicity.
+   <li><code>--dim:<var>n</var></code><br>
+    Uses the matrix interpretation of dimmension <var>n</var> for weights.
+    Currently, this option cannot be combined with
+    <code>-a:max</code> or <code>-a:mpol</code> options.
+   <li><code>-s:{t/p/e}</code><br>
+    Use total / partial <span class=key>[<a href='#YKS13b'>YKS13b</a>]</span> / empty statuses.
+   <li><code>-p[:s]/-P</code><br>
+    Enable/Disable (strict) precedences.
+   <li><code>-f/-F</code><br>
+    Enable/Disable collapsing argument filters.
+   <li><code>-Z</code><br>
+    Exclude 0 from the domain of the weight algebra (for KBO).
+   <li><code>--adm</code><br>
+    Imposes the admissibility constraint (for KBO).
+  </ul>
+</ul>
+The following well-known reduction pairs are also supported,
+which are obtained as instances of WPO:
+<ul>
+ <li>
+  The <i>Knuth-Bendix order</i> <span class=key>[<a href='#KB70'>KB70</a>]</span>  (with argument filters <span class=key>[<a href='#AG00'>AG00</a>]</span>) is obtained as <code>KBO</code>,
+  which is a shorthand for <code>WPO -Z --adm</code>.
+ <li>
+  The <i>transfinite KBO</i> <span class=key>[<a href='#LW07'>LW07</a>, <a href='#WZM12'>WZM12</a>]</span>  can be obtained as <code>KBO -c[:<var>n</var>]</code>.
+ <li>
+  The <i>polynomial interpretation method</i> <span class=key>[<a href='#L75'>L75</a>]</span> is obtained as
+  <code>POLO</code>, which is a shorthand for <code>WPO -s:e -P -F</code>.
+ <li>
+  The <i>matrix interpretation method</i> <span class=key>[<a href='#HW06'>HW06</a>, <a href='#EWZ08'>EWZ08</a>]</span>  can be obtained as <code>POLO --dim <var>n</var></code>,
+  where <var>n</var> is the dimension.
+ <li>
+  Certain forms of <i>max-polynomial interpretations</i> <span class=key>[<a href='#FGMSTZ08'>FGMSTZ08</a>]</span>  is obtained as <code>POLO -a:mpol</code>.
+ <li>
+  The lexicographic path order <span class=key>[<a href='#KL80'>KL80</a>]</span> (with argument filters)
+  is obtained as <code>LPO</code>, a shorthand for <code>WPO -a:max -W</code>.
+ <li>
+  The recursive path order <span class=key>[<a href='#D82'>D82</a>]</span> (with argument filters)
+  is obtained as <code>RPO</code>, a shorthand for <code>WPO -a:max -W --mset</code>.
+</ul>
+
+<h2>Contact</h2>
+
+In case you find bugs, comments, or suggestions,
+please contact the author:
+<a href='http://cl-informatik.uibk.ac.at/users/ayamada'>Akihisa Yamada</a>.
+
+<h2>References</h2>
+
+ <table class=bibliography cellspacing=5>
+  <tr>
+   <td valign=top class=anchor><a name='AG00'>[AG00]</a>
+   <td>
+    <span class=author>T.&nbsp;Arts, J.&nbsp;Giesl</span>
+    <span class=title>Termination of Term Rewriting Using Dependency Pairs</span>
+    <span class=booktitle>TCS</span>,
+    <span class=pages>236(1-2):133&ndash;178</span>,
+    <span class=year>2000</span>.
+  <tr>
+   <td valign=top class=anchor><a name='D82'>[D82]</a>
+   <td>
+    <span class=author>N.&nbsp;Dershowitz</span>
+    <span class=title>Orderings for term-rewriting systems</span>
+    <span class=booktitle>TCS</span>,
+    <span class=pages>17(3):279&ndash;301</span>,
+    <span class=year>1982</span>.
+  <tr>
+   <td valign=top class=anchor><a name='EWZ08'>[EWZ08]</a>
+   <td>
+    <span class=author>J.&nbsp;Endrullis, J.&nbsp;Waldmann, H.&nbsp;Zantema</span>
+    <span class=title>Matrix Interpretations for Proving Termination of Term Rewriting</span>
+    <span class=booktitle>JAR</span>,
+    <span class=pages>40(2-3):195&ndash;220</span>,
+    <span class=year>2008</span>.
+  <tr>
+   <td valign=top class=anchor><a name='FGMSTZ08'>[FGMSTZ08]</a>
+   <td>
+    <span class=author>C.&nbsp;Fuhs, J.&nbsp;Giesl, A.&nbsp;Middeldorp, P.&nbsp;Schneider-Kamp, R.&nbsp;Thiemann, H.&nbsp;Zankl</span>
+    <span class=title>Maximal Termination</span>
+    In <span class=booktitle>RTA 2008</span>,
+    <span class=series>LNCS 5117</span>,
+    <span class=pages>pp. 110&ndash;125</span>,
+    <span class=year>2008</span>.
+  <tr>
+   <td valign=top class=anchor><a name='GTS04'>[GTS04]</a>
+   <td>
+    <span class=author>J.&nbsp;Giesl, R.&nbsp;Thiemann, P.&nbsp;Schneider-Kamp</span>
+    <span class=title>The Dependency Pair Framework: Combining Techniques for Automated Termination Proofs</span>
+    In <span class=booktitle>LPAR 2004</span>,
+    <span class=series>LNAI 3452</span>,
+    <span class=pages>pp. 75&ndash;90</span>,
+    <span class=year>2004</span>.
+  <tr>
+   <td valign=top class=anchor><a name='GTS05'>[GTS05]</a>
+   <td>
+    <span class=author>J.&nbsp;Giesl, R.&nbsp;Thiemann, P.&nbsp;Schneider-Kamp</span>
+    <span class=title>Proving and Disproving Termination of Higher-Order Functions</span>
+    In <span class=booktitle>FroCoS 2005</span>,
+    <span class=series>LNAI 3717</span>,
+    <span class=pages>pp. 216&ndash;231</span>,
+    <span class=year>2005</span>.
+  <tr>
+   <td valign=top class=anchor><a name='HM04a'>[HM04a]</a>
+   <td>
+    <span class=author>N.&nbsp;Hirokawa, A.&nbsp;Middeldorp</span>
+    <span class=title>Dependency Pairs Revisited</span>
+    In <span class=booktitle>RTA 2004</span>,
+    <span class=series>LNCS 3091</span>,
+    <span class=pages>pp. 249&ndash;268</span>,
+    <span class=year>2004</span>.
+  <tr>
+   <td valign=top class=anchor><a name='HM04b'>[HM04b]</a>
+   <td>
+    <span class=author>N.&nbsp;Hirokawa, A.&nbsp;Middeldorp</span>
+    <span class=title>Polynomial Interpretations with Negative Coefficients</span>
+    In <span class=booktitle>AISC 2004</span>,
+    <span class=series>LNAI 3249</span>,
+    <span class=pages>pp. 185&ndash;198</span>,
+    <span class=year>2004</span>.
+  <tr>
+   <td valign=top class=anchor><a name='HMZ13'>[HMZ13]</a>
+   <td>
+    <span class=author>N.&nbsp;Hirokawa, A.&nbsp;Middeldorp, H.&nbsp;Zankl</span>
+    <span class=title>Uncurrying for Termination and Complexity</span>
+    <span class=booktitle>JAR</span>,
+    <span class=pages>50(3):279&ndash;315</span>,
+    <span class=year>2013</span>.
+  <tr>
+   <td valign=top class=anchor><a name='HW06'>[HW06]</a>
+   <td>
+    <span class=author>D.&nbsp;Hofbauer, J.&nbsp;Waldmann</span>
+    <span class=title>Termination of String Rewriting with Matrix Interpretations</span>
+    In <span class=booktitle>RTA 2006</span>,
+    <span class=series>LNCS 4098</span>,
+    <span class=pages>pp. 328&ndash;342</span>,
+    <span class=year>2006</span>.
+  <tr>
+   <td valign=top class=anchor><a name='INVY15'>[INVY15]</a>
+   <td>
+    <span class=author>J.&nbsp;Iborra, N.&nbsp;Nishida, G.&nbsp;Vidal, A.&nbsp;Yamada</span>
+    <span class=title>Reducing Relative Termination to Dependency Pair Problems</span>
+    In <span class=booktitle>CADE-25</span>,
+    <span class=series>LNCS 9195</span>,
+    <span class=pages>pp. 163&ndash;178</span>,
+    <span class=year>2015</span>.
+  <tr>
+   <td valign=top class=anchor><a name='KB70'>[KB70]</a>
+   <td>
+    <span class=author>D.E.&nbsp;Knuth, P.&nbsp;Bendix</span>
+    <span class=title>Simple Word Problems in Universal Algebras</span>
+    In <span class=booktitle>Computational Problems in Abstract Algebra</span>,
+    <span class=pages>pp. 263&ndash;297</span>,
+    <span class=publisher>Pergamon Press</span>,
+    <span class=year>1970</span>.
+  <tr>
+   <td valign=top class=anchor><a name='KL80'>[KL80]</a>
+   <td>
+    <span class=author>S.&nbsp;Kamin, J.-J.&nbsp;L&eacute;vy</span>
+    <span class=title>Two generalizations of the recursive path ordering</span>
+    Unpublished note,
+    <span class=institution>Dept. of Comuter Science, Univ. of Illinois</span>,
+    <span class=year>1980</span>.
+  <tr>
+   <td valign=top class=anchor><a name='L75'>[L75]</a>
+   <td>
+    <span class=author>D.&nbsp;Lankford</span>
+    <span class=title>Canonical algebraic simplification in computational logic</span>
+    Technical Report ATP-25,
+    <span class=institution>University of Texas</span>,
+    <span class=year>1975</span>.
+  <tr>
+   <td valign=top class=anchor><a name='LW07'>[LW07]</a>
+   <td>
+    <span class=author>M.&nbsp;Ludwig, U.&nbsp;Waldmann</span>
+    <span class=title>An Extension of the Knuth-Bendix Ordering with LPO-Like Properties</span>
+    In <span class=booktitle>LPAR 2007</span>,
+    <span class=series>LNAI 4790</span>,
+    <span class=pages>pp. 348&ndash;362</span>,
+    <span class=year>2007</span>.
+  <tr>
+   <td valign=top class=anchor><a name='ST11'>[ST11]</a>
+   <td>
+    <span class=author>C.&nbsp;Sternagel, R.&nbsp;Thiemann</span>
+    <span class=title>Generalized and Formalized Uncurrying</span>
+    In <span class=booktitle>FroCoS 2011</span>,
+    <span class=series>LNAI 6989</span>,
+    <span class=pages>pp. 243&ndash;258</span>,
+    <span class=year>2011</span>.
+  <tr>
+   <td valign=top class=anchor><a name='SY19'>[SY19]</a>
+   <td>
+    <span class=author>C.&nbsp;Sternagel, A.&nbsp;Yamada</span>
+    <span class=title>Reachability Analysis for Termination and Confluence of Rewriting</span>
+    In <span class=booktitle>TACAS 2019</span>,
+    <span class=year>2019</span>.
+  <tr>
+   <td valign=top class=anchor><a name='WZM12'>[WZM12]</a>
+   <td>
+    <span class=author>S.&nbsp;Winkler, H.&nbsp;Zankl, A.&nbsp;Middeldorp</span>
+    <span class=title>Ordinals and Knuth-Bendix Orders</span>
+    In <span class=booktitle>LPAR 2012</span>,
+    <span class=series>LNCS ARCoSS 7180</span>,
+    <span class=pages>pp. 420&ndash;434</span>,
+    <span class=year>2012</span>.
+  <tr>
+   <td valign=top class=anchor><a name='YKS13a'>[YKS13a]</a>
+   <td>
+    <span class=author>A.&nbsp;Yamada, K.&nbsp;Kusakari, T.&nbsp;Sakabe</span>
+    <span class=title>Unifying the Knuth-Bendix, Recursive Path and Polynomial Orders</span>
+    In <span class=booktitle>PPDP 2013</span>,
+    <span class=pages>pp. 181&ndash;192</span>,
+    <span class=year>2013</span>.
+  <tr>
+   <td valign=top class=anchor><a name='YKS13b'>[YKS13b]</a>
+   <td>
+    <span class=author>A.&nbsp;Yamada, K.&nbsp;Kusakari, T.&nbsp;Sakabe</span>
+    <span class=title>Partial Status for KBO</span>
+    In <span class=booktitle>WST 2013</span>,
+    <span class=pages>pp. 74&ndash;78</span>,
+    <span class=year>2013</span>.
+  <tr>
+   <td valign=top class=anchor><a name='YKS14'>[YKS14]</a>
+   <td>
+    <span class=author>A.&nbsp;Yamada, K.&nbsp;Kusakari, T.&nbsp;Sakabe</span>
+    <span class=title>Nagoya Termination Tool</span>
+    In <span class=booktitle>RTAi-TLCA 2014</span>,
+    <span class=series>LNCS 8560</span>,
+    <span class=pages>pp. 466&ndash;475</span>,
+    <span class=year>2014</span>.
+  <tr>
+   <td valign=top class=anchor><a name='YKS15'>[YKS15]</a>
+   <td>
+    <span class=author>A.&nbsp;Yamada, K.&nbsp;Kusakari, T.&nbsp;Sakabe</span>
+    <span class=title>A Unified Order for Termination Proving</span>
+    <span class=booktitle>SCP</span>,
+    <span class=pages>111:110&ndash;134</span>,
+    <span class=year>2015</span>.
+ </table>
+
+</body>
+</html>

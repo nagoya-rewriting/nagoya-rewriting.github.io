@@ -1,0 +1,786 @@
+<html>
+<head>
+<title>repius</title>
+</head>
+<body>
+Updated: 
+Oct 21, 2015<hr>
+<h1>REPIUS:
+<small>
+<font color="red">RE</font>write-<font color="red">P</font>rogram
+<font color="red">I</font>nversion
+and
+<font color="red">U</font>nraveling
+<font color="red">S</font>ystem
+</small>
+</h1>
+<h2>Ver. 1.2a</h2>
+
+<hr>
+<h4>News</h4>
+
+<dl>
+<dt>December 16, 2014</dt>
+<dd>
+     The conversion to tail-recursion was incorporated by Takayuki Kuroda.
+</dd>
+<dt>June 27, 2012</dt>
+<dd>
+     MSV is correct for constructor TRSs w.r.t. constructor-based
+     reduction.
+</dd>
+<!--
+ <dt>March 9, 2012</dt>
+ <dd>
+      <big><strong><font color="red">
+	   MSV is beeing developed now and the correctness is not guaranteed!
+	   </font></strong></big>
+      </dd>
+</dl>
+-->
+
+<hr>
+<h4>Contents</h4>
+<ul>
+ <li><a href="#feature">What is REPIUS?</a></li>
+ <li><a href="#history">History</a></li>
+ <li><a href="#wui">Web interface</a></li>
+ <li><a href="#download">Download</a></li>
+ <li><a href="#how2use">How to use</a></li>
+ <li><a href="#input">Input files</a></li>
+ <li><a href="#benchmarks">Benchmarks</a></li>
+ <li><a href="#references">References</a></li>
+ <li><a href="#contact">Contact</a></li>
+</ul>
+<hr>
+<a name="feature"><h2>What is REPIUS?</h2></a>
+
+<p>
+REPIUS is a tool that (fully or partially) <i>inverts</i> a constructor TRS 
+written in a <code>.trs</code> file and <i>unravels</i> the resulting 
+inverse CTRS.
+The prototype (Ver. 0.x) was developed following the approach in [<a
+href="#NSS05rta">NSS05a</a>] and optionally employs <i>unraveling</i>
+transformations as a post-process of inversion.
+The current version was wholly implemented, introducing a new approach to
+tail-recursive functions into the previous approach to full inversion
+[<a href="#NSS05ieice">NSS05b</a>].
+The <i>MSV</i> transformation [<a href="#NV12">NV12</a>] can be
+optionally applied to inverted systems.
+<!--
+The unraveling step will be implemented as an option of postprocess of 
+inversion.
+-->
+The partial inversion approach [<a href="#NSS05rta">NSS05a</a>] will be implemented
+as an extension.
+</p>
+
+<p>
+The current implementation is based on the technique in [<a href="#NV11">NV11</a>]. 
+</p>
+
+<hr>
+<a name="history"><h2>History</h2></a>
+
+<dl>
+ <dt>Ver. 1.1c (June 27, 2012)</dt>
+ <dd>MSV transformation was completed.</dd>
+ <dt>Ver. 1.1b (January 25, 2012)</dt>
+ <dd>The options <code>-noinversion</code>, <code>-version</code> and
+      <code>-verbose</code> were added.
+      </dd>
+ <dt>Ver. 1.1 (January 24, 2012)</dt>
+ <dd>
+      The <i>MSV</i> transformation [<a href="#NV12">NV12</a>] and
+      <i>unraveling</i> transformations were added.
+      </dd>
+ <dt>Ver. 1.0 (January 11, 2012)</dt>
+ <dd>
+      Adapted to <code>du</code> operator.
+      </dd>
+</dl>
+
+<hr>
+<a name="wui"><h2>Web Interface</h2></a>
+
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+
+<hr>
+<a name="download"><h2>Download</h2></a>
+
+<p><b><font color="red">!! The download version is now
+   outdated. !!</font></b></p>
+
+<p>This is written in OCaml and compiled by 
+<a href="http://ocamljava.x9c.fr/">OCaml-Java</a> (<code>ocamljava 1.4</code>).</p>
+
+<blockquote>
+<a href="repius.jar">repius.jar</a>
+(Jun 27, 2012)</blockquote>
+
+
+<hr>
+<a name="how2use"><h2>How to Use</h2></a>
+
+<p>
+Note: Java 1.6 is required.
+</p>
+
+<ul>
+<li>standard (containing the latest approach, without any options)
+<blockquote>
+<code>java -jar repius.jar </code><i>filename</i>
+</blockquote>
+</li>
+<li>full inversion based on our previous full inversion method [<a href="#NSS05ieice">NSS05b</a>]
+<blockquote>
+<code>java -jar repius.jar -ieice05 [--sp] </code><i>filename</i>
+</blockquote>
+The suboption <code>--sp</code> provides the special rules for each inverses.
+</li>
+<li>Other options:
+     <dl>
+      <dt><code>-noinversion</code></dt>
+      <dd>
+	   The inversion phase is skipped if this option is specified.
+	   This option enables the system to perform the MST
+	   transformation or unravelings transformations.
+	   </dd>
+      <dt><code>-msv</code> [<code>--depth</code><i>n</i>]</dt>
+      <dd>
+	   The MSV transformation is applied to inverted CTRSs if this
+	   option is specified.
+	   The suboption <code>--depth</code><i>n</i> specifies the
+	   depth of leftmost innermost basic narrowing trees used in 
+	   the transformation, e.g., <code>--depth1</code>.
+	   The default depth is <var>2 * m + 1</var> where <var>m</var>
+	   is the maximum number of conditions in rewrite rules.
+	   </dd>
+      <dt><code>-U</code> [<code>--original</code> |
+	   <code>--optimized</code>]</dt> 
+      <dd>
+	   One unraveling transformations for DCTRSs is applied to the final
+	   result, i.e., this is used after applying the MSV
+	   transformation if <code>-msv</code> is specified.
+	   The default is Ohlebusch's one.
+	   Marchiori's original one is used if the suboption
+	   <code>--original</code> is specified, and the optimized one
+	   is used if the suboption <code>--optimized</code> is used.
+	   </dd>
+      <dt><code>-version</code></dt>
+      <dd>
+	   The version is shown if this option is specified.
+	   </dd>
+      <dt><code>-verbose</code></dt>
+      <dd>
+	   Intermediate results are shown as comments in
+	   <code>.trs</code> format if this option is specified.
+	   </dd>
+     </dl>
+     </li>
+
+     <li>Any other options <code>-</code><i>opt</i> are ignored.</li>
+
+</ul>
+
+<hr>
+<a name="input"><h2>Input Files</h2></a>
+
+<p>
+Repius recognizes <a href="http://www.lri.fr/~marche/tpdb/format.html"><code>.trs</code> format files</a>, 
+CTRSs in which satisfy
+all of the following:
+<ul>
+ <li>the CTRSs are constructor systems, except for <code>du</code>
+      operator (see <code>pack.trs</code>)</li>
+ <li><cod>du</code> is used in conditional parts, with one of the
+following forms:
+<ul>
+ <li><code>du(single(<i>t1</i>)) -> pair(<i>u1</i>,<i>u2</i>)</code>, </li>
+ <li><code>du(pair(<i>t1</i>,<i>t2</i>)) -> single(<i>u1</i>)</code>, or </li>
+ <li><code>du(pair(<i>t1</i>,<i>t2</i>)) ->
+      pair(<i>u1</i>,<i>u2</i>)</code>, </li> 
+</ul>
+where <i>u1</i>, <i>u2</i> are constuctor terms.
+</li>
+<li>...</li>
+<!--
+ <li></li>
+ <li></li>
+ <li></li>
+ <li></li>
+ <li></li>
+-->
+</uL>
+</p>
+
+<hr>
+<a name="benchmarks"><h2>Benchmarks</h2></a>
+
+<h3>Original ones from Gl&uuml;ck and Kawabe's papers [APLAS 2003,
+Fundam. Inform. 66(4), and PADL 2005]</h3>
+<table border="1">
+<tr>
+<th>name</th>
+<th>.fct style</th>
+<th>.trs style</th>
+<th>remarks</th>
+<th>wui</th>
+</tr>
+<tr>
+<td>snoc</td>
+<td><a href="benchmarks/snoc.fct">snoc.fct</a></td>
+<td><a href="benchmarks/snoc.trs">snoc.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>reverse</td>
+<td><a href="benchmarks/reverse.fct">reverse.fct</a></td>
+<td><a href="benchmarks/reverse.trs">reverse.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>snocrev</td>
+<td><a href="benchmarks/snocrev.fct">snocrev.fct</a></td>
+<td><a href="benchmarks/snocrev.trs">snocrev.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>double</td>
+<td><a href="benchmarks/double.fct">double.fct</a></td>
+<td><a href="benchmarks/double.trs">double.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>mirror</td>
+<td><a href="benchmarks/mirror.fct">mirror.fct</a></td>
+<td><a href="benchmarks/mirror.trs">mirror.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>zip</td>
+<td><a href="benchmarks/zip.fct">zip.fct</a></td>
+<td><a href="benchmarks/zip.trs">zip.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>inc</td>
+<td><a href="benchmarks/inc.fct">inc.fct</a></td>
+<td><a href="benchmarks/inc.trs">inc.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>unbin</td>
+<td><a href="benchmarks/unbin.fct">unbin.fct</a></td>
+<td><a href="benchmarks/unbin.trs">unbin.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>octbin</td>
+<td><a href="benchmarks/octbin.fct">octbin.fct</a></td>
+<td><a href="benchmarks/octbin.trs">octbin.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>treelist</td>
+<td><a href="benchmarks/treelist.fct">treelist.fct</a></td>
+<td><a href="benchmarks/treelist.trs">treelist.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>treepaths</td>
+<td><a href="benchmarks/treepaths.fct">treepaths.fct</a></td>
+<td><a href="benchmarks/treepaths.trs">treepaths.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>pack</td>
+<td><a href="benchmarks/pack.fct">pack.fct</a></td>
+<td><a href="benchmarks/pack.trs">pack.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>pack-bin</td>
+<td><a href="benchmarks/packbin.fct">packbin.fct</a></td>
+<td><a href="benchmarks/packbin.trs">packbin.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>print-sexp</td>
+<td><a href="benchmarks/printsexp.fct">printsexp.fct</a></td>
+<td><a href="benchmarks/printsexp.trs">printsexp.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>print-xml</td>
+<td><a href="benchmarks/printxml.fct">printxml.fct</a></td>
+<td><a href="benchmarks/printxml.trs">printxml.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+</table>
+
+<h3>Variants of original ones [<a href="#NV11">NV11</a>]</h3>
+<table border="1">
+<tr>
+<th>name</th>
+<th>.fct style</th>
+<th>.trs style</th>
+<th>remarks</th>
+<th>wui</th>
+</tr>
+<tr>
+<td>reverse2</td>
+<td><a href="benchmarks/reverse2.fct">reverse2.fct</a></td>
+<td><a href="benchmarks/reverse2.trs">reverse2.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>unbin2</td>
+<td><a href="benchmarks/unbin2.fct">unbin2.fct</a></td>
+<td><a href="benchmarks/unbin2.trs">unbin2.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>unbin3</td>
+<td><a href="benchmarks/unbin3.fct">unbin3.fct</a></td>
+<td><a href="benchmarks/unbin3.trs">unbin3.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>treelist2</td>
+<td><a href="benchmarks/treelist2.fct">treelist2.fct</a></td>
+<td><a href="benchmarks/treelist2.trs">treelist2.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+</table>
+
+<h3>Ones obtained from the above by applying the inversion method [<a href="#NV11">NV11</a>]</h3>
+
+<table border="1">
+<tr>
+<th>name</th>
+<th>.fct style</th>
+<th>.trs style</th>
+<th>remarks</th>
+<th>wui</th>
+</tr>
+<tr>
+<td>inv-reverse</td>
+<td><a href="benchmarks/inv-reverse.fct">inv-reverse.fct</a></td>
+<td><a href="benchmarks/inv-reverse.trs">inv-reverse.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>inv-unbin</td>
+<td><a href="benchmarks/inv-unbin.fct">inv-unbin.fct</a></td>
+<td><a href="benchmarks/inv-unbin.trs">inv-unbin.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>inv-treepaths</td>
+<td><a href="benchmarks/inv-treepaths.fct">inv-treepaths.fct</a></td>
+<td><a href="benchmarks/inv-treepaths.trs">inv-treepaths.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+</table>
+
+<h3>Ones obtained from the original and variants above by applying LRinv
+(Gl&uuml;ck and Kawabe's method) [APLAS 2003,
+Fundam. Inform. 66(4), and PADL 2005]</h3>
+
+<table border="1">
+<tr>
+<th>name</th>
+<th>.fct style</th>
+<th>.trs style</th>
+<th>remarks</th>
+<th>wui</th>
+</tr>
+<tr>
+<td>lrinv-reverse</td>
+<td><a href="benchmarks/lrinv-reverse.fct">lrinv-reverse.fct</a></td>
+<td><a href="benchmarks/lrinv-reverse.trs">lrinv-reverse.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>lrinv-unbin</td>
+<td><a href="benchmarks/lrinv-unbin.fct">lrinv-unbin.fct</a></td>
+<td><a href="benchmarks/lrinv-unbin.trs">lrinv-unbin.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>lrinv-treepaths</td>
+<td><a href="benchmarks/lrinv-treepaths.fct">lrinv-treepaths.fct</a></td>
+<td><a href="benchmarks/lrinv-treepaths.trs">lrinv-treepaths.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+</table>
+
+<h3>Ones obtained from the original by transforming into tail recursion [<a href="#NV14">NV14</a>]</h3>
+
+<table border="1">
+<tr>
+<th>name</th>
+<th>.fct style</th>
+<th>.trs style</th>
+<th>remarks</th>
+<th>wui</th>
+</tr>
+<tr>
+<td>snoc-tail</td>
+<td><a href="benchmarks/snoc-tail.fct">snoc-tail.fct</a></td>
+<td><a href="benchmarks/snoc-tail.trs">snoc-tail.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>reverse-tail</td>
+<td><a href="benchmarks/reverse-tail.fct">reverse-tail.fct</a></td>
+<td><a href="benchmarks/reverse-tail.trs">reverse-tail.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>snocrev-tail</td>
+<td><a href="benchmarks/snocrev-tail.fct">snocrev-tail.fct</a></td>
+<td><a href="benchmarks/snocrev-tail.trs">snocrev-tail.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>double-tail</td>
+<td><a href="benchmarks/double-tail.fct">double-tail.fct</a></td>
+<td><a href="benchmarks/double-tail.trs">double-tail.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>mirror-tail</td>
+<td><a href="benchmarks/mirror-tail.fct">mirror-tail.fct</a></td>
+<td><a href="benchmarks/mirror-tail.trs">mirror-tail.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>zip-tail</td>
+<td><a href="benchmarks/zip-tail.fct">zip-tail.fct</a></td>
+<td><a href="benchmarks/zip-tail.trs">zip-tail.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>inc-tail</td>
+<td><a href="benchmarks/inc-tail.fct">inc-tail.fct</a></td>
+<td><a href="benchmarks/inc-tail.trs">inc-tail.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>unbin-tail</td>
+<td><a href="benchmarks/unbin-tail.fct">unbin-tail.fct</a></td>
+<td><a href="benchmarks/unbin-tail.trs">unbin-tail.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>octbin-tail</td>
+<td><a href="benchmarks/octbin-tail.fct">octbin-tail.fct</a></td>
+<td><a href="benchmarks/octbin-tail.trs">octbin-tail.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<!--
+<tr>
+<td>treelist-tail</td>
+<td><a href="benchmarks/treelist-tail.fct">treelist-tail.fct</a></td>
+<td><a href="benchmarks/treelist-tail.trs">treelist-tail.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+-->
+<tr>
+<td>treepaths-tail1</td>
+<td><a href="benchmarks/treepaths-tail1.fct">treepaths-tail1.fct</a></td>
+<td><a href="benchmarks/treepaths-tail1.trs">treepaths-tail1.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>treepaths-tail2</td>
+<td><a href="benchmarks/treepaths-tail2.fct">treepaths-tail2.fct</a></td>
+<td><a href="benchmarks/treepaths-tail2.trs">treepaths-tail2.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>pack-tail</td>
+<td><a href="benchmarks/pack-tail.fct">pack-tail.fct</a></td>
+<td><a href="benchmarks/pack-tail.trs">pack-tail.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>pack-bin-tail</td>
+<td><a href="benchmarks/packbin-tail.fct">packbin-tail.fct</a></td>
+<td><a href="benchmarks/packbin-tail.trs">packbin-tail.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>print-sexp-tail1</td>
+<td><a href="benchmarks/printsexp-tail1.fct">printsexp-tail1.fct</a></td>
+<td><a href="benchmarks/printsexp-tail1.trs">printsexp-tail1.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>print-sexp-tail2</td>
+<td><a href="benchmarks/printsexp-tail2.fct">printsexp-tail2.fct</a></td>
+<td><a href="benchmarks/printsexp-tail2.trs">printsexp-tail2.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>print-xml-tail1</td>
+<td><a href="benchmarks/printxml-tail1.fct">printxml-tail1.fct</a></td>
+<td><a href="benchmarks/printxml-tail1.trs">printxml-tail1.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>print-xml-tail2</td>
+<td><a href="benchmarks/printxml-tail2.fct">printxml-tail2.fct</a></td>
+<td><a href="benchmarks/printxml-tail2.trs">printxml-tail2.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+<tr>
+<td>print-xml-tail3</td>
+<td><a href="benchmarks/printxml-tail3.fct">printxml-tail3.fct</a></td>
+<td><a href="benchmarks/printxml-tail3.trs">printxml-tail3.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+</table>
+
+<h3>Ones from Matsuda's papers</h3>
+
+<table border="1">
+<tr>
+<th>name</th>
+<th>.fct style</th>
+<th>.trs style</th>
+<th>remarks</th>
+<th>wui</th>
+</tr>
+<tr>
+<td>exp</td>
+<td><a href="benchmarks/exp.fct">exp.fct</a></td>
+<td><a href="benchmarks/exp.trs">exp.trs</a></td>
+<td></td>
+<td>
+<p style="border:1px solid #ccc;padding:.8em;background:#f7f7f7">&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;</p>
+</td>
+</tr>
+</table>
+
+<hr>
+<a name="references"><h2>References</h2></a>
+
+<dl compact>
+<dt><a name="NSS01">[NSS01]</a></dt>
+<dd><a href="http://www.sakabe.i.is.nagoya-u.ac.jp/person/nishida/">Naoki Nishida</a>, <a href="/person/sakai/index-en.html">Masahiko Sakai</a>, and <a href="http://www.sakabe.i.is.nagoya-u.ac.jp/~sakabe/index.html">Toshiki Sakabe</a><br>
+<b>Generation of Inverse Term Rewriting Systems for Pure Treeless Functions</b><br>
+In Yoshihito Toyama, editor, 
+<i>Proceedings of the International Workshop on Rewriting in Proof and Computation</i>,<br>
+pp. 188-198, Sendai, Japan, Octber 2001.</dd><br>
+<dt><a name="NSS02">[NSS02]</a></dt>
+<dd><a href="http://www.sakabe.i.is.nagoya-u.ac.jp/person/nishida/">Naoki Nishida</a>, <a href="/person/sakai/index-en.html">Masahiko Sakai</a>, and <a href="http://www.sakabe.i.is.nagoya-u.ac.jp/~sakabe/index.html">Toshiki Sakabe</a><br>
+<b>Generation of a TRS Implementing the Inverses of Pure Treeless Functions</b><br>
+<i>Computer Software</i>, 
+Vol. 19, No. 1, pp. 29-33, January 2002 (in Japanese). 
+</dd><br>
+<dt><a name="NSS05rta">[NSS05a]</a></dt>
+<dd><a href="http://www.sakabe.i.is.nagoya-u.ac.jp/person/nishida/">Naoki Nishida</a>, <a href="/person/sakai/index-en.html">Masahiko Sakai</a>, and <a href="http://www.sakabe.i.is.nagoya-u.ac.jp/~sakabe/index.html">Toshiki Sakabe</a><br>
+<b>Partial Inversion of Constructor Term Rewriting Systems</b><br>
+In J&uuml;rgen Giesl, editor, 
+<i>Proceedings of the 16th International Conference on Rewriting Techniques and Applications</i>, <br>
+Vol. 3467 of Lecture Notes in Computer Science, 
+pp. 264-278. Springer, April 2005. </dd><br>
+<dt><a name="NSS05ieice">[NSS05b]</a></dt>
+<dd><a href="http://www.sakabe.i.is.nagoya-u.ac.jp/person/nishida/">Naoki Nishida</a>, <a href="/person/sakai/index-en.html">Masahiko Sakai</a>, and <a href="http://www.sakabe.i.is.nagoya-u.ac.jp/~sakabe/index.html">Toshiki Sakabe</a><br>
+<b>Generation of Inverse Computation Programs of Constructor Term Rewriting Systems</b><br>
+<i>The IEICE Transactions on Information and Systems</i>,
+Vol. J88-D-I, No. 8, pp. 1171-1183, August 2005 (in Japanese). </dd><br>
+<dt><a name="NS09">[NS09]</a></dt>
+<dd><a href="http://www.sakabe.i.is.nagoya-u.ac.jp/person/nishida/">Naoki Nishida</a> and <a href="/person/sakai/index-en.html">Masahiko Sakai</a><br>
+<b>Completion after Program Inversion of Injective Functions</b><br>
+In <i>Proceedings of the 8th International Workshop on Reduction Strategies in Rewriting and Programming</i>,<br>
+Vol. 237 of Electronic Notes in Theoretical Computer Science, 
+pp. 39-56, April 2009.<br>
+(This is a revised version of the preproceeding for WRS'08.) <br>
+[<a href="./experiments/">experimental results</a>]
+</dd><br>
+<dt><a name="NS10">[NS10]</a></dt>
+<dd><a href="http://www.sakabe.i.is.nagoya-u.ac.jp/person/nishida/">Naoki Nishida</a> and <a href="/person/sakai/index-en.html">Masahiko Sakai</a><br>
+<b>Proving Injectivity of Functions via Program Inversion in Term Rewriting</b><br>
+In Matthias Blume, Naoki Kobayashi, and Germ&aacute;n Vidal, editors, 
+<i>Proceedings of the 10th International Symposium on Functional and Logic Programming</i>, <br>
+Vol. 6009 of Lecture Notes in Computer Science,
+pp. 288-303, Springer, April 2010. </dd><br>
+<dt><a name="NV11">[NV11]</a></dt>
+<dd><a href="http://www.sakabe.i.is.nagoya-u.ac.jp/person/nishida/">Naoki
+     Nishida</a> and <a href="http://users.dsic.upv.es/~gvidal">Germ&aacute;n Vidal</a><br>
+<b>Program Inversion for Tail Recursive Functions</b><br>
+In <i>Proceedings of the 22nd International Conference on Rewriting
+Techniques and Applications (RTA 2011)</i>, Vol. 10 of LIPIcs,
+pp. 283-298, 2011.<br>
+[LIPIcs&#65288;&#12371;&#12398;&#12484;&#12540;&#12523;&#12399;&#29694;&#22312;&#25552;&#20379;&#12375;&#12390;&#12362;&#12426;&#12414;&#12379;&#12435;&#65289;, <a
+href="/person/nishida/rta11/" target="_blank">paper</a>]
+</dd><br>
+
+<dt><a name="NV12">[NV12]</a></dt>
+<dd><a href="http://www.sakabe.i.is.nagoya-u.ac.jp/person/nishida/">Naoki
+     Nishida</a> and <a href="http://users.dsic.upv.es/~gvidal">Germ&aacute;n Vidal</a><br>
+<b>More Specific Term Rewriting Systems</b><br>
+In <i>Proceedings of the 21st International Workshop on Functional and
+(Constraint) Logic Programming (WFLP 2012)</i>, 
+15 pages, 2012.<br>
+[<a href="nv12wflp.pdf" target="_blank">pdf</a>]
+</dd><br>
+
+<dt><a name="NV14">[NV14]</a></dt>
+<dd><a href="http://www.sakabe.i.is.nagoya-u.ac.jp/person/nishida/">Naoki
+     Nishida</a> and <a href="http://users.dsic.upv.es/~gvidal">Germ&aacute;n Vidal</a><br>
+<b>Conversion to tail recursion in term rewriting</b><br>
+<i>The Journal of Logic and Algebraic Programming</i>,
+Vol. 83, Issue 1, pp. 53-63, January 2014.<br>
+[<a href="http://dx.doi.org/10.1016/j.jlap.2013.07.001" target="_blank">link</a>]
+</dd><br>
+
+<hr>
+
+<a name="contact"><h2>Contact</h2></a>
+
+<dl>
+ <dt>Naoki Nishida (Nagoya University)</dt>
+      <dd><code>nishida @ is.nagoya-u.ac.jp</code></dd>
+</dl>
+
+<hr>
+
+</body>
+</html>

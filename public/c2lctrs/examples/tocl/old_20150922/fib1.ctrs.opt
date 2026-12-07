@@ -1,0 +1,11 @@
+SIGNATURE
+  fib1 : Int => result_fib1 ;
+  ret_fib1 : Int => result_fib1 ;
+  u_4 : Int * Int * Int * Int => result_fib1 ;
+  !INTEGER : Int ;
+
+RULES
+  u_4(x_1, i_2, y_2, z_2) -> ret_fib1(y_2) [i_2 >= x_1] ;
+  u_4(x_1, i_2, y_2, z_2) -> u_4(x_1, i_2 + 1, z_2, z_2 + y_2) [i_2 < x_1] ;
+  fib1(x_1) -> u_4(x_1, 0, 0, 1) ;
+

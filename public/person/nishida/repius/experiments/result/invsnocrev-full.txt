@@ -1,0 +1,70 @@
+%%%%%%%% INPUT TRS %%%%%%%%
+(VAR v_2 xs y x v_1)
+(RULES
+  InvSnocrev(Nil) -> Tp1(Nil)
+  InvSnocrev(v_2) -> U_1(InvSnoc(v_2), v_2)
+  U_1(Tp2(v_1, x), v_2) -> U_2(InvSnocrev(v_1), v_2, v_1, x)
+  U_2(Tp1(xs), v_2, v_1, x) -> Tp1(Cons(x, xs))
+  InvSnoc(Cons(y, Nil)) -> Tp2(Nil, y)
+  InvSnoc(Cons(x, v_1)) -> U_3(InvSnoc(v_1), x, v_1)
+  U_3(Tp2(xs, y), x, v_1) -> Tp2(Cons(x, xs), y)
+)
+%%%%%%%% TRY COMPLETION %%%%%%%%
+# Check SN of input TRS: ok
+=== 0 step (preprocess) ===
+(VAR v_2 xs y x v_1)
+(RULES
+  InvSnocrev(v_2) -> U_1(InvSnoc(v_2), v_2)
+  U_1(Tp2(v_1, x), v_2) -> U_2(InvSnocrev(v_1), v_2, v_1, x)
+  U_2(Tp1(xs), v_2, v_1, x) -> Tp1(Cons(x, xs))
+  InvSnoc(Cons(x, v_1)) -> U_3(InvSnoc(v_1), x, v_1)
+  U_3(Tp2(xs, y), x, v_1) -> Tp2(Cons(x, xs), y)
+)
+CP =
+[ Tp1(Nil) = U_1(InvSnoc(Nil), Nil),
+  Tp2(Nil, x) = U_3(InvSnoc(Nil), x, Nil) ]
+=== 1 step ===
+(Selected Equation): U_1(InvSnoc(Nil), Nil) -> Tp1(Nil)
+(VAR v_2 xs y x v_1)
+(RULES
+  InvSnocrev(v_2) -> U_1(InvSnoc(v_2), v_2)
+  U_1(Tp2(v_1, x), v_2) -> U_2(U_1(InvSnoc(v_1), v_1), v_2, v_1, x)
+  U_2(Tp1(xs), v_2, v_1, x) -> Tp1(Cons(x, xs))
+  InvSnoc(Cons(x, v_1)) -> U_3(InvSnoc(v_1), x, v_1)
+  U_3(Tp2(xs, y), x, v_1) -> Tp2(Cons(x, xs), y)
+  U_1(InvSnoc(Nil), Nil) -> Tp1(Nil)
+)
+E =
+[ U_3(InvSnoc(Nil), x, Nil) = Tp2(Nil, x) ]
+=== 2 step ===
+(Selected Equation): U_3(InvSnoc(Nil), x, Nil) -> Tp2(Nil, x)
+(VAR v_2 xs y v_1 x)
+(RULES
+  InvSnocrev(v_2) -> U_1(InvSnoc(v_2), v_2)
+  U_1(Tp2(v_1, x), v_2) -> U_2(U_1(InvSnoc(v_1), v_1), v_2, v_1, x)
+  U_2(Tp1(xs), v_2, v_1, x) -> Tp1(Cons(x, xs))
+  InvSnoc(Cons(x, v_1)) -> U_3(InvSnoc(v_1), x, v_1)
+  U_3(Tp2(xs, y), x, v_1) -> Tp2(Cons(x, xs), y)
+  U_1(InvSnoc(Nil), Nil) -> Tp1(Nil)
+  U_3(InvSnoc(Nil), x, Nil) -> Tp2(Nil, x)
+)
+E =
+[] 
+%%%%%%%% RESULT %%%%%%%%
+Success (2 steps).
+%%%%%%%% TRS %%%%%%%%
+(VAR v_2 xs y v_1 x)
+(RULES
+  InvSnocrev(v_2) -> U_1(InvSnoc(v_2), v_2)
+  U_1(Tp2(v_1, x), v_2) -> U_2(U_1(InvSnoc(v_1), v_1), v_2, v_1, x)
+  U_2(Tp1(xs), v_2, v_1, x) -> Tp1(Cons(x, xs))
+  InvSnoc(Cons(x, v_1)) -> U_3(InvSnoc(v_1), x, v_1)
+  U_3(Tp2(xs, y), x, v_1) -> Tp2(Cons(x, xs), y)
+  U_1(InvSnoc(Nil), Nil) -> Tp1(Nil)
+  U_3(InvSnoc(Nil), x, Nil) -> Tp2(Nil, x)
+)
+%%%%%%%% NOTES %%%%%%%%
+3 times to call AProVE.
+R is CR.
+----
+R is non-overlapping.

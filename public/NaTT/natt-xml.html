@@ -1,0 +1,41 @@
+<!DOCTYPE html SYSTEM "html">
+<html><head><META http-equiv="Content-Type" content="text/html; charset=UTF-8"><title> Input Format of NaTT </title><style>
+				ul { list-style: none; margin: 0; padding: 0; }
+				h2 { margin-bottom: 1ex; }
+				li { padding: 2pt 0 2pt 0; margin: 0; }
+				.ll { display: flex; align-items: baseline; }
+				.ll>span:first-child { white-space: pre; }
+				.comment { color: #208020; }
+				.comment::before { content: "/*"; }
+				.comment::after { content: "*/"; }
+				span.comment:not(:first-child) { margin-left: 1em; }
+				td { vertical-align: text-top; }
+				ul.choice { list-style: disc; }
+				ul.choice>li { margin-left: 20pt; }
+				ul.inner>li { margin-left: 20pt; }
+				ul.short { display: inline-block; }
+				ul.short>li { display: inline-block; }
+				.regex {
+					font-family: monospace;
+					white-space:pre;
+					margin:1pt;
+					padding: 2pt;
+					background-color: #E0E0FF;
+				}
+				.xpath {
+					font-family: monospace;
+					white-space:pre;
+					margin:1pt;
+					padding: 2pt;
+					background-color: #C0FFFF;
+				}
+				.const {
+					font-family: monospace;
+					background-color: #E0E0E0;
+					margin:1pt;
+					padding:2pt;
+					white-space:pre;
+				}
+				.class { font-style: italic; font-weight: bold; white-space:pre; padding: 2pt; }
+				.comment { display: inline-block; }
+			</style></head><body><h1> Input Format of NaTT </h1>Input method is XML.<h2><span class="class">sym</span> ::=</h2><span class="comment"> a variable or function symbol </span><ul class="choice"><li><ul><li><span class="const">&lt;sym&gt;</span><ul class="inner"><li>text</li></ul><span class="const">&lt;/sym&gt;</span></li></ul></li></ul><h2><span class="class">term</span> ::=</h2><ul class="choice"><li><ul><li class="ll"><span><span class="class">sym</span></span><span class="comment"> constant or variable </span></li></ul></li><li><ul><li><span class="const">&lt;app&gt;</span><ul class="inner"><li class="ll"><span><span class="class">sym</span></span><span class="comment"> function </span></li><li class="ll"><span><span class="class">term</span><sup>+</sup></span><span class="comment"> arguments </span></li></ul><span class="const">&lt;/app&gt;</span></li></ul></li></ul><h2><span class="class">cond</span> ::=</h2><span class="comment"> conditions for conditional rules </span><ul class="choice"><li><ul><li><span class="const">&lt;cond&gt;</span><ul class="inner"><li class="ll"><span><span class="class">term</span></span></li><li class="ll"><span><span class="class">term</span></span></li></ul><span class="const">&lt;/cond&gt;</span></li></ul></li></ul><h2><span class="class">rule</span> ::=</h2><ul class="choice"><li><ul><li><span class="const">&lt;rule&gt;</span><ul class="inner"><li class="ll"><span><span class="class">term</span></span><span class="comment"> left hand side </span></li><li class="ll"><span><span class="class">term</span></span><span class="comment"> right hand side </span></li><li class="ll"><span><span class="class">cond</span>*</span><span class="comment"> conditions </span></li></ul><span class="const">&lt;/rule&gt;</span></li></ul></li></ul><h2><span class="class">sym-decl</span> ::=</h2><ul class="choice"><li><span class="comment"> declares a variable symbol </span><ul><li><span class="const">&lt;var&gt;</span><ul class="inner"><li>text</li></ul><span class="const">&lt;/var&gt;</span></li></ul></li><li><span class="comment"> declares a function symbol </span><ul><li><span class="const">&lt;fun</span><ul class="inner"><span class="txtr-attributes"></span><li class="ll"><span><span class="const">theory="</span><span class="regex">AC?|C</span><span class="const">"</span></span></li><span class="txtr-children"><span class="const">&gt;</span></span><li>text</li></ul><span class="const">&lt;/fun&gt;</span></li></ul></li></ul><h2>Content</h2><ul><li><span class="const">&lt;trs&gt;</span><ul class="inner"><li class="ll"><span><span class="class">sym-decl</span>*</span></li><li class="ll"><span><span class="class">rule</span><sup>+</sup></span></li><li>(<span class="const">&lt;infeasibility&gt;</span><ul class="inner"><li class="ll"><span><span class="class">sym-decl</span>*</span></li><li class="ll"><span><span class="class">cond</span><sup>+</sup></span></li></ul><span class="const">&lt;/infeasibility&gt;</span>)<sup>?</sup></li></ul><span class="const">&lt;/trs&gt;</span></li></ul></body></html>

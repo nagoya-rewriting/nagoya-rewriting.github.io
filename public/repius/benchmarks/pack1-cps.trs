@@ -1,0 +1,20 @@
+(VAR x y n x1 x2 y1 y2 xs ys zs)
+(RULES
+  pack(xs) -> psub(xs,0,nil)
+
+  psub(nil,0,zs) -> f(nil,zs)
+  psub(cons(x,nil),n,zs) -> psub(nil,0,cons(c(x,n),zs))
+  psub(cons(x1,cons(x2,xs)),n,zs) -> psub(cons(y,xs),s(n),zs) 
+       | du(pair(x1,x2)) -> single(y)
+  psub(cons(x1,cons(x2,xs)),n,zs) -> psub(cons(y2,xs),0,cons(c(y1,n),zs))
+       | du(pair(x1,x2)) -> pair(y1,y2)
+
+  f(ys,nil) -> ys
+  f(ys,cons(c(y1,n),zs)) -> f(cons(tuple2(y1,s(n)),ys),zs)
+
+  du(single(x)) -> pair(x,x)
+  du(pair(x,y)) -> eqchk(eq(x,y))
+  eqchk(single(x)) -> single(x)
+  eqchk(eq(x,y)) -> pair(x,y)
+  eq(x,x) -> single(x)
+)

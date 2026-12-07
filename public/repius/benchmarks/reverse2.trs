@@ -1,0 +1,14 @@
+(COMMENT from Nishida and Vidal's paper)
+(COMMENT
+  This is a variant of reverse.fct.
+)
+(VAR ys x xs y x1 x2)
+(RULES
+  reverse(xs) -> rev(xs,nil)
+  rev(nil,ys) -> ys
+  rev(cons(x,nil),ys) -> snoc(ys,x)
+  rev(cons(x1,cons(x2,xs)),ys) -> rev(xs,cons(x2,cons(x1,ys)))
+
+  snoc(nil,y) -> cons(y,nil)
+  snoc(cons(x,xs),y) -> cons(x,snoc(xs,y))
+)

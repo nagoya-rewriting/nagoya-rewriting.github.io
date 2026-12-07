@@ -1,0 +1,7 @@
+(VAR x ys xs y)
+(RULES
+  inv-mirror(nil) -> tp1(nil)
+  inv-mirror(cons(x,ys)) -> tp1(cons(x,xs)) | inv-snoc2(ys,x) -> tp1(xs)
+  inv-snoc2(cons(y,nil),y) -> tp1(nil)
+  inv-snoc2(cons(x,ys),y) -> tp1(cons(x,xs)) | inv-snoc2(ys,y) -> tp1(xs)
+)

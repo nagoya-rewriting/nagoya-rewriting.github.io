@@ -1,0 +1,33 @@
+THEORY arrays;
+LOGIC QF_INTARRAY;
+SOLVER arrsolver;
+
+SIGNATURE
+  strcpy: IntArray * IntArray => result_strcpy;
+  u_1: IntArray * IntArray * Int => result_strcpy;
+  err_strcpy: result_strcpy;
+  u_2: IntArray * IntArray * Int => result_strcpy;
+  u_3: IntArray * IntArray * Int => result_strcpy;
+  u_4: IntArray * IntArray * Int => result_strcpy;
+  u_5: IntArray * IntArray * Int => result_strcpy;
+  u_6: IntArray * IntArray * Int => result_strcpy;
+  ret_strcpy: IntArray * IntArray => result_strcpy;
+  !INTEGER;
+  !ARRAY!Int : IntArray;
+
+RULES
+  strcpy(goal_1, original_1) -> u_1(goal_1, original_1, 0);
+  u_1(goal_1, original_1, i_2) -> err_strcpy <-- [(0 > i_2 \/ i_2 >= size(original_1))];
+  u_1(goal_1, original_1, i_2) -> u_2(store(goal_1, i_2, select(original_1, i_2)), original_1, i_2) <-- [(((select(original_1, i_2) # 0) /\ (0 <= i_2 < size(original_1))) /\ ((0 <= i_2 < size(original_1)) /\ (0 <= i_2 < size(goal_1))))];
+  u_1(goal_1, original_1, i_2) -> err_strcpy <-- [(((select(original_1, i_2) # 0) /\ (0 <= i_2 < size(original_1))) /\ ((0 > i_2 \/ i_2 >= size(original_1)) \/ (0 > i_2 \/ i_2 >= size(goal_1))))];
+  u_1(goal_1, original_1, i_2) -> u_3(goal_1, original_1, i_2) <-- [((select(original_1, i_2) = 0) /\ (0 <= i_2 < size(original_1)))];
+  u_2(goal_1, original_1, i_2) -> u_4(goal_1, original_1, i_2);
+  u_4(goal_1, original_1, i_2) -> u_5(goal_1, original_1, (i_2 + 1));
+  u_5(goal_1, original_1, i_2) -> u_1(goal_1, original_1, i_2);
+  u_3(goal_1, original_1, i_2) -> u_6(store(goal_1, i_2, 0), original_1, i_2) <-- [(0 <= i_2 < size(goal_1))];
+  u_3(goal_1, original_1, i_2) -> err_strcpy <-- [(0 > i_2 \/ i_2 >= size(goal_1))];
+  u_6(goal_1, original_1, i_2) -> ret_strcpy(goal_1, original_1);
+
+QUERY simplification [strcpy]
+
+END OF FILE

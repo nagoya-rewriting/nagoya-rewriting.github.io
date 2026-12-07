@@ -1,0 +1,32 @@
+(define (inv-treepaths x0)
+  (case x0
+    ((cons qs qss)
+      (let ((t x1 x2) (inv-paths (make leaf) qs qss))
+        (case x1
+          ((nil) (case x2 ((nil) (return t)))))))))
+
+(define (inv-paths x1 x2 x3)
+  (case x2
+    ((nil) (case x3 ((nil) (return x1 (make nil) (make nil)))))
+    ((cons x ps)
+      (case x
+        ((1) (return x1 (make cons (make 1) ps) x3))
+        ((0)
+          (case x3
+            ((cons qs qss)
+              (let ((r y pss) (inv-paths (make leaf) qs qss))
+                (case y
+                  ((cons z ps1)
+                    (case z
+                      ((1)
+                        (case (du (make tuple ps ps1))
+                          ((tuple ps2)
+                            (let ((y1 y2 y3) (inv-paths (make bin x1 r) ps2 pss))
+                              (return y1 y2 y3))))))))))))))))
+
+(cons (cons (0) (nil))
+      (cons (cons (0) (cons (0) (cons (1) (nil))))
+            (cons (cons (1) (cons (0) (cons (1) (nil))))
+                  (cons (cons (0) (cons (0) (cons (1) (cons (1) (nil)))))
+                        (cons (cons (1) (cons (0) (cons (1) (cons (1) (nil)))))
+                              (cons (cons (1) (cons (1) (cons (1) (nil))))))))))

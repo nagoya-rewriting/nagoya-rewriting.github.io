@@ -1,0 +1,32 @@
+(COMMENT
+  This is obtained from octbin.trs by transforming octbin into tail
+  recusion. 
+)
+(VAR xs k x)
+(RULES
+  octbin(xs) -> octbin_tail(xs,id)
+  octbin_tail(cons(1,nil),k) -> eval(k,nil)
+  octbin_tail(cons(2,nil),k) -> eval(k,cons(0,nil))
+  octbin_tail(cons(3,nil),k) -> eval(k,cons(1,nil))
+  octbin_tail(cons(4,nil),k) -> eval(k,cons(0,cons(0,nil)))
+  octbin_tail(cons(5,nil),k) -> eval(k,cons(1,cons(0,nil)))
+  octbin_tail(cons(6,nil),k) -> eval(k,cons(0,cons(1,nil)))
+  octbin_tail(cons(7,nil),k) -> eval(k,cons(1,cons(1,nil)))
+  octbin_tail(cons(0,cons(x,xs)),k) -> octbin_tail(cons(x,xs),cont0(k))
+  octbin_tail(cons(1,cons(x,xs)),k) -> octbin_tail(cons(x,xs),cont1(k))
+  octbin_tail(cons(2,cons(x,xs)),k) -> octbin_tail(cons(x,xs),cont2(k))
+  octbin_tail(cons(3,cons(x,xs)),k) -> octbin_tail(cons(x,xs),cont3(k))
+  octbin_tail(cons(4,cons(x,xs)),k) -> octbin_tail(cons(x,xs),cont4(k))
+  octbin_tail(cons(5,cons(x,xs)),k) -> octbin_tail(cons(x,xs),cont5(k))
+  octbin_tail(cons(6,cons(x,xs)),k) -> octbin_tail(cons(x,xs),cont6(k))
+  octbin_tail(cons(7,cons(x,xs)),k) -> octbin_tail(cons(x,xs),cont7(k))
+  eval(id,x) -> x
+  eval(cont0(k),xs) -> eval(k,cons(0,cons(0,cons(0,xs))))
+  eval(cont1(k),xs) -> eval(k,cons(1,cons(0,cons(0,xs))))
+  eval(cont2(k),xs) -> eval(k,cons(0,cons(1,cons(0,xs))))
+  eval(cont3(k),xs) -> eval(k,cons(1,cons(1,cons(0,xs))))
+  eval(cont4(k),xs) -> eval(k,cons(0,cons(0,cons(1,xs))))
+  eval(cont5(k),xs) -> eval(k,cons(1,cons(0,cons(1,xs))))
+  eval(cont6(k),xs) -> eval(k,cons(0,cons(1,cons(1,xs))))
+  eval(cont7(k),xs) -> eval(k,cons(1,cons(1,cons(1,xs))))
+)

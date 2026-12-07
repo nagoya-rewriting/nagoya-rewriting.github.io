@@ -1,0 +1,10 @@
+(VAR y x1 k xs x)
+(RULES
+  inv-snocrev(x) -> tp1(xs) | inv-eval(id,x) -> tp2(k,nil), inv-snocrev_tail(nil,k) -> tp2(xs,id)
+  inv-eval(k,nil) -> tp2(k,nil)
+  inv-eval(k,x1) -> inv-eval(cont(k,x),y) | inv-snoc(x1) -> tp2(y,x)
+  inv-snocrev_tail(xs,id) -> tp2(xs,id)
+  inv-snocrev_tail(xs,cont(k,x)) -> inv-snocrev_tail(cons(x,xs),k)
+  inv-snoc(cons(x,x1)) -> tp2(cons(x,xs),y) | inv-snoc(x1) -> tp2(xs,y)
+  inv-snoc(cons(y,nil)) -> tp2(nil,y)
+)

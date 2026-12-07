@@ -1,0 +1,23 @@
+(define (treepaths t)
+  (let ((z) (paths_tail t (make nil) (make nil) (make id)))
+    (return z)))
+
+(define (paths_tail n p ps k)
+  (case n
+    ((leaf)
+      (let ((z) (eval k (make cons p ps)))
+        (return z)))
+    ((bin l r)
+      (case (du (make tuple p))
+        ((tuple p1 p2)
+          (let ((z) (paths_tail r (make cons (make 1) p1) ps (make cont k l p2)))
+            (return z)))))))
+
+(define (eval f x)
+  (case f
+    ((id) (return x))
+    ((cont k l p)
+      (let ((y) (paths_tail l (make cons (make 0) p) x (make id)))
+        (let ((z) (eval k y))
+          (return z))))))
+

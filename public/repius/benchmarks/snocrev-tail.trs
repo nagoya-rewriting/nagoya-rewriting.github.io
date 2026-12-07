@@ -1,0 +1,14 @@
+(COMMENT
+  This is obtained from snocrev.trs by transforming snoc_rev into tail
+  recusion. 
+)
+(VAR y x xs k)
+(RULES
+  snoc(nil,y) -> cons(y,nil)
+  snoc(cons(x,xs),y) -> cons(x,snoc(xs,y))
+  snocrev(xs) -> snocrev_tail(xs,id)
+  snocrev_tail(nil,k) -> eval(k,nil)
+  snocrev_tail(cons(x,xs),k) -> snocrev_tail(xs,cont(k,x))
+  eval(id,x) -> x
+  eval(cont(k,x),y) -> eval(k,snoc(y,x))
+)

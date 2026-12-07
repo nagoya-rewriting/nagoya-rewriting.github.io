@@ -1,0 +1,11 @@
+(COMMENT
+  This is obtained from reverse.trs by transforming rev into tail
+  recusion again.
+)
+(VAR ys x xs k)
+(RULES
+  reverse(xs) -> rev_tail(xs,nil,id)
+  rev_tail(nil,ys,k) -> eval(k,ys)
+  rev_tail(cons(x,xs),ys,k) -> rev_tail(xs,cons(x,ys),k)
+  eval(id,x) -> x
+)

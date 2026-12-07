@@ -1,0 +1,25 @@
+%%%%%%%% INPUT TRS %%%%%%%%
+(VAR xs ys x1 y1 v_1)
+(RULES
+  InvZip(Nil) -> Tp2(Nil, Nil)
+  InvZip(Cons(Tup2(x1, y1), v_1)) -> U_1(InvZip(v_1), x1, y1, v_1)
+  U_1(Tp2(xs, ys), x1, y1, v_1) -> Tp2(Cons(x1, xs), Cons(y1, ys))
+)
+%%%%%%%% TRY COMPLETION %%%%%%%%
+# Check SN of input TRS: ok
+=== 0 step (preprocess) ===
+(VAR xs ys x1 y1 v_1)
+(RULES
+  InvZip(Nil) -> Tp2(Nil, Nil)
+  InvZip(Cons(Tup2(x1, y1), v_1)) -> U_1(InvZip(v_1), x1, y1, v_1)
+  U_1(Tp2(xs, ys), x1, y1, v_1) -> Tp2(Cons(x1, xs), Cons(y1, ys))
+)
+E = CP_e(R) =
+[] 
+%%%%%%%% RESULT %%%%%%%%
+Success (0 steps).
+%%%%%%%% NOTES %%%%%%%%
+1 times to call AProVE.
+R is INCR.
+----
+R is non-overlapping.

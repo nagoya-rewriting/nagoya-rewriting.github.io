@@ -1,0 +1,8 @@
+(VAR ws v2 k y xs x)
+(RULES
+  inv-snoc(x) -> tp2(xs,y) | inv-eval(id,x) -> tp2(k,cons(v2,nil)), inv-snoc_tail(nil,v2,k) -> tp3(xs,y,id)
+  inv-eval(k,cons(y,nil)) -> tp2(k,cons(y,nil))
+  inv-eval(k,cons(x,ws)) -> inv-eval(cont(k,x),ws)
+  inv-snoc_tail(xs,y,id) -> tp3(xs,y,id)
+  inv-snoc_tail(xs,y,cont(k,x)) -> inv-snoc_tail(cons(x,xs),y,k)
+)

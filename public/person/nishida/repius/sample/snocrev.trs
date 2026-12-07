@@ -1,0 +1,17 @@
+(* SML/NJ
+  fun snoc ([], y) = [y]
+    | snoc (x::xs, y) = x :: snoc (xs, y);
+
+  fun snocrev [] = []
+    | snocrev (x::xs) = snoc (snocrev xs , x);
+*)
+(VAR xs y ys z zs)
+(RULES
+  snocrev( xs ) -> case xs
+                     of nil => nil
+		      | cons( y, ys ) => snoc( snocrev( ys ), y )
+
+  snoc( xs, y ) -> case xs
+                    of nil => cons( y , nil )
+                     | cons( z, zs ) => cons( z, snoc( zs, y ) )
+)

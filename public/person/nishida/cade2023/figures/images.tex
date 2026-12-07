@@ -1,0 +1,1341 @@
+\batchmode
+\documentclass[a4paper]{article}
+\RequirePackage{ifthen}
+
+
+\usepackage[all]{xy}
+\usepackage{fancybox}
+
+
+
+\newtheorem{example}{Example} 
+%
+\providecommand{\Bitvec}[1]{\mathit{bitvec}_{#1}} 
+
+%
+\providecommand{\Sort}{\mathcal{S}}%
+\providecommand{\sort}[1]{\mathtt{#1}}%
+\providecommand{\TypeEnv}{\mathtt{state}}%
+\providecommand{\Result}{\mathit{fcall}}%
+\providecommand{\SemaphoreSort}{\mathit{semaphore}}%
+\providecommand{\Proc}{\mathtt{loc}} 
+
+%
+\providecommand{\F}[1]{\mathsf{#1}}%
+\providecommand{\symb}[1]{\mathsf{#1}}%
+\providecommand{\Term}{\mathcal{T}}%
+\providecommand{\Pos}{\mathcal{P}os}%
+\providecommand{\Var}{\mathcal{V}ar} 
+
+%
+\providecommand{\Dom}{\mathcal{D}om}%
+\providecommand{\Ran}{\mathcal{R}an} 
+
+%
+\providecommand{\NF}{\mathit{NF}} 
+
+%
+\providecommand{\I}{\mathcal{I}}%
+\providecommand{\J}{\mathcal{J}}%
+\providecommand{\Val}{\mathcal{V}al}%
+\providecommand{\Sth}{\Sigma_{\mathit{theory}}}%
+\providecommand{\Ste}{\Sigma_{\mathit{terms}}}%
+\providecommand{\LVar}{\mathcal{LV}ar} 
+
+%
+\providecommand{\Cmax}{\mathsf{c}_{\mathit{max}}}%
+\providecommand{\Inc}[1]{\mathsf{inc}_{\geq\mathsf{1}}(#1)} 
+
+%
+\providecommand{\DefCase}[1][\mathcal{R}]{\mathit{DefCnst}_{#1}}%
+\providecommand{\TerminatingStates}{\mathit{TerStates}} 
+
+%
+\providecommand{\Pvec}[3][p]{\overrightarrow{{#1}_{#2..#3}}} 
+
+%
+\providecommand{\C}{\mathsf{c}}%
+\providecommand{\B}{{\it b} }%
+\providecommand{\A}{{\it a} }%
+\providecommand{\Rdown}{\mathcal{R}_{\mathit{down}}}%
+\providecommand{\Rup}{\mathcal{R}_{\mathit{up}}} 
+
+%
+\providecommand{\Env}{\mathsf{state}}%
+\providecommand{\Rtn}{\mathsf{return}}%
+\providecommand{\p}{\mathsf{p}}%
+\providecommand{\SemaphoreSym}{\mathsf{sem}}%
+\providecommand{\Sem}[3]{\mathsf{sem}(#1,#2,#3)}%
+\providecommand{\Semc}[4]{\mathsf{sem}(#1,#2,#3,#4)}%
+\providecommand{\Error}{\mathsf{error}}%
+\providecommand{\Success}{\mathsf{success}}%
+\providecommand{\ite}{\mathsf{ite}} 
+
+%
+\providecommand{\Zero}{\mathsf{0}}%
+\providecommand{\One}{\mathsf{1}}%
+\providecommand{\Two}{\mathsf{2}}%
+\providecommand{\Three}{\mathsf{3}}%
+\providecommand{\Five}{\mathsf{5}}%
+\providecommand{\Seven}{\mathsf{7}} 
+
+%
+\providecommand{\barb}{_{\mathrm{bar}}}%
+\providecommand{\cus}{_{\mathrm{cus}}}%
+\providecommand{\seat}{_{\mathrm{seat}}}%
+\providecommand{\fs}{\mathit{frst}}%
+\providecommand{\Barber}[1]{\mathsf{bbr_{#1}}}%
+\providecommand{\Customer}[1]{\mathsf{cstmr_{#1}}} 
+
+%
+\providecommand{\Sigmainttheory}{\Sigma^{\mathit{int}}_{\mathit{theory}}}%
+\providecommand{\Constraint}[1]{[\, #1 \,]} 
+
+
+
+
+
+
+\usepackage{xcolor}
+
+
+
+\makeatletter
+
+\makeatletter
+\count@=\the\catcode`\_ \catcode`\_=8 
+\newenvironment{tex2html_wrap}{}{}%
+\catcode`\<=12\catcode`\_=\count@
+\newcommand{\providedcommand}[1]{\expandafter\providecommand\csname #1\endcsname}%
+\newcommand{\renewedcommand}[1]{\expandafter\providecommand\csname #1\endcsname{}%
+  \expandafter\renewcommand\csname #1\endcsname}%
+\newcommand{\newedenvironment}[1]{\newenvironment{#1}{}{}\renewenvironment{#1}}%
+\let\newedcommand\renewedcommand
+\let\renewedenvironment\newedenvironment
+\makeatother
+\let\mathon=$
+\let\mathoff=$
+\ifx\AtBeginDocument\undefined \newcommand{\AtBeginDocument}[1]{}\fi
+\newbox\sizebox
+\setlength{\hoffset}{0pt}\setlength{\voffset}{0pt}
+\addtolength{\textheight}{\footskip}\setlength{\footskip}{0pt}
+\addtolength{\textheight}{\topmargin}\setlength{\topmargin}{0pt}
+\addtolength{\textheight}{\headheight}\setlength{\headheight}{0pt}
+\addtolength{\textheight}{\headsep}\setlength{\headsep}{0pt}
+\setlength{\textwidth}{349pt}
+\newwrite\lthtmlwrite
+\makeatletter
+\let\realnormalsize=\normalsize
+\global\topskip=2sp
+\def\preveqno{}\let\real@float=\@float \let\realend@float=\end@float
+\def\@float{\let\@savefreelist\@freelist\real@float}
+\def\liih@math{\ifmmode$\else\bad@math\fi}
+\def\end@float{\realend@float\global\let\@freelist\@savefreelist}
+\let\real@dbflt=\@dbflt \let\end@dblfloat=\end@float
+\let\@largefloatcheck=\relax
+\let\if@boxedmulticols=\iftrue
+\def\@dbflt{\let\@savefreelist\@freelist\real@dbflt}
+\def\adjustnormalsize{\def\normalsize{\mathsurround=0pt \realnormalsize
+ \parindent=0pt\abovedisplayskip=0pt\belowdisplayskip=0pt}%
+ \def\phantompar{\csname par\endcsname}\normalsize}%
+\def\lthtmltypeout#1{{\let\protect\string \immediate\write\lthtmlwrite{#1}}}%
+\usepackage[tightpage,active]{preview}
+\newbox\lthtmlPageBox
+\newdimen\lthtmlCropMarkHeight
+\newdimen\lthtmlCropMarkDepth
+\long\def\lthtmlTightVBoxA#1{\def\lthtmllabel{#1}
+    \setbox\lthtmlPageBox\vbox\bgroup\catcode`\_=8 }%
+\long\def\lthtmlTightVBoxZ{\egroup
+    \lthtmlCropMarkHeight=\ht\lthtmlPageBox \advance \lthtmlCropMarkHeight 6pt
+    \lthtmlCropMarkDepth=\dp\lthtmlPageBox
+    \lthtmltypeout{^^J:\lthtmllabel:lthtmlCropMarkHeight:=\the\lthtmlCropMarkHeight}%
+    \lthtmltypeout{^^J:\lthtmllabel:lthtmlCropMarkDepth:=\the\lthtmlCropMarkDepth:1ex:=\the \dimexpr 1ex}%
+    \begin{preview}\copy\lthtmlPageBox\end{preview}}%
+\long\def\lthtmlTightFBoxA#1{\def\lthtmllabel{#1}%
+    \adjustnormalsize\setbox\lthtmlPageBox=\vbox\bgroup %
+    \let\ifinner=\iffalse \let\)\liih@math %
+    \bgroup\catcode`\_=8 }%
+\long\def\lthtmlTightFBoxZ{\egroup
+    \@next\next\@currlist{}{\def\next{\voidb@x}}%
+    \expandafter\box\next\egroup %
+    \lthtmlCropMarkHeight=\ht\lthtmlPageBox \advance \lthtmlCropMarkHeight 6pt
+    \lthtmlCropMarkDepth=\dp\lthtmlPageBox
+    \lthtmltypeout{^^J:\lthtmllabel:lthtmlCropMarkHeight:=\the\lthtmlCropMarkHeight}%
+    \lthtmltypeout{^^J:\lthtmllabel:lthtmlCropMarkDepth:=\the\lthtmlCropMarkDepth:1ex:=\the \dimexpr 1ex}%
+    \begin{preview}\copy\lthtmlPageBox\end{preview}}%
+    \long\def\lthtmlinlinemathA#1#2\lthtmlindisplaymathZ{\lthtmlTightVBoxA{#1}{\hbox\bgroup#2\egroup}\lthtmlTightVBoxZ}
+    \def\lthtmlinlineA#1#2\lthtmlinlineZ{\lthtmlTightVBoxA{#1}{\hbox\bgroup#2\egroup}\lthtmlTightVBoxZ}
+    \long\def\lthtmldisplayA#1#2\lthtmldisplayZ{\lthtmlTightVBoxA{#1}{#2}\lthtmlTightVBoxZ}
+    \long\def\lthtmldisplayB#1#2\lthtmldisplayZ{\\edef\preveqno{(\theequation)}%
+        \lthtmlTightVBoxA{#1}{\let\@eqnnum\relax#2}\lthtmlTightVBoxZ}
+    \long\def\lthtmlfigureA#1{\let\@savefreelist\@freelist
+        \lthtmlTightFBoxA{#1}}
+    \long\def\lthtmlfigureZ{
+        \lthtmlTightFBoxZ\global\let\@freelist\@savefreelist}
+    \long\def\lthtmlpictureA#1{\let\@savefreelist\@freelist
+        \lthtmlTightVBoxA{#1}}
+    \long\def\lthtmlpictureZ{
+        \lthtmlTightVBoxZ\global\let\@freelist\@savefreelist}
+\def\lthtmlcheckvsize{\ifdim\ht\sizebox<\vsize 
+  \ifdim\wd\sizebox<\hsize\expandafter\hfill\fi \expandafter\vfill
+  \else\expandafter\vss\fi}%
+\providecommand{\selectlanguage}[1]{}%
+\makeatletter \tracingstats = 1 
+
+
+\begin{document}
+\pagestyle{empty}\thispagestyle{empty}\lthtmltypeout{}%
+\lthtmltypeout{latex2htmlLength hsize=\the\hsize}\lthtmltypeout{}%
+\lthtmltypeout{latex2htmlLength vsize=\the\vsize}\lthtmltypeout{}%
+\lthtmltypeout{latex2htmlLength hoffset=\the\hoffset}\lthtmltypeout{}%
+\lthtmltypeout{latex2htmlLength voffset=\the\voffset}\lthtmltypeout{}%
+\lthtmltypeout{latex2htmlLength topmargin=\the\topmargin}\lthtmltypeout{}%
+\lthtmltypeout{latex2htmlLength topskip=\the\topskip}\lthtmltypeout{}%
+\lthtmltypeout{latex2htmlLength headheight=\the\headheight}\lthtmltypeout{}%
+\lthtmltypeout{latex2htmlLength headsep=\the\headsep}\lthtmltypeout{}%
+\lthtmltypeout{latex2htmlLength parskip=\the\parskip}\lthtmltypeout{}%
+\lthtmltypeout{latex2htmlLength oddsidemargin=\the\oddsidemargin}\lthtmltypeout{}%
+\makeatletter
+\if@twoside\lthtmltypeout{latex2htmlLength evensidemargin=\the\evensidemargin}%
+\else\lthtmltypeout{latex2htmlLength evensidemargin=\the\oddsidemargin}\fi%
+\lthtmltypeout{}%
+\makeatother
+\setcounter{page}{1}
+\onecolumn
+
+% !!! IMAGES START HERE !!!
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3650}%
+$P_i$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_indisplay4207}%
+$\displaystyle \xymatrix @C=5ex{
+            \ar[r] & \ovalbox{$\mathsf{noncrit}_i$} \ar[rrrr]^{\langle b_i,x \rangle:=\langle \mathsf{true},\mathsf{1}-i \rangle} &&&& \ovalbox{$\mathsf{wait}_i$} \ar[rrrr]^{x=i \,\lor\,\lnot b_{1-i}} &&&& \ovalbox{$\mathsf{crit}_i$} \ar@/^12pt/[llllllll]^{b_i:=\mathsf{false}}
+        }
+$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3658}%
+$P_0,P_1$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3660}%
+$b_0,b_1$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3662}%
+$x$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3664}%
+$b_i$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3668}%
+$\mathsf{crit}_i$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3672}%
+$\mathit{PG}_0$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3674}%
+$\mathit{PG}_1$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_indisplay4218}%
+$\displaystyle \mathcal{R}_{\scriptsize 1} =
+  \left\{ \begin{array}{l@{\,}l@{\,}l@{\>}c@{\>}l@{\,}l@{\,}l@{}ll}
+  \mathsf{state}(\mathsf{noncrit}_0,& p_1,& b_0, b_1, x) & \to & \mathsf{state}(\mathsf{wait}_0, & p_1, & b'_0, b_1, x'&) & [\, b'_0=\mathsf{true} \land x'=\mathsf{1}\,]\\
+  \mathsf{state}(\mathsf{wait}_0,& p_1,& b_0, b_1, x) & \to & \mathsf{state}(\mathsf{crit}_0,& p_1,& b_0, b_1, x &) & [\, x=\mathsf{0}\lor \lnot b_1 \,] \\
+  \mathsf{state}(\mathsf{crit}_0,& p_1,& b_0, b_1, x) & \to & \mathsf{state}(\mathsf{noncrit}_0,& p_1,& b'_0, b_1, x&) & [\, b'_0=\mathsf{false} \,] \\[3pt]
+\mathsf{state}(p_0,&\hspace{-3ex}\mathsf{noncrit}_1,& b_0, b_1, x) & \to & \mathsf{state}(p_0,&\hspace{-2ex} \mathsf{wait}_1,& b_0, b'_1, x'&) & [\, b'_1=\mathsf{true} \land x'=\mathsf{0}\,]\\
+  \mathsf{state}(p_0,& \hspace{-3ex}\mathsf{wait}_1,& b_0, b_1, x) & \to & \mathsf{state}(p_0,&\hspace{-2ex} \mathsf{crit}_1,& b_0, b_1, x&) & [\, x=\mathsf{1}\lor \lnot b_0 \,] \\
+  \mathsf{state}(p_0,&\hspace{-3ex} \mathsf{crit}_1,& b_0, b_1, x) & \to & \mathsf{state}(p_0,&\hspace{-2ex}\mathsf{noncrit}_1,& b_0, b'_1, x&) & [\, b'_0=\mathsf{false} \,]\\
+ \end{array} \right\}
+$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3676}%
+$\mathsf{state}(\mathsf{noncrit}_0,\mathsf{noncrit}_1,\mathsf{false}, \mathsf{false}, \mathsf{0})$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3678}%
+$\mathcal{R}_{\scriptsize 1}$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3680}%
+$\langle \mathsf{state}(\mathsf{crit}_0,\mathsf{crit}_1,b_0, b_1, x) \mid \mathsf{true} \rangle$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_indisplay4223}%
+$\displaystyle \mathcal{R}_{\scriptsize 1}^\forall
+    =
+    \mathcal{R}_{\scriptsize 1}
+    \cup
+    \{~
+    \mathsf{state}(p_0,p_1,b_0,b_1,x) \to \mathsf{success}, ~
+    \mathsf{state}(\mathsf{crit}_0,\mathsf{crit}_1,b_0,b_1,x) \to \mathsf{error}
+    ~\}
+$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3682}%
+$\mathcal{R}_{\scriptsize 1}^\forall$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_indisplay4226}%
+$\displaystyle \langle
+\mathsf{state}(\mathsf{noncrit}_0,\mathsf{noncrit}_1,\mathsf{false}, \mathsf{false}, \mathsf{0})
+\mid \mathsf{true} \rangle
+\Rightarrow
+\langle \mathsf{success}\mid \mathsf{true} \rangle
+$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3684}%
+$z$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3688}%
+$\mathsf{noncrit}_i$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3690}%
+$P_0$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3692}%
+$P_1$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3694}%
+$y$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3696}%
+$\mathsf{crit}_0$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3698}%
+$\mathsf{crit}_1$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3700}%
+$y=0$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3704}%
+$1$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_indisplay4241}%
+$\displaystyle \xymatrix @C=6ex{
+            \ar[r] & \ovalbox{$\mathsf{noncrit}_i$} \ar[rrr] &&& \ovalbox{$\mathsf{wait}_i$} \ar[rrr]^{y>0 : y:=y-1} &&& \ovalbox{$\mathsf{crit}_i$} \ar@/^12pt/[llllll]^{y:=y+1}
+        }
+$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_indisplay4245}%
+$\displaystyle \langle \mathsf{state}(\mathsf{noncrit}_0,\mathsf{noncrit}_1,\mathsf{1},\mathsf{0}) \mid \mathsf{true} \rangle
+\Rightarrow 
+\langle \mathsf{success} \mid \mathsf{true} \rangle
+$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3720}%
+$
+\Sigma^{\mathit{int}}_{\mathit{theory}}\cup \{%\left\{
+\mathsf{noncrit}_0,
+\mathsf{wait}_0,
+\mathsf{crit}_0,
+\mathsf{noncrit}_1,
+\mathsf{wait}_1,
+\mathsf{crit}_1  :  \mathtt{loc}, ~
+\mathsf{state}  :  \mathtt{loc} \times \mathtt{loc} \times \mathtt{int} \times \mathtt{int} \Rightarrow \mathtt{state}, ~
+\mathsf{success},
+\mathsf{error}  :  \mathtt{state}
+\} %\right\}
+$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_indisplay4248}%
+$\displaystyle \left\{
+\begin{array}{r@{\>}c@{\>}ll}
+   \mathsf{state}(\mathsf{noncrit}_0,\mathit{p}_1,\mathit{y},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{wait}_0,\mathit{p}_1,\mathit{y},\mathit{c'})
+ & [\, \mathit{c'} = \mathsf{1} \,]\\
+   \mathsf{state}(\mathsf{wait}_0,\mathit{p}_1,\mathit{y},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{crit}_0,\mathit{p}_1,\mathit{y'},\mathit{c'})
+ & [\, \mathit{y} > \mathsf{0} \land \mathit{y'} = \mathit{y} - \mathsf{1} \land \mathit{c'} = \mathsf{0} \,]\\
+  \mathsf{state}(\mathsf{crit}_0,\mathit{p}_1,\mathit{y},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{noncrit}_0,\mathit{p}_1,\mathit{y'},\mathit{c})
+ & [\, \mathit{y'} = \mathit{y} + \mathsf{1} \,]\\[3pt]
+   \mathsf{state}(\mathit{p}_0,\mathsf{noncrit}_1,\mathit{y},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathit{p}_0,\mathsf{wait}_1,\mathit{y},\mathit{c'})
+ & [\, \mathit{c'} = \mathsf{inc}_{\geq\mathsf{1}}(c) \,]\\
+   \mathsf{state}(\mathit{p}_0,\mathsf{wait}_1,\mathit{y},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathit{p}_0,\mathsf{crit}_1,\mathit{y'},\mathit{c'})
+ & [\, \mathit{y} > \mathsf{0} \land \mathit{y'} = \mathit{y} - \mathsf{1} \land \mathit{c'} = \mathsf{inc}_{\geq\mathsf{1}}(c) \,]\\
+   \mathsf{state}(\mathit{p}_0,\mathsf{crit}_1,\mathit{y},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathit{p}_0,\mathsf{noncrit}_1,\mathit{y'},\mathit{c'})
+ & [\, \mathit{y'} = \mathit{y} + \mathsf{1} \land \mathit{c'} = \mathsf{inc}_{\geq\mathsf{1}}(c) \,]\\%[3pt]
+   \mathsf{state}(\mathit{p}_0,\mathit{p}_1,\mathit{y},\mathit{c})
+ & \to 
+ & \mathsf{success}\\[3pt]
+   \mathsf{state}(\mathsf{wait}_0,\mathit{p}_1,\mathit{y},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{c}_{\mathit{max}} \,]\\
+   \mathsf{state}(\mathsf{wait}_0,\mathsf{wait}_1,\mathit{y},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \neg(\mathit{y} > \mathsf{0}) \land \mathit{c} > \mathsf{0} \,]\\
+\end{array}
+\right\}
+$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_indisplay4252}%
+$\displaystyle \begin{array}{cc}
+    
+        \xymatrix @C=3ex{
+            \ar[r] & \ovalbox{$\mathsf{noncrit}_i$} \ar[rrr]^{request} &&& \ovalbox{$\mathsf{crit}_i$} \ar@<0.8ex>[lll]^{release}
+        }
+	&
+    
+        \xymatrix @C=3ex{
+            \ar[r] & \ovalbox{$\mathsf{unlock}$} \ar[rrr]^{request} &&& \ovalbox{$\mathsf{lock}$} \ar@<0.8ex>[lll]^{release}
+        }
+    \\[20pt]
+    \mbox{(a) $P_i$}
+    &
+	\mbox{(b) \textit{Arbiter}}
+    \end{array}
+    $%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3740}%
+$\mathsf{lock}$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3742}%
+$\mathsf{unlock}$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_indisplay4260}%
+$\displaystyle \langle \mathsf{state}(\mathsf{noncrit}_0,\mathsf{noncrit}_1,\mathsf{unlock},\mathsf{1}) \mid \mathsf{true} \rangle
+\Rightarrow 
+\langle \mathsf{success} \mid \mathsf{true} \rangle
+$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3748}%
+$
+\Sigma^{\mathit{int}}_{\mathit{theory}}\cup\{
+\mathsf{noncrit}_0,
+\mathsf{crit}_0,
+\mathsf{noncrit}_1,
+\mathsf{crit}_1,
+\mathsf{unlock},
+\mathsf{lock} : \mathtt{loc}, ~
+\mathsf{state} : \mathtt{loc} \times \mathtt{loc} \times \mathtt{loc} \times \mathtt{int} \Rightarrow \mathtt{state}, ~
+\mathsf{success},
+\mathsf{error} : \mathtt{state}
+\}
+$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_indisplay4263}%
+$\displaystyle \left\{
+\begin{array}{r@{\,}c@{\,}l@{\,}l}
+   \mathsf{state}(\mathsf{noncrit}_0,\mathit{p}_1,\mathsf{unlock},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{crit}_0,\mathit{p}_1,\mathsf{lock},\mathit{c'})
+ & [\, \mathit{c'} = \mathsf{0} \,]\\
+   \mathsf{state}(\mathsf{crit}_0,\mathit{p}_1,\mathsf{lock},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{noncrit}_0,\mathit{p}_1,\mathsf{unlock},\mathit{c'})
+ & [\, \mathit{c'} = \mathsf{1} \,]\\[3pt]
+   \mathsf{state}(\mathit{p}_0,\mathsf{noncrit}_1,\mathsf{unlock},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathit{p}_0,\mathsf{crit}_1,\mathsf{lock},\mathit{c'})
+ & [\, \mathit{c'} \!= \mathsf{inc}_{\geq\mathsf{1}}(c) \,]\\
+   \mathsf{state}(\mathit{p}_0,\mathsf{crit}_1,\mathsf{lock},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathit{p}_0,\mathsf{noncrit}_1,\mathsf{unlock},\mathit{c'})
+ & [\, \mathit{c'} \!= \mathsf{inc}_{\geq\mathsf{1}}(c) \,]\\[3pt]
+   \mathsf{state}(\mathit{p}_0,\mathit{p}_1,\mathit{p}_2,\mathit{c})
+ & \to 
+ & \mathsf{success}\\[3pt]
+   \mathsf{state}(\mathsf{noncrit}_0,\mathit{p}_1,\mathit{p}_2,\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{c}_{\mathit{max}} \,]\\
+   \mathsf{state}(\mathsf{noncrit}_0,\mathsf{noncrit}_1,\mathsf{lock},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{0} \,]\\
+   \mathsf{state}(\mathsf{crit}_0,\mathsf{crit}_1,\mathsf{unlock},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{0} \,]\\
+\end{array}
+\right\}
+$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_indisplay4265}%
+$\displaystyle \begin{array}{ccc}
+    
+        \xymatrix @R=3ex@C=4ex{
+        \ar[d]\\
+            \ovalbox{$\mathsf{far}$} \ar[rr]^{approach} && \ovalbox{$\mathsf{near}$} \ar[ld]^{enter} \\
+            & \ovalbox{$\mathsf{in}$} \ar[lu]^{exit} &
+        }
+	&
+	
+        \xymatrix @R=3ex@C=7ex{
+            \ar[d]\\
+            \ovalbox{$\mathsf{ctrl0}$} \ar[d]_{approach} & \ovalbox{$\mathsf{ctrl3}$} \ar[l]_{raise} \\
+            \ovalbox{$\mathsf{ctrl1}$} \ar[r]_{lower} & \ovalbox{$\mathsf{ctrl2}$} \ar[u]_{exit}
+         }
+    &
+    
+        \xymatrix @R=3ex@C=7ex{
+            \ar[d] \\
+             \ovalbox{$\mathsf{up}$} \ar[r]^{lower} & \ovalbox{$\mathsf{down}$} \ar@<0.8ex>[l]^{raise}
+        }
+    \\[70pt]
+    \mbox{(a) \textit{Train}}
+    &
+	\mbox{(b) \textit{Controller}}
+	&
+    \mbox{(c) \textit{Gate}}
+\end{array}
+$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3768}%
+$\mathsf{far}$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3770}%
+$\mathsf{near}$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3772}%
+$\mathsf{in}$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3780}%
+$\mathsf{up}$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3782}%
+$\mathsf{down}$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3788}%
+$\mathsf{ctrl0}$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3790}%
+$\mathsf{ctrl1}$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_indisplay4284}%
+$\displaystyle \langle \mathsf{state}(\mathsf{far},\mathsf{ctrl0},\mathsf{up},\mathsf{0}) \mid \mathsf{true} \rangle
+\Rightarrow 
+\langle \mathsf{success} \mid \mathsf{true} \rangle
+$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3802}%
+$
+\Sigma^{\mathit{int}}_{\mathit{theory}}\cup\{
+\mathsf{far},
+\mathsf{near},
+\mathsf{in},
+\mathsf{ctrl0},
+\mathsf{ctrl1},
+\mathsf{ctrl2},
+\mathsf{ctrl3},
+\mathsf{up},
+\mathsf{down} : \mathtt{loc}, ~
+\mathsf{state} : \mathtt{loc} \times \mathtt{loc} \times \mathtt{loc} \times \mathtt{int} \Rightarrow \mathtt{state}, ~
+\mathsf{success},
+\mathsf{error} : \mathtt{state}
+\}
+$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_indisplay4287}%
+$\displaystyle \left\{
+\begin{array}{r@{\>}c@{\>}ll}
+   \mathsf{state}(\mathsf{far},\mathsf{ctrl0},\mathit{g},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{near},\mathsf{ctrl1},\mathit{g},\mathit{c}')
+ & [\, \mathit{c}' = \mathsf{1} \,]\\
+   \mathsf{state}(\mathsf{near},\mathit{ct},\mathit{g},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{in},\mathit{ct},\mathit{g},\mathit{c}')
+ & [\, \mathit{c}' = \mathsf{0} \,]\\
+   \mathsf{state}(\mathsf{in},\mathsf{ctrl2},\mathit{g},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{far},\mathsf{ctrl3},\mathit{g},\mathit{c})\\[3pt]
+   \mathsf{state}(\mathit{t},\mathsf{ctrl1},\mathsf{up},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathit{t},\mathsf{ctrl2},\mathsf{down},\mathit{c}')
+ & [\, \mathit{c}' = \mathsf{inc}_{\geq\mathsf{1}}(\mathit{c}) \,]\\
+   \mathsf{state}(\mathit{t},\mathsf{ctrl3},\mathsf{down},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathit{t},\mathsf{ctrl0},\mathsf{up},\mathit{c})
+ & [\, \mathit{c}' = \mathsf{inc}_{\geq\mathsf{1}}(\mathit{c}) \,]\\[3pt]
+  \mathsf{state}(\mathit{t},\mathit{ct},\mathit{g},\mathit{c})
+ & \to 
+ & \mathsf{success}\\[3pt]
+   \mathsf{state}(\mathsf{near},\mathit{ct},\mathit{g},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{c}_{\mathit{max}} \,]\\
+   \mathsf{state}(\mathsf{far},\mathsf{ctrl1},\mathsf{down},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{0} \,]\\
+   \mathsf{state}(\mathsf{far},\mathsf{ctrl2},\mathsf{down},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{0} \,]\\
+   \mathsf{state}(\mathsf{far},\mathsf{ctrl2},\mathsf{up},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{0} \,]\\
+   \mathsf{state}(\mathsf{far},\mathsf{ctrl3},\mathsf{up},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{0} \,]\\
+   \mathsf{state}(\mathsf{in},\mathsf{ctrl0},\mathsf{up},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{0} \,]\\
+   \mathsf{state}(\mathsf{in},\mathsf{ctrl0},\mathsf{down},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{0} \,]\\
+   \mathsf{state}(\mathsf{in},\mathsf{ctrl3},\mathsf{up},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{0} \,]\\
+   \mathsf{state}(\mathsf{in},\mathsf{ctrl1},\mathsf{down},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{0} \,]\\
+\end{array}
+\right\}
+$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3804}%
+$n$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3806}%
+$\ge 2$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3810}%
+$P_0,\ldots,P_{n-1}$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3812}%
+$n\geq 2$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3814}%
+$p_0, \ldots, p_{n-1}$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3816}%
+$y_1, \ldots, y_{n-1}$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3820}%
+$\mathsf{level}_{i,1},\ldots,\mathsf{level}_{i,n-1}$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3826}%
+$
+\phi_{i,j} =~ {y_j \ne i}\lor \bigwedge_{0\le k<n, k\ne i}p_k < j
+$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_indisplay4301}%
+$\displaystyle \xymatrix @R=5ex@C=12ex{
+            \ar[d] \\
+            \ovalbox{$\mathsf{noncrit}_i$} \ar[d]^{\langle p_i, y_1\rangle := \langle\mathsf{1},i\rangle} &&& \ovalbox{$\mathsf{crit}_i$} \ar[lll]_{p_i := \mathsf{0}} 
+            & \ovalbox{$\mathsf{level}_{i,n-1}$} \ar[l]_{\phi_{i,n-1}} \\
+            \ovalbox{$\mathsf{level}_{i,1}$} \ar[rr]_{\phi_{i,1}: \langle p_i,y_2\rangle := \langle\mathsf{2},i\rangle} && \,\cdots\, \ar[rr]_{\hspace{-3ex}\phi_{i,n-3}: \langle p_i,y_{n-2}\rangle := \langle n-2, i\rangle} && \ovalbox{$\mathsf{level}_{i,n-2}$} \ar[u]^{\phi_{i,n-2}: \langle p_i,y_{n-1}\rangle := \langle n-1, i\rangle}
+        }
+    $%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3838}%
+$p_i = j$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3842}%
+$j$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3844}%
+$y_j = i$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3852}%
+$\mathsf{0}$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3856}%
+$\mathsf{1}$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3858}%
+$p_i = \mathsf{1}$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3860}%
+$y_1 = i$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3864}%
+$y_1 \ne i$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3866}%
+$\bigwedge_{0\le k<n, k\ne i}p_k < j$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3868}%
+$n-1$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3874}%
+$n=2$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3876}%
+$n>2$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_indisplay4325}%
+$\displaystyle \langle
+   \mathsf{state}(\overbrace{\mathsf{noncrit},\ldots,\mathsf{noncrit}}^n,\overbrace{\mathsf{0},\ldots,\mathsf{0}}^n,\overrightarrow{{y}_{1..n-1}},\mathsf{0})
+   \mid \mathsf{true} \rangle
+ \Rightarrow 
+ \langle \mathsf{success} \mid \mathsf{true} \rangle
+$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3882}%
+$
+\Sigma^{\mathit{int}}_{\mathit{theory}}\cup\{
+\mathsf{noncrit}_0,
+\ldots,
+\mathsf{noncrit}_{n-1},
+\mathsf{level}_{0,1},
+\mathsf{level}_{0,2},
+ \ldots,
+\mathsf{level}_{0,n-1},
+\ldots,
+\mathsf{level}_{n-1,n-1},
+\mathsf{crit}_0,
+\ldots,
+\mathsf{crit}_{n-1} : \mathtt{loc}, 
+\mathsf{state} : \overbrace{\mathtt{loc} \times \cdots \times \mathtt{loc}}^n \times \overbrace{\mathtt{int} \times \cdots \times \mathtt{int}}^n \times \overbrace{\mathtt{int} \times \cdots \times \mathtt{int}}^{n-1} \times \mathtt{int} \Rightarrow \mathtt{state}, 
+\mathsf{success},
+\mathsf{error} : \mathtt{state}
+\}
+$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_indisplay4328}%
+$\displaystyle \mathcal{R}_0 \cup (\bigcup_{i=1}^{n-1} \mathcal{R}'_i) \cup  \mathcal{R}''_0 \cup \bigcup_{\{k_0,\ldots,k_{n-1}\} \subseteq \{0,\ldots,n-1\}}
+\mathcal{R}'''_{k_0,\ldots,k_{n-1}}
+$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_indisplay4330}%
+$\displaystyle \mathcal{R}_0 =
+\left\{
+\begin{array}{r@{\>}c@{\>}ll}
+   \mathsf{state}(\mathsf{noncrit}_0,\overrightarrow{{prc}_{1..n-1}},\overrightarrow{{p}_{0..n-1}},\overrightarrow{{y}_{1..n-1}},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{level}_{0,1},\overrightarrow{{prc}_{1..n-1}},\mathit{p}_0',\overrightarrow{{p}_{2..n-1}},\mathit{y}_1',\overrightarrow{{y}_{2..n-1}},\mathit{c}') 
+ & [\, \mathit{p}_0' = \mathsf{1} \land \mathit{y}_1' = \mathsf{0} \land \mathit{c}' = \mathsf{1} \,]
+ \\
+   \mathsf{state}(\mathsf{level}_{0,1},\overrightarrow{{prc}_{1..n-1}},\overrightarrow{{p}_{0..n-1}},\overrightarrow{{y}_{1..n-1}},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{level}_{0,2},\overrightarrow{{prc}_{1..n-1}},\mathit{p}_0',\overrightarrow{{p}_{2..n-1}},\mathit{y}_1,\mathit{y}_2',\overrightarrow{{y}_{3..n-1}},\mathit{c}) 
+ & [\, \phi_{0,1} \land \mathit{p}_0' = \mathsf{2} \land \mathit{y}_2' = \mathsf{0} \,]
+ \\
+ & \vdots \\
+   \mathsf{state}(\mathsf{level}_{0,n-2},\overrightarrow{{prc}_{1..n-1}},\overrightarrow{{p}_{0..n-1}},\overrightarrow{{y}_{1..n-1}},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{level}_{0,n-1},\overrightarrow{{prc}_{1..n-1}},\mathit{p}_0',\overrightarrow{{p}_{1..n-1}},\overrightarrow{{y}_{1..n-2}},\mathit{y}_{n-1}',\mathit{c}) 
+ & [\, \phi_{0,n-2} \land \mathit{p}_0' = n-1 \land \mathit{y}_{n-1}' = \mathsf{0} \,]
+ \\
+   \mathsf{state}(\mathsf{level}_{0,n-1},\overrightarrow{{prc}_{1..n-1}},\overrightarrow{{p}_{0..n-1}},\overrightarrow{{y}_{1..n-1}},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{crit}_0,\overrightarrow{{prc}_{1..n-1}},\overrightarrow{{p}_{0..n-1}},\overrightarrow{{y}_{1..n-1}},\mathit{c}') 
+ & [\, \phi_{i,n-1} \land \mathit{c}' = \mathsf{0} \,]
+ \\
+   \mathsf{state}(\mathsf{crit}_0,\overrightarrow{{prc}_{1..n-1}},\overrightarrow{{p}_{0..n-1}},\overrightarrow{{y}_{1..n-1}},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{nonicrit}_0,\overrightarrow{{prc}_{1..n-1}},\mathit{p}_0',\overrightarrow{{p}_{1..n-1}},\overrightarrow{{y}_{1..n-1}},\mathit{c}) 
+ & [\, \mathit{p}_0' = \mathsf{0} \,]
+ \\
+\end{array}
+\right\}
+$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_indisplay4332}%
+$\displaystyle \mathcal{R}'_i =
+\left\{
+\begin{array}{r@{\>}c@{\>}lr}
+   \mathsf{state}(\overrightarrow{{prc}_{0..i-1}},\mathsf{noncrit}_i,\overrightarrow{{prc}_{i+1..n-1}},\overrightarrow{{p}_{0..n}},\overrightarrow{{y}_{1..n-1}},\mathit{c})
+ & \to 
+ & \mathsf{state}(\overrightarrow{{prc}_{0..i-1}},\mathsf{level}_{i,1},\overrightarrow{{prc}_{i+1..n-1}},\overrightarrow{{p}_{0..i-1}},\mathit{p}_i',\overrightarrow{{p}_{i+1..n-1}},\mathit{y}_1',\overrightarrow{{y}_{2..n-1}},\mathit{c}') 
+ & [\, \mathit{p}_i' = \mathsf{1} \land \mathit{y}_1' = i \land \mathit{c}' = \mathsf{inc}_{\geq\mathsf{1}}(c) \,]
+ \\
+   \mathsf{state}(\overrightarrow{{prc}_{0..i-1}},\mathsf{level}_{i,1},\overrightarrow{{prc}_{i+1..n-1}},\overrightarrow{{p}_{0..n}},\overrightarrow{{y}_{1..n-1}},\mathit{c})
+ & \to 
+ & \mathsf{state}(\overrightarrow{{prc}_{0..i-1}},\mathsf{level}_{i,2},\overrightarrow{{prc}_{i+1..n-1}},\overrightarrow{{p}_{0..i-1}},\mathit{p}_i',\overrightarrow{{p}_{i+1..n-1}},\mathit{y}_1,\mathit{y}_2',\overrightarrow{{y}_{3..n-1}},\mathit{c}') 
+ & [\, \phi_{i,1} \land \mathit{p}_i' = \mathsf{2} \land \mathit{y}_2' = i \land \mathit{c}' = \mathsf{inc}_{\geq\mathsf{1}}(c) \,]
+ \\
+ & \vdots \\
+   \mathsf{state}(\overrightarrow{{prc}_{0..i-1}},\mathsf{level}_{i,n-2},\overrightarrow{{prc}_{i+1..n-1}},\overrightarrow{{p}_{0..n}},\overrightarrow{{y}_{1..n-1}},\mathit{c})
+ & \to 
+ & \mathsf{state}(\overrightarrow{{prc}_{0..i-1}},\mathsf{level}_{i,n-1},\overrightarrow{{prc}_{i+1..n-1}},\overrightarrow{{p}_{0..i-1}},\mathit{p}_i',\overrightarrow{{p}_{i+1..n-1}},\overrightarrow{{y}_{1..n-2}},\mathit{y}_{n-1}',\mathit{c}') 
+ & [\, \phi_{i,n-2} \land \mathit{p}_i' = n-1 \land \mathit{y}_{n-1}' = i \land \mathit{c}' = \mathsf{inc}_{\geq\mathsf{1}}(c) \,]
+ \\
+   \mathsf{state}(\overrightarrow{{prc}_{0..i-1}},\mathsf{level}_{i,n-1},\overrightarrow{{prc}_{i+1..n-1}},\overrightarrow{{p}_{0..n}},\overrightarrow{{y}_{1..n-1}},\mathit{c})
+ & \to 
+ & \mathsf{state}(\overrightarrow{{prc}_{0..i-1}},\mathsf{crit}_i,\overrightarrow{{prc}_{i+1..n-1}},\overrightarrow{{p}_{0..n-1}},\overrightarrow{{y}_{1..n-1}},\mathit{c}') 
+ & [\, \phi_{i,n-1} \land \mathit{c}' = \mathsf{inc}_{\geq\mathsf{1}}(c) \,]
+ \\
+   \mathsf{state}(\overrightarrow{{prc}_{0..i-1}},\mathsf{crit}_i,\overrightarrow{{prc}_{i+1..n-1}},\overrightarrow{{p}_{0..n}},\overrightarrow{{y}_{1..n-1}},\mathit{c})
+ & \to 
+ & \mathsf{state}(\overrightarrow{{prc}_{0..i-1}},\mathsf{noncrit}_i,\overrightarrow{{prc}_{i+1..n-1}},\overrightarrow{{p}_{0..i-1}},\mathit{p}_i',\overrightarrow{{p}_{i+1..n-1}},\overrightarrow{{y}_{1..n-1}},\mathit{c}') 
+ & [\, \mathit{p}_i' = \mathsf{0} \land \mathit{c}' = \mathsf{inc}_{\geq\mathsf{1}}(c) \,]
+ \\
+\end{array}
+\right\}
+$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_indisplay4334}%
+$\displaystyle \mathcal{R}''_0=
+\left\{
+\begin{array}{r@{\>}c@{\>}ll}
+\mathsf{state}(\overrightarrow{{prc}_{0..n-1}},\overrightarrow{{p}_{0..n-1}},\overrightarrow{{y}_{1..n-1}},\mathit{c})
+ & \to 
+ & \mathsf{success} \\
+   \mathsf{state}(\mathsf{level}_{0,1},\overrightarrow{{prc}_{1..n-1}},\overrightarrow{{p}_{0..n-1}}\overrightarrow{{y}_{1..n-1}},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{c}_{\mathit{max}} \,]\\
+ & \vdots \\
+   \mathsf{state}(\mathsf{level}_{0,n-1},\overrightarrow{{prc}_{1..n-1}},\overrightarrow{{p}_{0..n-1}}\overrightarrow{{y}_{1..n-1}},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{c}_{\mathit{max}} \,]\\
+\end{array}
+\right\}
+$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_indisplay4336}%
+$\displaystyle \mathcal{R}'''_{k_0,\ldots,k_{n-1}} =
+\{~
+   \mathsf{state}(\mathsf{level}_{0,k_0},\mathsf{level}_{1,k_1},\ldots,\mathsf{level}_{n-1,k_{n-1}},\overrightarrow{{p}_{0..n-1}},\overrightarrow{{y}_{1..n-1}},\mathit{c})
+   \to 
+   \mathsf{error}
+   ~ [\, (\bigwedge_{i=0}^{n-1} \neg \phi_{i,k_i}) \land \mathit{c} > \mathsf{0} \,]
+   \\
+~\}
+$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3888}%
+$y_0$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3890}%
+$y_1$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3892}%
+$0$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_indisplay4343}%
+$\displaystyle \xymatrix @C=7ex{
+            \ar[r] & \ovalbox{$\mathsf{noncrit}_i$} \ar[rrr]^{y_i := y_{i-1}+1} &&& \ovalbox{$\mathsf{wait}_i$} \ar[rrr]^{y_{i-1}=0\lor y_i<y_{i-1}} &&& \ovalbox{$\mathsf{crit}_i$} \ar@/^12pt/[llllll]^{y_i:=0}
+        }
+$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3902}%
+$\mathsf{wait}_i$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3904}%
+$y_i := y_{i-1}+1$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3906}%
+$y_i>0$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3912}%
+$y_i<y_j$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3916}%
+$P_j$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3922}%
+$y_{i-1}=0$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3924}%
+$y_i<y_{i-1}$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_indisplay4360}%
+$\displaystyle \langle \mathsf{state}(\mathsf{noncrit}_0,\mathsf{noncrit}_1,\mathsf{0},\mathsf{0},\mathsf{0}) \mid \mathsf{true} \rangle
+\Rightarrow 
+\langle \mathsf{success} \mid \mathsf{true} \rangle
+$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3930}%
+$
+\Sigma^{\mathit{int}}_{\mathit{theory}}\cup\{
+\mathsf{noncrit}_0,
+\mathsf{wait}_0,
+\mathsf{crit}_0, 
+\mathsf{noncrit}_1,
+\mathsf{wait}_1,
+\mathsf{crit}_1 : \mathtt{loc}, ~
+\mathsf{state} : \mathtt{loc} \times \mathtt{loc} \times \mathtt{int} \times \mathtt{int} \times \mathtt{int} \Rightarrow \mathtt{state}, 
+\mathsf{success},
+\mathsf{error} : \mathtt{state}
+\}
+$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_indisplay4363}%
+$\displaystyle \left\{
+\begin{array}{r@{\>}c@{\>}ll}
+   \mathsf{state}(\mathsf{noncrit}_0,\mathit{p}_1,\mathit{y}_0,\mathit{y}_1,\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{wait}_0,\mathit{p}_1,\mathit{y}_0',\mathit{y}_1,\mathit{c'})
+ & [\, \mathit{y}_0' = \mathit{y}_1 + \mathsf{1}\land\mathit{c'}=\mathsf{1} \,]\\
+   \mathsf{state}(\mathsf{wait}_0,\mathit{p}_1,\mathit{y}_0,\mathit{y}_1,\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{crit}_0,\mathit{p}_1,\mathit{y}_0,\mathit{y}_1,\mathit{c'})
+ & [\, ({\mathit{y}_1 = \mathsf{0}} \lor {\mathit{y}_0 < \mathit{y}_1})\land\mathit{c'}=\mathsf{0} \,]\\
+   \mathsf{state}(\mathsf{crit}_0,\mathit{p}_1,\mathit{y}_0,\mathit{y}_2,\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{noncrit}_0,\mathit{p}_1,\mathit{y}_0',\mathit{y}_1,\mathit{c})
+ & [\, \mathit{y}_0' = \mathsf{0} \,]\\[3pt]
+   \mathsf{state}(\mathit{p}_0,\mathsf{noncrit}_1,\mathit{y}_0,\mathit{y}_1,\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathit{p}_0,\mathsf{wait}_1,\mathit{y}_0,\mathit{y}_1',\mathit{c'})
+ & [\, \mathit{y}_1' = \mathit{y}_0 + \mathsf{1}\land\mathit{c'} = \mathsf{inc}_{\geq\mathsf{1}}(c) \,]\\
+   \mathsf{state}(\mathit{p}_0,\mathsf{wait}_1,\mathit{y}_0,\mathit{y}_1,\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathit{p}_0,\mathsf{crit}_1,\mathit{y}_0,\mathit{y}_1,\mathit{c'})
+ & [\, ({\mathit{y}_0 = \mathsf{0}} \lor {\mathit{y}_1 < \mathit{y}_0})\land\mathit{c'} = \mathsf{inc}_{\geq\mathsf{1}}(c) \,]\\
+   \mathsf{state}(\mathit{p}_0,\mathsf{crit}_1,\mathit{y}_0,\mathit{y}_1,\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathit{p}_0,\mathsf{noncrit}_1,\mathit{y}_0,\mathit{y}_1',\mathit{c'})
+ & [\, \mathit{y}_1' = \mathsf{0}\land\mathit{c'} = \mathsf{inc}_{\geq\mathsf{1}}(c) \,]\\%[3pt]
+   \mathsf{state}(\mathit{p}_0,\mathit{p}_1,\mathit{y}_0,\mathit{y}_1,\mathit{c})
+ & \to 
+ & \mathsf{success}\\
+   \mathsf{state}(\mathsf{wait}_0,\mathit{p}_1,\mathit{y}_0,\mathit{y}_1,\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{c}_{\mathit{max}} \,]\\
+ \mathsf{state}(\mathsf{wait}_0,\mathsf{wait}_1,\mathit{y}_0,\mathit{y}_1,\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \neg(\mathit{y}_0 {=} \mathsf{0}\lor\mathit{y}_0{<}\mathit{y}_1)\land \neg(\mathit{y}_1{=}\mathsf{0}\lor\mathit{y}_1{<}\mathit{y}_0)\land\mathit{c} > \mathsf{0} \,]\\
+\end{array}
+\right\}
+$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3932}%
+$\mathsf{DCC}^-$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3934}%
+$y_0,y_1$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_indisplay4367}%
+$\displaystyle \begin{array}{r@{\>}c@{\>}ll}
+   \langle \mathsf{state}(\mathsf{noncrit}_0,\mathsf{wait}_1,\mathsf{0},\mathit{y}_1,\mathsf{0}) 
+   \mid \mathit{y}_1 > \mathsf{0}
+   \rangle
+ & \Rightarrow 
+ & \langle \mathsf{success} \mid \mathsf{true} \rangle
+ \\
+   \langle \mathsf{state}(\mathsf{wait}_0,\mathsf{noncrit}_1,\mathit{y}_0,\mathsf{0},\mathit{c})
+   \mid \mathit{y}_0 > \mathsf{0} \land \mathit{c} > \mathsf{0} \land \mathit{c} < \mathsf{c}_{\mathit{max}}\rangle
+ & \Rightarrow 
+ & \langle \mathsf{success} \mid \mathsf{true} \rangle 
+ \\
+\end{array}
+$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3940}%
+$k$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_indisplay4372}%
+$\displaystyle \xymatrix @C=15ex{
+            & \ar[d] \\
+            & \ovalbox{$\mathsf{c0}_i$} \ar[d]_{b_i:=\mathsf{false}} \\
+            \ovalbox{$\mathsf{c2}_i$} \ar@(ul,ur)^{\lnot b_{i-1}} \ar[r]^{b_{i-1} : k:=i} & \ovalbox{$\mathsf{c1}_i$} \ar[d]_{k=i} \ar@<0.8ex>[l]^{k\ne i} \\
+            & \ovalbox{$\mathsf{crit}_i$} \ar@/_20pt/[uu]_{b_i:=\mathsf{true}} 
+            }
+$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3950}%
+$b_i = \mathsf{false}$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3960}%
+$k = i$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3962}%
+$k \ne i$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3966}%
+$b_{i-1} = \mathsf{true}$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3968}%
+$P_{i-1}$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_indisplay4386}%
+$\displaystyle \langle \mathsf{state}(\mathsf{c0}_0,\mathsf{c0}_1,\mathsf{true},\mathsf{true},\mathit{k},\mathit{c}) \mid  \mathit{k} = \mathsf{0} \lor \mathit{k} = \mathsf{1} \rangle
+\Rightarrow 
+\langle \mathsf{success} \mid \mathsf{true} \rangle
+$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline3974}%
+$
+\Sigma^{\mathit{int}}_{\mathit{theory}}\cup\{
+\mathsf{c0}_0,
+\mathsf{c1}_0,
+\mathsf{c2}_0,
+\mathsf{crit}_0,
+\mathsf{c0}_1,
+\mathsf{c1}_1,
+\mathsf{c2}_1,
+\mathsf{crit}_1 : \mathtt{loc}, ~
+\mathsf{state} : \mathtt{loc} \times \mathtt{loc} \times \mathtt{bool} \times \mathtt{bool} \times \mathtt{int} \times \mathtt{int} \Rightarrow \mathtt{state},
+\mathsf{success},
+\mathsf{error} : \mathtt{state}
+\}
+$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_indisplay4389}%
+$\displaystyle \left\{
+\begin{array}{r@{\>}c@{\>}ll}
+   \mathsf{state}(\mathsf{c0}_0,\mathit{p}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{c1}_0,\mathit{p}_1,\mathit{b}_0',\mathit{b}_1,\mathit{k},\mathit{c'})
+ & [\, \mathit{b}_0'=\mathsf{false} \land \mathit{c'}=\mathsf{1} \,]\\
+   \mathsf{state}(\mathsf{c1}_0,\mathit{p}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{c2}_0,\mathit{p}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c})
+ & [\, \mathit{k} \ne \mathsf{0} \,]\\
+   \mathsf{state}(\mathsf{c1}_0,\mathit{p}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{crit}_0,\mathit{p}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c'})
+ & [\, \mathit{k} = \mathsf{0}\land \mathit{c'}=\mathsf{1} \,]\\
+   \mathsf{state}(\mathsf{c2}_0,\mathit{p}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{c1}_0,\mathit{p}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k}',\mathit{c})
+ & [\, \mathit{b}_1 \land {\mathit{k}' = \mathsf{0}} \,]\\
+   \mathsf{state}(\mathsf{crit}_0,\mathit{p}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{c0}_0,\mathit{p}_1,\mathit{b}_0',\mathit{b}_1,\mathit{k},\mathit{c})
+ & [\, \mathit{b}_0'=\mathsf{true} \,]\\[3pt]
+   \mathsf{state}(\mathit{p}_0,\mathsf{c0}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathit{p}_0,\mathsf{c1}_1,\mathit{b}_0,\mathit{b}_1',\mathit{k},\mathit{c'})
+ & [\, \mathit{b}_1'=\mathsf{false} \land \mathit{c'} {=} \mathsf{inc}_{\geq\mathsf{1}}(c) \,]\\
+   \mathsf{state}(\mathit{p}_0,\mathsf{c1}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathit{p}_0,\mathsf{c2}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c'})
+ & [\, \mathit{k} \ne \mathsf{1} \land \mathit{c'} {=} \mathsf{inc}_{\geq\mathsf{1}}(c) \,]\\
+   \mathsf{state}(\mathit{p}_0,\mathsf{c1}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathit{p}_0,\mathsf{crit}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c'})
+ & [\, \mathit{k} = \mathsf{1} \land \mathit{c'} {=} \mathsf{inc}_{\geq\mathsf{1}}(c) \,]\\
+   \mathsf{state}(\mathit{p}_0,\mathsf{c2}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathit{p}_0,\mathsf{c1}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k}',\mathit{c'})
+ &  [\, \mathit{b}_0 \land {\mathit{k}' = \mathsf{1}} \land \mathit{c'} {=} \mathsf{inc}_{\geq\mathsf{1}}(c) \,]\\
+   \mathsf{state}(\mathit{p}_0,\mathsf{crit}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathit{p}_0,\mathsf{c0}_1,\mathit{b}_0,\mathit{b}_1',\mathit{k},\mathit{c'})
+ & [\, \mathit{b}_1'=\mathsf{true} \land \mathit{c'} {=} \mathsf{inc}_{\geq\mathsf{1}}(c) \,]\\[3pt]
+   \mathsf{state}(\mathit{p}_0,\mathit{p}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c})
+ & \to 
+ & \mathsf{success}\\
+   \mathsf{state}(\mathsf{c1}_0,\mathit{p}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{c}_{\mathit{max}} \,]\\
+    \mathsf{state}(\mathsf{c2}_0,\mathit{p}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{c}_{\mathit{max}} \,]\\
+    \mathsf{state}(\mathsf{c2}_0,\mathsf{c2}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \lnot  \mathit{b}_0 \land \lnot \mathit{b}_1 \land \mathit{c} > \mathsf{0} \,]\\
+\end{array}
+\right\}
+$%
+\lthtmlindisplaymathZ
+\lthtmlcheckvsize\clearpage}
+
+
+\end{document}

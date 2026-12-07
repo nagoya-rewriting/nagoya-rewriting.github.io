@@ -1,0 +1,264 @@
+ 11.trs:	YES
+ 12.trs:	YES
+ 23.trs:	YES
+ 29.trs:	YES
+ 45.trs:	YES
+ 50.trs:	YES
+ 66.trs:	YES
+ 69.trs:	YES
+ 71.trs:	YES
+ 84.trs:	YES
+ 85.trs:	YES
+ 93.trs:	YES
+101.trs:	YES
+104.trs:	YES
+179.trs:	YES
+
+ 32.trs:	NO
+ 43.trs:	NO
+225.trs:	NO
+
+  1.trs:	MAYBE
+  2.trs:	MAYBE
+  3.trs:	MAYBE
+  4.trs:	MAYBE
+  5.trs:	MAYBE
+  6.trs:	MAYBE
+  7.trs:	MAYBE
+  8.trs:	MAYBE
+  9.trs:	MAYBE
+ 10.trs:	MAYBE
+ 13.trs:	MAYBE
+ 14.trs:	MAYBE
+ 15.trs:	MAYBE
+ 16.trs:	MAYBE
+ 17.trs:	MAYBE
+ 18.trs:	MAYBE
+ 19.trs:	MAYBE
+ 20.trs:	MAYBE
+ 21.trs:	MAYBE
+ 22.trs:	MAYBE
+ 24.trs:	MAYBE
+ 25.trs:	MAYBE
+ 26.trs:	MAYBE
+ 27.trs:	MAYBE
+ 28.trs:	MAYBE
+ 30.trs:	MAYBE
+ 31.trs:	MAYBE
+ 33.trs:	MAYBE
+ 34.trs:	MAYBE
+ 35.trs:	MAYBE
+ 36.trs:	MAYBE
+ 37.trs:	MAYBE
+ 38.trs:	MAYBE
+ 39.trs:	MAYBE
+ 40.trs:	MAYBE
+ 41.trs:	MAYBE
+ 42.trs:	MAYBE
+ 44.trs:	MAYBE
+ 46.trs:	MAYBE
+ 47.trs:	MAYBE
+ 48.trs:	MAYBE
+ 49.trs:	MAYBE
+ 51.trs:	MAYBE
+ 52.trs:	MAYBE
+ 53.trs:	MAYBE
+ 54.trs:	MAYBE
+ 55.trs:	MAYBE
+ 56.trs:	MAYBE
+ 57.trs:	MAYBE
+ 58.trs:	MAYBE
+ 59.trs:	MAYBE
+ 60.trs:	MAYBE
+ 61.trs:	MAYBE
+ 62.trs:	MAYBE
+ 63.trs:	MAYBE
+ 64.trs:	MAYBE
+ 65.trs:	MAYBE
+ 67.trs:	MAYBE
+ 68.trs:	MAYBE
+ 70.trs:	MAYBE
+ 72.trs:	MAYBE
+ 73.trs:	MAYBE
+ 74.trs:	MAYBE
+ 75.trs:	MAYBE
+ 76.trs:	MAYBE
+ 77.trs:	MAYBE
+ 78.trs:	MAYBE
+ 79.trs:	MAYBE
+ 80.trs:	MAYBE
+ 81.trs:	MAYBE
+ 82.trs:	MAYBE
+ 83.trs:	MAYBE
+ 86.trs:	MAYBE
+ 87.trs:	MAYBE
+ 88.trs:	MAYBE
+ 89.trs:	MAYBE
+ 90.trs:	MAYBE
+ 91.trs:	MAYBE
+ 92.trs:	MAYBE
+ 94.trs:	MAYBE
+ 95.trs:	MAYBE
+ 96.trs:	MAYBE
+ 97.trs:	MAYBE
+ 98.trs:	MAYBE
+ 99.trs:	MAYBE
+100.trs:	MAYBE
+102.trs:	MAYBE
+103.trs:	MAYBE
+105.trs:	MAYBE
+106.trs:	MAYBE
+107.trs:	MAYBE
+108.trs:	MAYBE
+109.trs:	MAYBE
+110.trs:	MAYBE
+111.trs:	MAYBE
+112.trs:	MAYBE
+113.trs:	MAYBE
+114.trs:	MAYBE
+115.trs:	MAYBE
+116.trs:	MAYBE
+117.trs:	MAYBE
+118.trs:	MAYBE
+119.trs:	MAYBE
+120.trs:	MAYBE
+121.trs:	MAYBE
+122.trs:	MAYBE
+123.trs:	MAYBE
+124.trs:	MAYBE
+125.trs:	MAYBE
+126.trs:	MAYBE
+127.trs:	MAYBE
+128.trs:	MAYBE
+129.trs:	MAYBE
+130.trs:	MAYBE
+131.trs:	MAYBE
+132.trs:	MAYBE
+133.trs:	MAYBE
+134.trs:	MAYBE
+135.trs:	MAYBE
+136.trs:	MAYBE
+137.trs:	MAYBE
+138.trs:	MAYBE
+139.trs:	MAYBE
+140.trs:	MAYBE
+141.trs:	MAYBE
+142.trs:	MAYBE
+143.trs:	MAYBE
+144.trs:	MAYBE
+145.trs:	MAYBE
+146.trs:	MAYBE
+147.trs:	MAYBE
+148.trs:	MAYBE
+149.trs:	MAYBE
+150.trs:	MAYBE
+151.trs:	MAYBE
+152.trs:	MAYBE
+153.trs:	MAYBE
+154.trs:	MAYBE
+155.trs:	MAYBE
+156.trs:	MAYBE
+157.trs:	MAYBE
+158.trs:	MAYBE
+159.trs:	MAYBE
+160.trs:	MAYBE
+161.trs:	MAYBE
+162.trs:	MAYBE
+163.trs:	MAYBE
+164.trs:	MAYBE
+165.trs:	MAYBE
+166.trs:	MAYBE
+167.trs:	MAYBE
+168.trs:	MAYBE
+169.trs:	MAYBE
+170.trs:	MAYBE
+171.trs:	MAYBE
+172.trs:	MAYBE
+173.trs:	MAYBE
+174.trs:	MAYBE
+175.trs:	MAYBE
+176.trs:	MAYBE
+177.trs:	MAYBE
+178.trs:	MAYBE
+180.trs:	MAYBE
+181.trs:	MAYBE
+182.trs:	MAYBE
+183.trs:	MAYBE
+184.trs:	MAYBE
+185.trs:	MAYBE
+186.trs:	MAYBE
+187.trs:	MAYBE
+188.trs:	MAYBE
+189.trs:	MAYBE
+190.trs:	MAYBE
+191.trs:	MAYBE
+192.trs:	MAYBE
+193.trs:	MAYBE
+194.trs:	MAYBE
+195.trs:	MAYBE
+196.trs:	MAYBE
+197.trs:	MAYBE
+198.trs:	MAYBE
+199.trs:	MAYBE
+200.trs:	MAYBE
+201.trs:	MAYBE
+202.trs:	MAYBE
+203.trs:	MAYBE
+204.trs:	MAYBE
+205.trs:	MAYBE
+206.trs:	MAYBE
+207.trs:	MAYBE
+208.trs:	MAYBE
+209.trs:	MAYBE
+210.trs:	MAYBE
+211.trs:	MAYBE
+212.trs:	MAYBE
+213.trs:	MAYBE
+214.trs:	MAYBE
+215.trs:	MAYBE
+216.trs:	MAYBE
+217.trs:	MAYBE
+218.trs:	MAYBE
+219.trs:	MAYBE
+220.trs:	MAYBE
+221.trs:	MAYBE
+222.trs:	MAYBE
+223.trs:	MAYBE
+224.trs:	MAYBE
+226.trs:	MAYBE
+227.trs:	MAYBE
+228.trs:	MAYBE
+229.trs:	MAYBE
+230.trs:	MAYBE
+231.trs:	MAYBE
+232.trs:	MAYBE
+233.trs:	MAYBE
+234.trs:	MAYBE
+235.trs:	MAYBE
+236.trs:	MAYBE
+237.trs:	MAYBE
+238.trs:	MAYBE
+239.trs:	MAYBE
+240.trs:	MAYBE
+241.trs:	MAYBE
+242.trs:	MAYBE
+243.trs:	MAYBE
+244.trs:	MAYBE
+245.trs:	MAYBE
+246.trs:	MAYBE
+247.trs:	MAYBE
+248.trs:	MAYBE
+249.trs:	MAYBE
+250.trs:	MAYBE
+251.trs:	MAYBE
+252.trs:	MAYBE
+253.trs:	MAYBE
+254.trs:	MAYBE
+255.trs:	MAYBE
+256.trs:	MAYBE
+257.trs:	MAYBE
+258.trs:	MAYBE
+259.trs:	MAYBE
+260.trs:	MAYBE
+261.trs:	MAYBE
+392.trs:	MAYBE

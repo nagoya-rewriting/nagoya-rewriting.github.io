@@ -1,0 +1,34 @@
+THEORY ints;
+LOGIC NIA;
+SOLVER internal;
+
+SIGNATURE
+  halfsum: Int => result_halfsum;
+  u_1: Int * Int => result_halfsum;
+  u_2: Int * Int * Int => result_halfsum;
+  u_3: Int * Int * Int * Int => result_halfsum;
+  u_4: Int * Int * Int * Int => result_halfsum;
+  err_halfsum: result_halfsum;
+  ret_halfsum: Int => result_halfsum;
+  u_5: Int * Int * Int * Int => result_halfsum;
+  u_6: Int * Int * Int * Int => result_halfsum;
+  u_7: Int * Int * Int * Int => result_halfsum;
+  u_8: Int * Int * Int => result_halfsum;
+  !INTEGER;
+
+RULES
+  halfsum(thold_1) -> u_1(thold_1, 0);
+  u_1(thold_1, ret_2) -> u_2(thold_1, ret_2, 2);
+  u_2(thold_1, ret_2, d_2) -> u_3(thold_1, ret_2, d_2, 2);
+  u_3(thold_1, ret_2, d_2, d_3) -> u_4(thold_1, (ret_2 + (1 div d_3)), d_2, d_3) <-- [(d_3 < 100000)];
+  u_4(thold_1, ret_2, d_2, d_3) -> ret_halfsum(ret_2) <-- [(ret_2 > thold_1)];
+  u_4(thold_1, ret_2, d_2, d_3) -> u_5(thold_1, ret_2, d_2, d_3) <-- [(ret_2 <= thold_1)];
+  u_5(thold_1, ret_2, d_2, d_3) -> u_6(thold_1, ret_2, d_2, d_3);
+  u_6(thold_1, ret_2, d_2, d_3) -> u_7(thold_1, ret_2, d_2, (d_3 * 2));
+  u_7(thold_1, ret_2, d_2, d_3) -> u_3(thold_1, ret_2, d_2, d_3);
+  u_3(thold_1, ret_2, d_2, d_3) -> u_8(thold_1, ret_2, d_2) <-- [(d_3 >= 100000)];
+  u_8(thold_1, ret_2, d_2) -> ret_halfsum(0);
+
+QUERY simplification [halfsum]
+
+END OF FILE

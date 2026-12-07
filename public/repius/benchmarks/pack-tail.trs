@@ -1,0 +1,23 @@
+(COMMENT
+  This is obtained from pack.trs by transforming packsub into tail
+  recusion. 
+)
+(VAR x y s1 ss t n u s2 k)
+(RULES
+  pack(nil) -> nil
+  pack(cons(s1,ss)) -> packsub_tail(s1,one,ss,id)
+
+  packsub_tail(t,n,nil,k) -> eval(k,cons(tuple2(t,n),nil))
+  packsub_tail(t,n,cons(s1,ss),k) -> packsub_tail(u,Suc(n),ss,k)
+                            | du(pair(t,s1)) -> single(u)
+  packsub_tail(t,n,cons(s1,ss),k) -> packsub_tail(s2,one,ss,cont(k,t2,n))
+                            | du(pair(t,s1)) -> pair(t2,s2)
+  eval(id,x) -> x
+  eval(cont(k,t2,n),x) -> eval(k,cons(tuple2(t2,n),x))
+
+  du(single(x)) -> pair(x,x)
+  du(pair(x,y)) -> eqchk(eq(x,y))
+  eqchk(single(x)) -> single(x)
+  eqchk(eq(x,y)) -> pair(x,y)
+  eq(x,x) -> single(x)
+)

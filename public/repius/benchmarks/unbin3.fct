@@ -1,0 +1,21 @@
+(define (unbin3 u)
+  (let ((b) (ub u (make cons (make 0) (make nil))))
+    (return b)))
+
+(define (ub u b)
+  (case u
+    ((s u1)
+        (case u1
+          ((zero) (return b))
+          ((s v) (let ((b2) (inc b))
+                  (let ((b3) (ub (make s v) b2))
+                     (return b3))))))))
+
+(define (inc x)
+  (case x
+    ((s 0) (return (make cons (make 0) (make s (make 0)))))
+    ((cons x1 xs)
+     (case x1
+       ((0) (return (make cons (make s (make 0)) xs)))
+       ((s 0) (let ((m) (inc xs))
+              (return (make cons (make 0) m))))))))

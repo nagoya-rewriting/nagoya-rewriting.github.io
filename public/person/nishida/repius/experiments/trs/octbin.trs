@@ -1,0 +1,35 @@
+(* SML/NJ
+  fun octbin [1]  = []
+    | octbin [2]  = [0,1]
+    | octbin [3]  = [1,1]
+    | octbin [4]  = [0,0,1]
+    | octbin [5]  = [1,0,1]
+    | octbin [6]  = [0,1,1]
+    | octbin [7]  = [1,1,1]
+    | octbin (0::xs) = 0 :: 0 :: 0 :: octbin xs
+    | octbin (1::xs) = 1 :: 0 :: 0 :: octbin xs
+    | octbin (2::xs) = 0 :: 1 :: 0 :: octbin xs
+    | octbin (3::xs) = 1 :: 1 :: 0 :: octbin xs
+    | octbin (4::xs) = 0 :: 0 :: 1 :: octbin xs
+    | octbin (5::xs) = 1 :: 0 :: 1 :: octbin xs
+    | octbin (6::xs) = 0 :: 1 :: 1 :: octbin xs
+    | octbin (7::xs) = 1 :: 1 :: 1 :: octbin xs;
+*)
+(VAR xs)
+(RULES
+  Octbin( Cons(1,Nil) ) -> Nil
+  Octbin( Cons(2,Nil) ) -> Cons(0,Nil)
+  Octbin( Cons(3,Nil) ) -> Cons(1,Nil)
+  Octbin( Cons(4,Nil) ) -> Cons(0,Cons(0,Nil))
+  Octbin( Cons(5,Nil) ) -> Cons(1,Cons(0,Nil))
+  Octbin( Cons(6,Nil) ) -> Cons(0,Cons(1,Nil))
+  Octbin( Cons(7,Nil) ) -> Cons(1,Cons(1,Nil))
+  Octbin( Cons(0,xs) ) -> Cons( 0, Cons( 0, Cons( 0, Octbin( xs ) ) ) )
+  Octbin( Cons(1,xs) ) -> Cons( 1, Cons( 0, Cons( 0, Octbin( xs ) ) ) )
+  Octbin( Cons(2,xs) ) -> Cons( 0, Cons( 1, Cons( 0, Octbin( xs ) ) ) )
+  Octbin( Cons(3,xs) ) -> Cons( 1, Cons( 1, Cons( 0, Octbin( xs ) ) ) )
+  Octbin( Cons(4,xs) ) -> Cons( 0, Cons( 0, Cons( 1, Octbin( xs ) ) ) )
+  Octbin( Cons(5,xs) ) -> Cons( 1, Cons( 0, Cons( 1, Octbin( xs ) ) ) )
+  Octbin( Cons(6,xs) ) -> Cons( 0, Cons( 1, Cons( 1, Octbin( xs ) ) ) )
+  Octbin( Cons(7,xs) ) -> Cons( 1, Cons( 1, Cons( 1, Octbin( xs ) ) ) )
+)

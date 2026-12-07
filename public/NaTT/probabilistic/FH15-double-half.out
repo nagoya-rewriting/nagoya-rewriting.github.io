@@ -1,0 +1,22 @@
+Input TRS:
+    1: h(x) -> count(f(x))
+    2: count(0()) -> 0()
+    3: count(s(x)) -> count(x)
+    4: f(0()) -> 0()
+    5: f(s(x)) -> s(s(f(x)))
+    6: g(0()) -> 0()
+    7: g(s(0())) -> 0()
+    8: g(s(s(x))) -> s(g(x))
+    p0: h(x)
+      -> 1/2: h(s(x))
+      -> 1/2: count(g(x))
+Number of strict rules: 9
+Direct POLO(Pol) ... removes all.
+      h 	w: 7 * x1 + 11
+      s 	w: x1 + 1
+      f 	w: 3 * x1 + 1
+      count	w: 2 * x1 + 1
+      0 	w: 1
+      g 	w: 2 * x1 + 1
+Number of strict rules: 0
+YES

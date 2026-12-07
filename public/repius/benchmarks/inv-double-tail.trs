@@ -1,0 +1,8 @@
+(VAR y k xs x)
+(RULES
+  inv-double(x) -> tp1(xs) | inv-eval(id,x) -> tp2(k,nil), inv-double_tail(nil,k) -> tp2(xs,id)
+  inv-eval(k,nil) -> tp2(k,nil)
+  inv-eval(k,cons(x,cons(x,y))) -> inv-eval(cont(k,x),y)
+  inv-double_tail(xs,id) -> tp2(xs,id)
+  inv-double_tail(xs,cont(k,x)) -> inv-double_tail(cons(x,xs),k)
+)

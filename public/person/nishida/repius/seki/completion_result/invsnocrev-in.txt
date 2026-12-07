@@ -1,0 +1,95 @@
+%%%%%%%% INPUT TRS %%%%%%%%
+(VAR ys v_2 xs zs y z v_1 x)
+(RULES
+  invsnocrev(nil) -> U2(id(nil))
+  U2(xs) -> id(xs)
+  invsnocrev(v_2) -> U3(invsnoc(v_2), v_2)
+  U3(tp2(v_1, y), v_2) -> U4(invsnocrev(v_1), v_1, y, v_2)
+  U4(ys, v_1, y, v_2) -> U5(id(cons(y, ys)), ys, v_1, y, v_2)
+  U5(xs, ys, v_1, y, v_2) -> id(xs)
+  invsnoc(cons(y, nil)) -> U6(id(nil), y)
+  U6(xs, y) -> id(tp2(xs, y))
+  invsnoc(cons(z, v_1)) -> U7(invsnoc(v_1), z, v_1)
+  U7(tp2(zs, y), z, v_1) -> U8(id(cons(z, zs)), zs, y, z, v_1)
+  U8(xs, zs, y, z, v_1) -> id(tp2(xs, y))
+  id(x) -> x
+)
+%%%%%%%% TRY COMPLETION %%%%%%%%
+# Check SN of input TRS: ok
+=== 0 step (preprocess) ===
+(VAR ys v_2 xs zs y z v_1 x)
+(RULES
+  U2(xs) -> id(xs)
+  invsnocrev(v_2) -> U3(invsnoc(v_2), v_2)
+  U3(tp2(v_1, y), v_2) -> U4(invsnocrev(v_1), v_1, y, v_2)
+  U4(ys, v_1, y, v_2) -> U5(id(cons(y, ys)), ys, v_1, y, v_2)
+  U5(xs, ys, v_1, y, v_2) -> id(xs)
+  U6(xs, y) -> id(tp2(xs, y))
+  invsnoc(cons(z, v_1)) -> U7(invsnoc(v_1), z, v_1)
+  U7(tp2(zs, y), z, v_1) -> U8(id(cons(z, zs)), zs, y, z, v_1)
+  U8(xs, zs, y, z, v_1) -> id(tp2(xs, y))
+  id(x) -> x
+)
+E = CP_e(R) =
+[ U2(id(nil)) = U3(invsnoc(nil), nil),
+  U6(id(nil), z) = U7(invsnoc(nil), z, nil) ]
+=== 1 step ===
+(Selected Equation): U3(invsnoc(nil), nil) -> U2(id(nil))
+(VAR ys v_2 xs zs y z v_1 x)
+(RULES
+  U2(xs) -> id(xs)
+  invsnocrev(v_2) -> U3(invsnoc(v_2), v_2)
+  U3(tp2(v_1, y), v_2) -> U4(invsnocrev(v_1), v_1, y, v_2)
+  U4(ys, v_1, y, v_2) -> U5(id(cons(y, ys)), ys, v_1, y, v_2)
+  U5(xs, ys, v_1, y, v_2) -> id(xs)
+  U6(xs, y) -> id(tp2(xs, y))
+  invsnoc(cons(z, v_1)) -> U7(invsnoc(v_1), z, v_1)
+  U7(tp2(zs, y), z, v_1) -> U8(id(cons(z, zs)), zs, y, z, v_1)
+  U8(xs, zs, y, z, v_1) -> id(tp2(xs, y))
+  id(x) -> x
+  U3(invsnoc(nil), nil) -> U2(id(nil))
+)
+E =
+[ U7(invsnoc(nil), z, nil) = U6(id(nil), z) ]
+=== 2 step ===
+(Selected Equation): U7(invsnoc(nil), z, nil) -> U6(id(nil), z)
+(VAR ys v_2 xs zs y v_1 x z)
+(RULES
+  U2(xs) -> id(xs)
+  invsnocrev(v_2) -> U3(invsnoc(v_2), v_2)
+  U3(tp2(v_1, y), v_2) -> U4(invsnocrev(v_1), v_1, y, v_2)
+  U4(ys, v_1, y, v_2) -> U5(id(cons(y, ys)), ys, v_1, y, v_2)
+  U5(xs, ys, v_1, y, v_2) -> id(xs)
+  U6(xs, y) -> id(tp2(xs, y))
+  invsnoc(cons(z, v_1)) -> U7(invsnoc(v_1), z, v_1)
+  U7(tp2(zs, y), z, v_1) -> U8(id(cons(z, zs)), zs, y, z, v_1)
+  U8(xs, zs, y, z, v_1) -> id(tp2(xs, y))
+  id(x) -> x
+  U3(invsnoc(nil), nil) -> U2(id(nil))
+  U7(invsnoc(nil), z, nil) -> U6(id(nil), z)
+)
+E =
+[] 
+%%%%%%%% RESULT %%%%%%%%
+Success (2 steps).
+%%%%%%%% TRS %%%%%%%%
+(VAR ys v_2 xs zs y v_1 x z)
+(RULES
+  U2(xs) -> id(xs)
+  invsnocrev(v_2) -> U3(invsnoc(v_2), v_2)
+  U3(tp2(v_1, y), v_2) -> U4(invsnocrev(v_1), v_1, y, v_2)
+  U4(ys, v_1, y, v_2) -> U5(id(cons(y, ys)), ys, v_1, y, v_2)
+  U5(xs, ys, v_1, y, v_2) -> id(xs)
+  U6(xs, y) -> id(tp2(xs, y))
+  invsnoc(cons(z, v_1)) -> U7(invsnoc(v_1), z, v_1)
+  U7(tp2(zs, y), z, v_1) -> U8(id(cons(z, zs)), zs, y, z, v_1)
+  U8(xs, zs, y, z, v_1) -> id(tp2(xs, y))
+  id(x) -> x
+  U3(invsnoc(nil), nil) -> U2(id(nil))
+  U7(invsnoc(nil), z, nil) -> U6(id(nil), z)
+)
+%%%%%%%% NOTES %%%%%%%%
+3 times to call AProVE.
+R is INCR.
+----
+R is non-overlapping.

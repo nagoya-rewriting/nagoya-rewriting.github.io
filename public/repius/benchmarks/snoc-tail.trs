@@ -1,0 +1,11 @@
+(COMMENT
+  This is obtained from snoc.trs by transforming snoc into tail recusion.
+)
+(VAR xs y x k ws)
+(RULES
+  snoc(xs,y) -> snoc_tail(xs,y,id)
+  snoc_tail(nil,y,k) -> eval(k,cons(y,nil))
+  snoc_tail(cons(x,xs),y,k) -> snoc_tail(xs,y,cont(k,x))
+  eval(id,x) -> x
+  eval(cont(k,x),ws) -> eval(k,cons(x,ws))
+)

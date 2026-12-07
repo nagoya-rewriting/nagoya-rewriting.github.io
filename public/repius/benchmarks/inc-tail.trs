@@ -1,0 +1,12 @@
+(COMMENT
+  This is obtained from inc.trs by transforming inc into tail recusion.
+)
+(VAR xs x k)
+(RULES
+  inc(xs) -> inc_tail(xs,id)
+  inc_tail(nil,k) -> eval(k,cons(0,nil))
+  inc_tail(cons(0,xs),k) -> eval(k,cons(1,xs))
+  inc_tail(cons(1,xs),k) -> inc_tail(xs,cont(k))
+  eval(id,x) -> x
+  eval(cont(k),x) -> eval(k,cons(0,x))
+)

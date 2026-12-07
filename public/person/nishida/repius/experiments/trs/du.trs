@@ -1,0 +1,14 @@
+(* SML/NJ
+  datatype 'a Tuple = Tp1 of 'a | Tp2 of 'a * 'a;
+
+  fun du (Tp1(x)) = Tp2( x, x )
+    | du (Tp2(x,y)) = if x = y then Tp1(x) else Tp2(x,y);
+*)
+(VAR x y)
+(RULES
+  Du( Tp1(x) ) -> Tp2( x, x )
+  Du( Tp2( x, y ) ) -> EqCheck( EQ( x, y ) )
+  EqCheck( Tp1(x) ) -> Tp1( x )
+  EqCheck( EQ( x, y ) ) -> Tp2( x, y )
+  EQ( x, x ) -> Tp1( x )
+)

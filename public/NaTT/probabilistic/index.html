@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=UTF8">
+<title>On Probabilistic Term Rewriting</title>
+<style type="text/css">
+<!--
+  body { font:normal medium "Times New Roman",Times,serif; }
+  code { font:normal medium "Courier",monospace; }
+  var { font:italic medium "Times New Roman",Times,serif ! important; }
+  .key { color:black; }
+  .key a { color:black; text-decoration:none; }
+  .key a:hover { text-decoration:underline; }
+  .author {}
+  .author:after { font-weight:normal; white-space: pre; content:"\A"; }
+  .title { font-weight:bold; }
+  .title:after { font-weight:normal; white-space: pre; content:"."; }
+  .booktitle { font-style:italic; }
+  .institute { font-style:italic; }
+  .event { font-style:italic; }
+  .place {}
+  .month {}
+  .year {}
+  .note {}
+  table.bibliography td.anchor { font-weight:bold; }
+
+-->
+</style>
+</head>
+<body>
+<p>
+This page provides supplement materials for the paper
+M. Avanzini, U. dal Lago, A. Yamada: "On Probabilistic Term Rewriting".
+<p>
+Here is 
+<a href='extended.pdf'>the extended version</a> of the paper.
+<p>
+Here is
+<a href='NaTT.prob.src.tar.gz'>a version of NaTT which supports probabilistic TRSs</a>.
+It should be compiled after <a href='https://ocaml.org/'>OCaml</a> and
+<a href='http://ocamlgraph.lri.fr/'>ocamlgraph</a> are installed,
+and run after <a href='https://z3.codeplex.com'>z3</a> is installed.
+<p>
+To apply linear polynomial interpretations,
+please run
+<div>
+	<code>$ NaTT.exe <var>&lt;input.trs&gt;</var> POLO --all -c</code>
+</div>
+and for matrix interpretation, please add <code>--dim:<var>n</var></code> option, where <var>n</var> is the dimension. 
+<table>
+ <tr>
+  <th>Example
+  <th>Output
+ <tr>
+  <td><a href='random_walk_biased.trs'>Biased random walk</a>
+  <td><a href='random_walk_biased.out'>YES</a>
+ <tr>
+  <td><a href='random_walk.trs'>Unbiased random walk</a>
+  <td><a href='random_walk.out'>MAYBE</a>
+ <tr>
+  <td><a href='mat.trs'>Example 36</a>
+  <td><a href='mat.out'>YES</a>
+ <tr>
+  <td><a href='FH15-double-half.trs'>quiz show</a>
+  <td><a href='FH15-double-half.out'>YES</a>
+</table>
+</body>

@@ -1,0 +1,41 @@
+THEORY ints;
+LOGIC QF_LIA;
+SOLVER internal;
+
+SIGNATURE
+  sum2: Int => result_sum2;
+  u_1: Int * Int => result_sum2;
+  u_2: Int * Int * Int => result_sum2;
+  u_3: Int * Int * Int * Int => result_sum2;
+  u_4: Int * Int * Int * Int => result_sum2;
+  u_5: Int * Int * Int * Int => result_sum2;
+  u_6: Int * Int * Int * Int => result_sum2;
+  u_7: Int * Int * Int * Int => result_sum2;
+  u_8: Int * Int * Int * Int => result_sum2;
+  u_9: Int * Int * Int * Int => result_sum2;
+  u_10: Int * Int * Int * Int => result_sum2;
+  u_11: Int * Int * Int * Int => result_sum2;
+  u_12: Int * Int * Int * Int => result_sum2;
+  ret_sum2: Int => result_sum2;
+  !INTEGER;
+
+RULES
+  sum2(x_1) -> u_1(x_1, 0);
+  u_1(x_1, i_2) -> u_2(x_1, i_2, 0);
+  u_2(x_1, i_2, j_2) -> u_3(x_1, i_2, j_2, 0);
+  u_3(x_1, i_2, j_2, z_2) -> u_4(x_1, 0, j_2, z_2);
+  u_4(x_1, i_2, j_2, z_2) -> u_5(x_1, i_2, 0, z_2) <-- [(i_2 <= x_1)];
+  u_5(x_1, i_2, j_2, z_2) -> u_6(x_1, i_2, j_2, (z_2 + 1)) <-- [(j_2 < i_2)];
+  u_6(x_1, i_2, j_2, z_2) -> u_7(x_1, i_2, j_2, z_2);
+  u_7(x_1, i_2, j_2, z_2) -> u_8(x_1, i_2, j_2, z_2);
+  u_8(x_1, i_2, j_2, z_2) -> u_9(x_1, i_2, (j_2 + 1), z_2);
+  u_9(x_1, i_2, j_2, z_2) -> u_5(x_1, i_2, j_2, z_2);
+  u_5(x_1, i_2, j_2, z_2) -> u_10(x_1, i_2, j_2, z_2) <-- [(j_2 >= i_2)];
+  u_10(x_1, i_2, j_2, z_2) -> u_11(x_1, i_2, j_2, z_2);
+  u_11(x_1, i_2, j_2, z_2) -> u_12(x_1, (i_2 + 1), j_2, z_2);
+  u_12(x_1, i_2, j_2, z_2) -> u_4(x_1, i_2, j_2, z_2);
+  u_4(x_1, i_2, j_2, z_2) -> ret_sum2(z_2) <-- [(i_2 > x_1)];
+
+QUERY simplification [sum2]
+
+END OF FILE

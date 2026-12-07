@@ -1,0 +1,7 @@
+(VAR s ys ts s1 s2 xs t u)
+(RULES
+  inv-printxml(nil) -> tp1(leaf)
+  inv-printxml(cons(open(s),ys)) -> tp1(branch(s,t,u)) | inv-prnxml1(ys,s) -> tp2(xs,t), inv-printxml(xs) -> tp1(u)
+  inv-prnxml1(cons(close(s),ts),s) -> tp2(ts,leaf)
+  inv-prnxml1(cons(open(s2),ys),s1) -> tp2(ts,branch(s2,t,u)) | inv-prnxml1(ys,s2) -> tp2(xs,t), inv-prnxml1(xs,s1) -> tp2(ts,u)
+)

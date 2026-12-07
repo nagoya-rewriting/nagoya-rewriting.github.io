@@ -1,0 +1,45 @@
+%%%%%%%% INPUT TRS %%%%%%%%
+(VAR xs v_1)
+(RULES
+  InvInc(Cons(0, 1)) -> Tp1(1)
+  InvInc(Cons(1, xs)) -> Tp1(Cons(0, xs))
+  InvInc(Cons(0, v_1)) -> U_1(InvInc(v_1), v_1)
+  U_1(Tp1(xs), v_1) -> Tp1(Cons(1, xs))
+)
+%%%%%%%% TRY COMPLETION %%%%%%%%
+# Check SN of input TRS: ok
+=== 0 step (preprocess) ===
+(VAR xs v_1)
+(RULES
+  InvInc(Cons(1, xs)) -> Tp1(Cons(0, xs))
+  InvInc(Cons(0, v_1)) -> U_1(InvInc(v_1), v_1)
+  U_1(Tp1(xs), v_1) -> Tp1(Cons(1, xs))
+)
+E = CP_e(R) =
+[ Tp1(1) = U_1(InvInc(1), 1) ]
+=== 1 step ===
+(Selected Equation): U_1(InvInc(1), 1) -> Tp1(1)
+(VAR xs v_1)
+(RULES
+  InvInc(Cons(1, xs)) -> Tp1(Cons(0, xs))
+  InvInc(Cons(0, v_1)) -> U_1(InvInc(v_1), v_1)
+  U_1(Tp1(xs), v_1) -> Tp1(Cons(1, xs))
+  U_1(InvInc(1), 1) -> Tp1(1)
+)
+E =
+[] 
+%%%%%%%% RESULT %%%%%%%%
+Success (1 steps).
+%%%%%%%% TRS %%%%%%%%
+(VAR xs v_1)
+(RULES
+  InvInc(Cons(1, xs)) -> Tp1(Cons(0, xs))
+  InvInc(Cons(0, v_1)) -> U_1(InvInc(v_1), v_1)
+  U_1(Tp1(xs), v_1) -> Tp1(Cons(1, xs))
+  U_1(InvInc(1), 1) -> Tp1(1)
+)
+%%%%%%%% NOTES %%%%%%%%
+2 times to call AProVE.
+R is INCR.
+----
+R is non-overlapping.

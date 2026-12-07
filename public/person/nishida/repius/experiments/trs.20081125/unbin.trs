@@ -1,0 +1,9 @@
+(VAR b v u xs)
+(RULES
+  Ub( S(0), b ) -> b
+  Ub( S(S(v)), b ) -> Ub( S(v), Inc(b) )
+  Unbin( u ) -> Ub( u, Nil )
+  Inc( 1 ) -> Cons( 0, 1 )
+  Inc( Cons(0,xs) ) -> Cons( 1, xs )
+  Inc( Cons(1,xs) ) -> Cons( 0, Inc( xs ) )
+)

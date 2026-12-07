@@ -1,0 +1,8 @@
+(* Repius Ver.0.4b *)
+(VAR xs v_1)
+(RULES
+  InvInc(Cons(0, Nil)) -> Tp1(Nil)
+  InvInc(Cons(1, xs)) -> Tp1(Cons(0, xs))
+  InvInc(Cons(0, v_1)) -> U_1(InvInc(v_1), v_1)
+  U_1(Tp1(xs), v_1) -> Tp1(Cons(1, xs))
+)

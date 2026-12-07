@@ -1,0 +1,12 @@
+(COMMENT
+  This is obtained by applying LRinv to unbin.trs.
+)
+(VAR x0 x1 x2 x3 x4 x5)
+(RULES
+  inv-unbin(x0) -> g0(1,x0)
+  g0(x0,nil) -> x0
+  g0(x0,cons(x2,x3)) -> g0(s(x0),f7(x2,x3))
+  f7(0,nil) -> nil
+  f7(0,cons(x2,x3)) -> cons(1,f7(x2,x3))
+  f7(1,x1) -> cons(0,x1)
+)

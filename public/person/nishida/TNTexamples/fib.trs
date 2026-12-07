@@ -1,0 +1,20 @@
+(COMMENT example from mercury Project
+  fib(N,X) :=
+     (if N =< 2
+        then X = 1
+      else fib(N-1,A),fib(N-2,B), X = A + B
+     )
+)
+(VAR n x y a b)
+(RULES
+  fib(n,x) -> if( leq(n,s(s(0))), n, x )
+  if( true, n, s(0)) ) -> unit
+  if( false, n, x ) -> u( fib(p(n),a), fib(p(p(n)),b), a, b, x)
+  u( unit, unit, a, b, x ) -> add( a, b, x )
+  add( 0, b, b ) -> unit
+  add(s(a),b,x ) -> add(a,b,s(x))
+  leq(0,y) -> true
+  leq(s(x),y) -> false
+  leq(s(x),s(y)) -> leq(x,y)
+  p(s(x)) -> x
+)

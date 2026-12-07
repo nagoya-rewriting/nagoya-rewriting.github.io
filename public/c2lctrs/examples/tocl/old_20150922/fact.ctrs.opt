@@ -1,0 +1,11 @@
+SIGNATURE
+  fact : Int => result_fact ;
+  ret_fact : Int => result_fact ;
+  u_2 : Int * Int * Int => result_fact ;
+  !INTEGER : Int ;
+
+RULES
+  u_2(x_1, z_2, i_3) -> ret_fact(z_2) [i_3 > x_1] ;
+  u_2(x_1, z_2, i_3) -> u_2(x_1, z_2 * i_3, i_3 + 1) [i_3 <= x_1] ;
+  fact(x_1) -> u_2(x_1, 1, 1) ;
+

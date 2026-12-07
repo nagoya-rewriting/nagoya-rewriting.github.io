@@ -1,0 +1,66 @@
+<html>
+<head>
+<title>Procedures Implemented in CO3</title>
+</head>
+<body>
+Updated: 
+Aug 04, 2014<hr>
+<a name="procedure"><h2>Implemented Procedure (Ver. 1.0)</h2></a>
+
+<p>The tool takes a CTRS <var>R</var> as input, and then starts the following process:
+<ol>
+  <li>If <var>R</var> is a normal 1-CTRS, then go to the next step;
+    otherwise, return <font color="grey"><code>UNSUPPORTED</code></font>.
+  </li>
+  <li>If <var>R</var> satisfies the following, then return <font color="red"><code>NO</code></font>, and
+    otherwise, go to the next step:
+    <ul>
+      <li>there exists an unconditional critical pair (<var>s</var>, <var>t</var>) of <var>R</var> such that
+	<var>s</var> and <var>t</var> are different strongly irreducible ground terms of <var>R</var>.
+	</li>
+    </ul>
+  </li>
+  <li>If <var>R</var> is a TRS, then let <var>R'</var> be <var>R</var>;
+    if <var>R</var> is weak left-linear, then let <var>R'</var> be a TRS obtained by 
+    applying the optimized <i>SR transformation</i> <a href="http://dx.doi.org/10.1007/11805618_3">[Serbanuta & Rosu, RTA 2006]</a> to 
+    <var>R</var>, while the special bracket symbol and its rewrite 
+    rules are not introduced whenever <var>R</var> is a constructor system;
+    otherwise, return <font color="gold"><code>MAYBE</code></font>.
+  </li>
+  <li>If <var>R'</var> satisfies one of the following (i.e., <var>R'</var> is confluent), then
+    return <font color="green"><code>YES</code></font>,
+    and otherwise, return <font color="gold"><code>MAYBE</code></font>:
+    <ul>
+      <li><var>R'</var> is orthogonal,
+	or
+      </li>
+      <li><var>R'</var> satisfies one of the following (i.e., <var>R'</var> is terminating),
+	<ul>
+	  <li><var>R'</var> has no dependency pair,
+	    or
+	  </li>
+	  <li><var>R'</var> &sube; &ge; and <var>DP</var>(<var>R'</var>) &sube; &gt; where
+	    <ul>
+	      <li><var>s</var> &ge; <var>t</var> iff |<var>s</var>| &ge; |<var>t</var>|
+		and &forall;<var>x</var>&in;<var>V</var>.&nbsp;|<var>s</var>|<sub><var>x</var></sub> &ge; |<var>t</var>|<sub><var>x</var></sub>
+		and
+	      </li>
+	      <li><var>s</var> &gt; <var>t</var> iff |<var>s</var>| &gt; |<var>t</var>|
+		and &forall;<var>x</var>&in;<var>V</var>.&nbsp;|<var>s</var>|<sub><var>x</var></sub> &ge; |<var>t</var>|<sub><var>x</var></sub>
+	      </li>
+	    </ul>
+	    (see <a href=" http://dx.doi.org/10.1017/CBO9781139172752">[Baader & Nipkow, 92, Example 5.2.2]</a>),
+	  </li>
+	</ul>
+	and
+	all the critical pairs of <var>R'</var> are joinable.
+      </li>
+    </ul>
+  </li>
+</ol>
+</p>
+
+<hr>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+THEORY ints;
+LOGIC QF_LIA;
+SOLVER internal;
+
+SIGNATURE
+  f: Int => result_f;
+  u_1: Int * Int => result_f;
+  u_2: Int * Int * Int => result_f;
+  err_f: result_f;
+  ret_f: Int => result_f;
+  u_3: Int * Int * Int => result_f;
+  u_4: Int * Int * Int => result_f;
+  u_5: Int * Int * Int => result_f;
+  u_6: Int * Int * Int => result_f;
+  u_7: Int * Int * Int => result_f;
+  !INTEGER;
+
+RULES
+  f(x_1) -> u_1(x_1, rnd_1);
+  u_1(x_1, y_2) -> u_2(x_1, y_2, rnd_2);
+  u_2(x_1, y_2, z_2) -> ret_f(0) <-- [(x_1 < 0)];
+  u_2(x_1, y_2, z_2) -> u_3(x_1, y_2, 0) <-- [(x_1 >= 0)];
+  u_3(x_1, y_2, z_2) -> u_4((x_1 - 1), y_2, z_2) <-- [(x_1 > 0)];
+  u_4(x_1, y_2, z_2) -> u_5(x_1, y_2, (z_2 + x_1));
+  u_5(x_1, y_2, z_2) -> u_6(x_1, y_2, z_2);
+  u_6(x_1, y_2, z_2) -> u_3(x_1, y_2, z_2);
+  u_3(x_1, y_2, z_2) -> u_7(x_1, (z_2 + x_1), z_2) <-- [(x_1 <= 0)];
+  u_7(x_1, y_2, z_2) -> ret_f(y_2);
+
+QUERY simplification [f]
+
+END OF FILE

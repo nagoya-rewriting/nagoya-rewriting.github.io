@@ -1,0 +1,11 @@
+(COMMENT
+  This is obtained from double.trs by transforming double into tail recusion.
+)
+(VAR x y xs x1 x2 k)
+(RULES
+  double(xs) -> double_tail(xs,id)
+  double_tail(nil,k) -> eval(k,nil)
+  double_tail(cons(x,xs),k) -> double_tail(xs,cont(k,x))
+  eval(id,x) -> x
+  eval(cont(k,x),y) -> eval(k,cons(x,cons(x,y)))
+)

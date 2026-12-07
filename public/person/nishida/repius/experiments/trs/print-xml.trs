@@ -1,0 +1,31 @@
+(* SML/NJ
+  datatype 'a Tuple = Tp1 of 'a | Tp2 of 'a * 'a;
+
+  fun du (Tp1(x)) = Tp2( x, x )
+    | du (Tp2(x,y)) = if x = y then Tp1(x) else Tp2(x,y);
+
+  datatype XmlTree = Leaf | Branch of string * XmlTree * XmlTree;
+  datatype XmlLabel = Open of string | Close of string;
+
+  fun prnxml cn t Leaf = (Close cn) :: t
+    | prnxml cn t (Branch(n,x1,x2)) =
+      case du (Tp1(n))
+	  of Tp2(n1,n2) => (Open n2) :: (prnxml n1 (prnxml cn t x2) x1);
+
+  fun prnxmlnil Leaf = []
+    | prnxmlnil (Branch(n,x1,x2)) =
+      case du (Tp1(n))
+	  of Tp2(n1,n2) => (Open n2) :: (prnxml n1 (prnxmlnil x2) x1);
+
+  fun printxml x = prnxmlnil x;
+*)
+(VAR x n x1 x2 n1 n2 cn t)
+(RULES
+  Printxml( x ) -> Prnxmlnil( x )
+  Prnxmlnil( Leaf ) -> Nil
+  Prnxmlnil( Branch(n,x1,x2) ) -> CasePrnxmlnil( Du( Tp1(n) ), x1, x2 )
+  CasePrnxmlnil( Tp2(n1,n2), x1, x2 ) -> Cons( Open(n2), Prnxml(n1,Prnxmlnil(x2),x1) )
+  Prnxml( cn, t, Leaf ) -> Cons( Close(cn), t )
+  Prnxml( cn, t, Branch(n,x1,x2) ) -> CasePrnxml( Du(Tp1(n)), cn, t, x1,x2)
+  CasePrnxml( Tp2(n1,n2), cn, t, x1,x2 ) -> Cons( Open(n2), Prnxml(n1,Prnxml(cn,t,x2),x1) )
+)

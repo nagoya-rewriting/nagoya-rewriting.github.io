@@ -1,0 +1,4 @@
+# Stop Robots for Log pages
+
+User-agent: *
+Disallow: /analog/

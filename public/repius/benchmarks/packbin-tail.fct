@@ -1,0 +1,37 @@
+(define (packbin xs)
+  (case xs
+    ((nil) (return (make nil)))
+    ((cons s1 ss)
+      (let ((z) (packbinsub_tail s1 (make nil) ss (make id)))
+        (return z)))))
+
+(define (packbinsub_tail t n xs k)
+  (case xs
+    ((nil)
+      (let ((z) (eval k (make cons (make Pair t n) (make nil))))
+        (return z)))
+    ((cons s1 ss)
+      (case (du (make tuple t s1))
+        ((tuple u)
+          (let ((x) (inc n))
+            (let ((z) (packbinsub_tail u x ss k))
+              (return z))))
+        ((tuple t2 s2)
+          (let ((z) (packbinsub_tail s2 (make nil) ss (make cont k t2 n)))
+            (return z)))))))
+
+(define (inc x)
+  (case x
+    ((1) (return (make cons (make 0) (make 1))))
+    ((cons x1 xs)
+     (case x1
+       ((0) (return (make cons (make 1) xs)))
+       ((1) (let ((m) (inc xs))
+              (return (make cons (make 0) m))))))))
+
+(define (eval f x)
+  (case f
+    ((id) (return x))
+    ((cont k t2 n)
+      (let ((z) (eval k (make cons (make Pair t2 n) x)))
+        (return z)))))

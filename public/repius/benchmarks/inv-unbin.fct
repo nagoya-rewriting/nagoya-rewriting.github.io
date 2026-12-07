@@ -1,0 +1,25 @@
+(define (inv-unbin b)
+  (let ((u x1) (inv-ub (make 1) b))
+    (case x1
+      ((nil) (return u)))))
+
+(define (inv-ub x1 x2)
+  (case x2
+    ((nil) (return x1 (make nil)))
+    ((cons x3 x4)
+      (let ((b) (inv-inc (make cons x3 x4)))
+        (let ((y z) (inv-ub (make s x1) b))
+          (return y z))))))
+
+(define (inv-inc x0)
+  (case x0
+    ((cons x1 x2) 
+      (case x1
+        ((0)
+          (case x2
+            ((nil) (return (make nil)))
+            ((cons x3 x4)
+              (let ((xs) (inv-inc (make cons x3 x4)))
+                (return (make (make 1) xs))))))
+        ((1) (return (make cons (make 0) x2)))))))
+

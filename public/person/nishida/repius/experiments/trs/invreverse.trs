@@ -1,0 +1,12 @@
+(* Repius Ver.0.4b *)
+(VAR xs xs2 x ys v_1)
+(RULES
+  InvReverse(v_1) -> U_1(InvRev_oi(v_1, Nil), v_1)
+  U_1(Tp1(xs), v_1) -> Tp1(xs)
+  InvRev_oi(ys, ys) -> Tp1(Nil)
+  InvRev_oi(v_1, ys) -> U_2(InvRev(v_1), v_1, ys)
+  U_2(Tp2(xs2, Cons(x, ys)), v_1, ys) -> Tp1(Cons(x, xs2))
+  InvRev(ys) -> Tp2(Nil, ys)
+  InvRev(v_1) -> U_3(InvRev(v_1), v_1)
+  U_3(Tp2(xs2, Cons(x, ys)), v_1) -> Tp2(Cons(x, xs2), ys)
+)

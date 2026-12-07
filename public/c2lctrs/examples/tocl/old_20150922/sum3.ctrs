@@ -1,0 +1,30 @@
+THEORY arrays;
+LOGIC QF_INTARRAY;
+SOLVER arrsolver;
+
+SIGNATURE
+  sum3: IntArray * Int => result_sum3;
+  u_1: IntArray * Int * Int => result_sum3;
+  u_2: IntArray * Int * Int => result_sum3;
+  u_3: IntArray * Int * Int => result_sum3;
+  err_sum3: result_sum3;
+  u_4: IntArray * Int * Int => result_sum3;
+  u_5: IntArray * Int * Int => result_sum3;
+  ret_sum3: IntArray * Int => result_sum3;
+  !INTEGER;
+  !ARRAY!Int : IntArray;
+
+RULES
+  sum3(arr_1, len_1) -> u_1(arr_1, len_1, rnd_1);
+  u_1(arr_1, len_1, i_2) -> u_2(arr_1, len_1, 0);
+  u_2(arr_1, len_1, i_2) -> u_3(store(arr_1, (i_2 + 1), (select(arr_1, (i_2 + 1)) + select(arr_1, i_2))), len_1, i_2) <-- [((i_2 < (len_1 - 1)) /\ (((0 <= (i_2 + 1) < size(arr_1)) /\ (0 <= i_2 < size(arr_1))) /\ (0 <= (i_2 + 1) < size(arr_1))))];
+  u_2(arr_1, len_1, i_2) -> err_sum3 <-- [((i_2 < (len_1 - 1)) /\ (((0 > (i_2 + 1) \/ (i_2 + 1) >= size(arr_1)) \/ (0 > i_2 \/ i_2 >= size(arr_1))) \/ (0 > (i_2 + 1) \/ (i_2 + 1) >= size(arr_1))))];
+  u_3(arr_1, len_1, i_2) -> u_4(arr_1, len_1, i_2);
+  u_4(arr_1, len_1, i_2) -> u_5(arr_1, len_1, (i_2 + 1));
+  u_5(arr_1, len_1, i_2) -> u_2(arr_1, len_1, i_2);
+  u_2(arr_1, len_1, i_2) -> ret_sum3(arr_1, select(arr_1, (len_1 - 1))) <-- [((i_2 >= (len_1 - 1)) /\ (0 <= (len_1 - 1) < size(arr_1)))];
+  u_2(arr_1, len_1, i_2) -> err_sum3 <-- [((i_2 >= (len_1 - 1)) /\ (0 > (len_1 - 1) \/ (len_1 - 1) >= size(arr_1)))];
+
+QUERY simplification [sum3]
+
+END OF FILE

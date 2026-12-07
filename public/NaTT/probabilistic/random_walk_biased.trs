@@ -1,0 +1,4 @@
+(VAR x)
+(RULES
+	s(x) -> 2 : x || s(s(x))
+)

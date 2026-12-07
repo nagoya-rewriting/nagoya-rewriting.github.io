@@ -1,0 +1,8 @@
+(VAR x y)
+(RULES
+  du(single(x)) -> pair(x,x)
+  du(pair(x,y)) -> eqchk(eq(x,y))
+  eqchk(single(x)) -> single(x)
+  eqchk(eq(x,y)) -> pair(x,y)
+  eq(x,x) -> single(x)
+)

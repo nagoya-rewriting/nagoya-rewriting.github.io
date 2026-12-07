@@ -1,0 +1,7 @@
+(VAR ys k xs v1 x)
+(RULES
+  inv-eval(x) -> tp2(id,x)
+  inv-reverse(v1) -> tp1(xs) | inv-eval(v1) -> tp2(k,ys), inv-rev_tail(nil,ys,k) -> tp3(xs,nil,id)
+  inv-rev_tail(xs,nil,id) -> tp3(xs,nil,id)
+  inv-rev_tail(xs,cons(x,ys),k) -> inv-rev_tail(cons(x,xs),ys,k)
+)

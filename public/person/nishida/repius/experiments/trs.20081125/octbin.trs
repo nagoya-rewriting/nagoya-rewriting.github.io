@@ -1,0 +1,18 @@
+(VAR xs)
+(RULES
+  Octbin( 1 ) -> 1
+  Octbin( 2 ) -> Cons(0,1)
+  Octbin( 3 ) -> Cons(1,1)
+  Octbin( 4 ) -> Cons(0,Cons(0,1))
+  Octbin( 5 ) -> Cons(1,Cons(0,1))
+  Octbin( 6 ) -> Cons(0,Cons(1,1))
+  Octbin( 7 ) -> Cons(1,Cons(1,1))
+  Octbin( Cons(0,xs) ) -> Cons( 0, Cons( 0, Cons( 0, Octbin( xs ) ) ) )
+  Octbin( Cons(1,xs) ) -> Cons( 1, Cons( 0, Cons( 0, Octbin( xs ) ) ) )
+  Octbin( Cons(2,xs) ) -> Cons( 0, Cons( 1, Cons( 0, Octbin( xs ) ) ) )
+  Octbin( Cons(3,xs) ) -> Cons( 1, Cons( 1, Cons( 0, Octbin( xs ) ) ) )
+  Octbin( Cons(4,xs) ) -> Cons( 0, Cons( 0, Cons( 1, Octbin( xs ) ) ) )
+  Octbin( Cons(5,xs) ) -> Cons( 1, Cons( 0, Cons( 1, Octbin( xs ) ) ) )
+  Octbin( Cons(6,xs) ) -> Cons( 0, Cons( 1, Cons( 1, Octbin( xs ) ) ) )
+  Octbin( Cons(7,xs) ) -> Cons( 1, Cons( 1, Cons( 1, Octbin( xs ) ) ) )
+)

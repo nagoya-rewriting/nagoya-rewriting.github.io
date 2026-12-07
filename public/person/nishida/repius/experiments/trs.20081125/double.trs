@@ -1,0 +1,6 @@
+(VAR x xs2 x1 x2)
+(RULES
+  Double( Nil ) -> Nil
+  Double( Cons(x,xs2) ) -> CaseDouble( Du( Tp1(x) ), xs2 )
+  CaseDouble( Tp2( x1, x2 ), xs2 ) -> Cons(x1,Cons(x2,Double(xs2)))
+)

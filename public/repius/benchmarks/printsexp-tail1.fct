@@ -1,0 +1,31 @@
+(define (printsexp s)
+  (let ((z) (pcar_tail (make nil) s (make id)))
+    (return z)))
+
+(define (pcar_tail t s k)
+  (case s
+    ((symbol x)
+      (let ((z) (eval k (make cons (make str x) t)))
+        (return z)))
+    ((bot)
+      (let ((z) (eval k (make cons (make left) (make cons (make right) t))))
+        (return z)))
+    ((node x y)
+      (let ((w) (pcdr t y))
+        (let ((z) (pcar_tail w x (make cont k)))
+          (return z))))))
+
+(define (pcdr t s)
+  (case s
+    ((bot) (return (make cons (make right) t)))
+    ((node x y)
+      (let ((w) (pcdr t y))
+        (let ((z) (pcar_tail w x (make id)))
+          (return z))))))
+
+(define (eval f x)
+  (case f
+    ((id) (return x))
+    ((cont k)
+      (let ((z) (eval k (make cons (make left) x)))
+        (return z)))))

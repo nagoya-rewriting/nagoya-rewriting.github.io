@@ -1,0 +1,24 @@
+(define (inc xs)
+  (let ((y) (inc_tail xs (make id)))
+    (return y)))
+
+(define (inc_tail xs0 k)
+  (case xs0
+    ((nil) 
+      (let ((z) (eval k (make cons (make 0) (make nil))))
+        (return z)))
+    ((cons x xs)
+      (case x
+        ((0) 
+          (let ((z2) (eval k (make cons (make 1) xs)))
+            (return z2)))
+        ((1)
+          (let ((z3) (inc_tail xs (make cont k)))
+            (return z3)))))))
+
+(define (eval f y)
+  (case f
+    ((id) (return y))
+    ((cont k)
+      (let ((z) (eval k (make cons (make 0) y)))
+        (return z)))))

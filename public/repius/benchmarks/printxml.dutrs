@@ -1,0 +1,27 @@
+(COMMENT
+  datatype XmlTree = Leaf | Branch of string * XmlTree * XmlTree;
+  datatype XmlLabel = Open of string | Close of string;
+
+  fun prnxml cn t Leaf = (Close cn) :: t
+    | prnxml cn t (Branch(n,x1,x2)) =
+      (Open n) :: (prnxml n (prnxml cn t x2) x1);
+
+  fun printxml Leaf = []
+    | printxml (Branch(n,x1,x2)) = (Open n) :: (prnxml n (printxml x2) x1);
+)
+(VAR x y n x1 x2 n1 n2 cn t)
+(RULES
+  printxml( leaft ) -> nil
+  printxml( branch(n,x1,x2) ) -> cons( open(n2), prnxml(n1,printxml(x2),x1) )
+                                   | du(single(n)) -> pair(n1,n2)
+
+  prnxml( cn, t, leaft ) -> cons( close(cn), t )
+  prnxml( cn, t, branch(n,x1,x2) ) -> cons( open(n2), prnxml(n1,prnxml(cn,t,x2),x1) )
+                                       | du(single(n)) -> pair(n1,n2)
+
+  du(single(x)) -> pair(x,x)
+  du(pair(x,y)) -> eqchk(eq(x,y))
+  eqchk(single(x)) -> single(x)
+  eqchk(eq(x,y)) -> pair(x,y)
+  eq(x,x) -> single(x)
+)

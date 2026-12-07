@@ -1,0 +1,7 @@
+(* Repius Ver.0.4b *)
+(VAR xs y x v_1)
+(RULES
+  InvSnoc(Cons(y, Nil)) -> Tp2(Nil, y)
+  InvSnoc(Cons(x, v_1)) -> U_1(InvSnoc(v_1), x, v_1)
+  U_1(Tp2(xs, y), x, v_1) -> Tp2(Cons(x, xs), y)
+)

@@ -1,0 +1,44 @@
+sorts Loc, State;
+
+signature
+  state   : Loc Loc Loc Int -> State,
+  far     : -> Loc,
+  near    : -> Loc,
+  in      : -> Loc,
+  ctrl0   : -> Loc,
+  ctrl1   : -> Loc,
+  ctrl2   : -> Loc,
+  ctrl3   : -> Loc,
+  up      : -> Loc,
+  down    : -> Loc,
+  success : -> State,
+  error   : -> State;
+
+variables
+  G : Loc, Ct : Loc, T : Loc,
+  C : Int, C1 : Int;
+ 
+rewrite-system main
+  (state far  ctrl0 G    C) /\ (mequals C1 1)                                                                  => (state near ctrl1 G    C1),
+  (state near Ct    G    C) /\ (mequals C1 0)                                                                  => (state in   Ct    G    C1),
+  (state in   ctrl2 G    C)                                                                                    => (state far  ctrl3 G    C ),
+  (state T    ctrl1 up   C) /\ (bor (band (mgt C 0) (mequals C1 (mplus C 1))) (band (mle C 0) (mequals C1 C))) => (state T    ctrl2 down C1),
+  (state T    ctrl3 down C) /\ (bor (band (mgt C 0) (mequals C1 (mplus C 1))) (band (mle C 0) (mequals C1 C))) => (state T    ctrl0 up   C1),
+
+  (state T Ct G C) => success,
+
+  (state near Ct    g    C) /\ (mgt C 2) => error,
+
+  (state far  ctrl1 down C) /\ (mgt C 0) => error,
+  (state far  ctrl2 down C) /\ (mgt C 0) => error,
+  (state far  ctrl2 up   C) /\ (mgt C 0) => error,
+  (state far  ctrl3 up   C) /\ (mgt C 0) => error,
+  (state in   ctrl0 up   C) /\ (mgt C 0) => error,
+  (state in   ctrl0 down C) /\ (mgt C 0) => error,
+  (state in   ctrl3 up   C) /\ (mgt C 0) => error,
+  (state in   ctrl1 down C) /\ (mgt C 0) => error;
+
+rewrite-system apr
+  (state far ctrl0 up 0) => success;
+
+prove [10,10] in main : apr;

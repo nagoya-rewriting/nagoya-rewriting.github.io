@@ -1,0 +1,12 @@
+(COMMENT
+  This is obtained from treepaths.trs by transforming paths into tail
+  recusion, with selecting inner calls of paths.
+)
+(VAR x y t p ps l r c1 c2 k)
+(RULES
+  treepaths(t) -> paths_tail(t,nil,nil,id)
+  paths_tail(leaf,p,ps,k) -> eval(k,cons(p,ps))
+  paths_tail(bin(l,r),p,ps,k) -> paths_tail(r,cons(1,p),ps,cont(k,l,p))
+  eval(id,x) -> x
+  eval(cont(k,l,p),x) -> eval(k,paths_tail(l,cons(0,p),x,id))
+)

@@ -1,0 +1,45 @@
+
+THEORY ints;
+LOGIC NIA;
+SOLVER internal;
+
+SIGNATURE
+  err_ncr : result_ncr ;
+  err_ncr2 : result_ncr2 ;
+  fact : Int => result_fact ;
+  ncr : Int * Int => result_ncr ;
+  ncr2 : Int * Int => result_ncr2 ;
+  ret_fact : Int => result_fact ;
+  ret_ncr : Int => result_ncr ;
+  ret_ncr2 : Int => result_ncr2 ;
+  u_1 : Int * Int * result_fact => result_ncr ;
+  u_4 : Int * Int * Int * result_fact => result_ncr ;
+  u_6 : Int * Int * result_fact => result_ncr ;
+  u_8 : Int * Int => result_ncr ;
+  u_9 : Int * Int * result_fact => result_ncr2 ;
+  u_12 : Int * Int * Int * result_fact => result_ncr2 ;
+  u_15 : Int * Int * result_fact => result_ncr2 ;
+  u_18 : Int * Int => result_ncr2 ;
+  !INTEGER : Int ;
+
+RULES
+  fact(x_1) -> ret_fact(x_1) ;
+  ncr(x_1, y_1) -> u_1(x_1, y_1, fact(x_1)) ;
+  u_1(x_1, y_1, ret_fact(w_1)) -> u_4(x_1, y_1, w_1, fact(y_1)) ;
+  u_1(x_1, y_1, err_fact) -> err_ncr ;
+  u_4(x_1, y_1, a_2, ret_fact(w_2)) -> u_6(a_2, w_2, fact(x_1 - y_1)) ;
+  u_4(x_1, y_1, a_2, err_fact) -> err_ncr ;
+  u_6(a_2, w_2, ret_fact(w_3)) -> u_8(a_2, w_2 * w_3) ;
+  u_6(a_2, w_2, err_fact) -> err_ncr ;
+  u_8(a_2, b_2) -> ret_ncr(a_2 div b_2) [b_2 # 0] ;
+  u_8(a_2, b_2) -> err_ncr [b_2 = 0] ;
+  ncr2(x_1, y_1) -> u_9(x_1, y_1, fact(x_1)) ;
+  u_9(x_1, y_1, ret_fact(w_4)) -> u_12(x_1, y_1, w_4, fact(y_1)) ;
+  u_9(x_1, y_1, err_fact) -> err_ncr2 ;
+  u_12(x_1, y_1, a_2, ret_fact(w_5)) -> u_15(a_2, w_5, fact(x_1 - y_1)) ;
+  u_12(x_1, y_1, a_2, err_fact) -> err_ncr2 ;
+  u_15(a_2, tmp1_2, ret_fact(w_6)) -> u_18(a_2, tmp1_2 * w_6) ;
+  u_15(a_2, tmp1_2, err_fact) -> err_ncr2 ;
+  u_18(a_2, b_2) -> ret_ncr2(a_2 div b_2) [b_2 # 0] ;
+  u_18(a_2, b_2) -> err_ncr2 [b_2 = 0] ;
+

@@ -1,0 +1,11 @@
+(* Repius Ver.0.4b *)
+(VAR v_2 xs y x1 v_1)
+(RULES
+  InvSnocrev(Nil) -> Tp1(Nil)
+  InvSnocrev(v_2) -> U_1(InvSnoc(v_2), v_2)
+  U_1(Tp2(v_1, x1), v_2) -> U_2(InvSnocrev(v_1), v_2, v_1, x1)
+  U_2(Tp1(xs), v_2, v_1, x1) -> Tp1(Cons(x1, xs))
+  InvSnoc(Cons(y, Nil)) -> Tp2(Nil, y)
+  InvSnoc(Cons(x1, v_1)) -> U_3(InvSnoc(v_1), x1, v_1)
+  U_3(Tp2(xs, y), x1, v_1) -> Tp2(Cons(x1, xs), y)
+)

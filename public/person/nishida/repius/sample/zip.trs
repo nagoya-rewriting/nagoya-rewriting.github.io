@@ -1,0 +1,14 @@
+(* SML/NJ
+  fun zip ([],[]) = []
+    | zip (x::xs, y::ys) = (x,y) :: zip (xs,ys);
+*)
+(VAR x xs y ys z zs w ws v vs)
+(RULES
+  zip( xs, ys ) -> case xs
+                     of nil => (case ys
+		                  of nil => nil)
+                      | cons( z, zs ) => 
+		               (case ys
+			          of cons( v, vs ) => 
+				         cons( pair(z,v), zip( zs, vs  ) ) )
+)

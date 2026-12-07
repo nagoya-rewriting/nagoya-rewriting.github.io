@@ -1,0 +1,5 @@
+(VAR y x1 xs y)
+(RULES
+  Snoc( Nil, y ) -> Cons( y, Nil )
+  Snoc( Cons( x1, xs ), y ) -> Cons( x1, Snoc( xs, y ) )
+)

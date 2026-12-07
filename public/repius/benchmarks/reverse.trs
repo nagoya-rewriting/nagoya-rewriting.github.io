@@ -1,0 +1,17 @@
+(COMMENT from Gluck and Kawabe's paper)
+(COMMENT
+  The function reverse reverses the given list tail-recursively using
+  an auxiliary function rev. For example, reverse([A,B,C]) = [C,B,A]. 
+)
+(COMMENT
+  fun frev [] ys = ys
+    | frev (x::xs) ys = frev xs (x::ys);
+
+  fun reverse xs = frev xs [];
+)
+(VAR ys x xs)
+(RULES
+  reverse(xs) -> rev(xs,nil)
+  rev(nil,ys) -> ys
+  rev(cons(x,xs),ys) -> rev(xs,cons(x,ys))
+)

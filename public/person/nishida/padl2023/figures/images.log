@@ -1,0 +1,805 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022/MacPorts 2022.62882_2) (preloaded format=pdflatex 2022.11.30)  6 DEC 2022 18:23
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**./images.tex
+(./images.tex
+LaTeX2e <2021-11-15> patch level 1
+L3 programming layer <2022-02-24>
+(/opt/local/share/texmf-texlive/tex/latex/base/article.cls
+Document Class: article 2021/10/04 v1.4n Standard LaTeX document class
+(/opt/local/share/texmf-texlive/tex/latex/base/size10.clo
+File: size10.clo 2021/10/04 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count185
+\c@section=\count186
+\c@subsection=\count187
+\c@subsubsection=\count188
+\c@paragraph=\count189
+\c@subparagraph=\count190
+\c@figure=\count191
+\c@table=\count192
+\abovecaptionskip=\skip47
+\belowcaptionskip=\skip48
+\bibindent=\dimen138
+) (/opt/local/share/texmf-texlive/tex/latex/base/ifthen.sty
+Package: ifthen 2020/11/24 v1.1c Standard LaTeX ifthen package (DPC)
+) (/opt/local/share/texmf-texlive/tex/generic/xypic/xy.sty (/opt/local/share/te
+xmf-texlive/tex/generic/xypic/xy.tex Bootstrap'ing: catcodes, docmode, (/opt/lo
+cal/share/texmf-texlive/tex/generic/xypic/xyrecat.tex) (/opt/local/share/texmf-
+texlive/tex/generic/xypic/xyidioms.tex)
+
+ Xy-pic version 3.8.9 <2013/10/06>
+ Copyright (c) 1991-2013 by Kristoffer H. Rose <krisrose@tug.org> and others
+ Xy-pic is free software: see the User's Guide for details.
+
+Loading kernel: messages; fonts; allocations: state,
+\X@c=\dimen139
+\Y@c=\dimen140
+\U@c=\dimen141
+\D@c=\dimen142
+\L@c=\dimen143
+\R@c=\dimen144
+\Edge@c=\toks16
+\X@p=\dimen145
+\Y@p=\dimen146
+\U@p=\dimen147
+\D@p=\dimen148
+\L@p=\dimen149
+\R@p=\dimen150
+\Edge@p=\toks17
+\X@origin=\dimen151
+\Y@origin=\dimen152
+\X@xbase=\dimen153
+\Y@xbase=\dimen154
+\X@ybase=\dimen155
+\Y@ybase=\dimen156
+\X@min=\dimen157
+\Y@min=\dimen158
+\X@max=\dimen159
+\Y@max=\dimen160
+\lastobjectbox@=\box50
+\zerodotbox@=\box51
+\almostz@=\dimen161
+direction,
+\d@X=\dimen162
+\d@Y=\dimen163
+\K@=\count193
+\KK@=\count194
+\Direction=\count195
+\K@dXdY=\dimen164
+\K@dYdX=\dimen165
+\xyread@=\read2
+\xywrite@=\write3
+\csp@=\count196
+\quotPTK@=\dimen166
+utility macros; pictures: \xy, positions,
+\swaptoks@@=\toks18
+\connectobjectbox@@=\box52
+objects,
+\styletoks@=\toks19
+decorations; kernel objects: directionals, circles, text; options; algorithms: 
+directions, edges, connections;  Xy-pic loaded) (/opt/local/share/texmf-texlive
+/tex/generic/iftex/ifpdf.sty
+Package: ifpdf 2019/10/25 v3.4 ifpdf legacy package. Use iftex instead.
+(/opt/local/share/texmf-texlive/tex/generic/iftex/iftex.sty
+Package: iftex 2022/02/03 v1.0f TeX engine tests
+))
+Package: xy 2013/10/06 Xy-pic version 3.8.9
+(/opt/local/share/texmf-texlive/tex/generic/xypic/xyall.tex  Xy-pic option: All
+ features v.3.8 (/opt/local/share/texmf-texlive/tex/generic/xypic/xycurve.tex  
+Xy-pic option: Curve and Spline extension v.3.12 curve,
+\crv@cnt@=\count197
+\crvpts@=\toks20
+\splinebox@=\box53
+\splineval@=\dimen167
+\splinedepth@=\dimen168
+\splinetol@=\dimen169
+\splinelength@=\dimen170
+circles,
+\L@=\dimen171
+loaded) (/opt/local/share/texmf-texlive/tex/generic/xypic/xyframe.tex  Xy-pic o
+ption: Frame and Bracket extension v.3.14 loaded) (/opt/local/share/texmf-texli
+ve/tex/generic/xypic/xycmtip.tex  Xy-pic option: Computer Modern tip extension 
+v.3.7 (/opt/local/share/texmf-texlive/tex/generic/xypic/xytips.tex  Xy-pic opti
+on: More Tips extension v.3.11 loaded) loaded) (/opt/local/share/texmf-texlive/
+tex/generic/xypic/xyline.tex  Xy-pic option: Line styles extension v.3.10
+\xylinethick@=\dimen172
+loaded) (/opt/local/share/texmf-texlive/tex/generic/xypic/xyrotate.tex  Xy-pic 
+option: Rotate and Scale extension v.3.8 loaded) (/opt/local/share/texmf-texliv
+e/tex/generic/xypic/xycolor.tex  Xy-pic option: Colour extension v.3.11 loaded)
+(/opt/local/share/texmf-texlive/tex/generic/xypic/xymatrix.tex  Xy-pic option: 
+Matrix feature v.3.14
+\Row=\count198
+\Col=\count199
+\queue@=\toks21
+\queue@@=\toks22
+\qcount@=\count266
+\qcount@@=\count267
+\matrixsize@=\count268
+loaded) (/opt/local/share/texmf-texlive/tex/generic/xypic/xyarrow.tex  Xy-pic o
+ption: Arrow and Path feature v.3.9 path, \ar, loaded) (/opt/local/share/texmf-
+texlive/tex/generic/xypic/xygraph.tex  Xy-pic option: Graph feature v.3.11 load
+ed) loaded) (/opt/local/share/texmf-texlive/tex/generic/xypic/xypdf.tex  Xy-pic
+ option: PDF driver v.1.7 Xy-pic pdf driver: `color' extension support (/opt/lo
+cal/share/texmf-texlive/tex/generic/xypic/xypdf-co.tex loaded) Xy-pic pdf drive
+r: `curve' extension support (/opt/local/share/texmf-texlive/tex/generic/xypic/
+xypdf-cu.tex loaded) Xy-pic pdf driver: `frame' extension support (/opt/local/s
+hare/texmf-texlive/tex/generic/xypic/xypdf-fr.tex loaded) Xy-pic pdf driver: `l
+ine' extension support (/opt/local/share/texmf-texlive/tex/generic/xypic/xypdf-
+li.tex loaded) Xy-pic pdf driver: `rotate' extension support (/opt/local/share/
+texmf-texlive/tex/generic/xypic/xypdf-ro.tex loaded) loaded)) (/opt/local/share
+/texmf-texlive/tex/latex/fancybox/fancybox.sty
+Package: fancybox 2010/05/15 1.4
+Style option: `fancybox' v1.4 <2010/05/15> (tvz)
+\@fancybox=\box54
+\shadowsize=\dimen173
+\@Sbox=\box55
+\do@VerbBox=\toks23
+\the@fancyput=\toks24
+\this@fancyput=\toks25
+\EndVerbatimTokens=\toks26
+\Verbatim@Outfile=\write4
+\Verbatim@Infile=\read3
+)
+\c@example=\count269
+(/opt/local/share/texmf-texlive/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2021/10/31 v2.13 LaTeX color extensions (UK)
+(/opt/local/share/texmf-texlive/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 227.
+(/opt/local/share/texmf-texlive/tex/latex/graphics-def/pdftex.def
+File: pdftex.def 2020/10/05 v1.2a Graphics/color driver for pdftex
+)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1352.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1356.
+Package xcolor Info: Model `RGB' extended on input line 1368.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1370.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1371.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1372.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1373.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1374.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1375.
+)
+\sizebox=\box56
+\lthtmlwrite=\write5
+(/opt/local/share/texmf-texlive/tex/latex/preview/preview.sty
+Package: preview 2017/04/24 13.1 (AUCTeX/preview-latex)
+(/opt/local/share/texmf-texlive/tex/generic/luatex85/luatex85.sty
+Package: luatex85 2016/06/15 v1.4 pdftex aliases for luatex
+) (/opt/local/share/texmf-texlive/tex/latex/preview/prtightpage.def
+\PreviewBorder=\dimen174
+)
+\pr@snippet=\count270
+\pr@box=\box57
+\pr@output=\toks27
+)
+\lthtmlPageBox=\box58
+\lthtmlCropMarkHeight=\dimen175
+\lthtmlCropMarkDepth=\dimen176
+(/opt/local/share/texmf-texlive/tex/latex/l3backend/l3backend-pdftex.def
+File: l3backend-pdftex.def 2022-02-07 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count271
+\l__pdf_internal_box=\box59
+)
+No file images.aux.
+\openout1 = `images.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 186.
+LaTeX Font Info:    ... okay on input line 186.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 186.
+LaTeX Font Info:    ... okay on input line 186.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 186.
+LaTeX Font Info:    ... okay on input line 186.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 186.
+LaTeX Font Info:    ... okay on input line 186.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 186.
+LaTeX Font Info:    ... okay on input line 186.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 186.
+LaTeX Font Info:    ... okay on input line 186.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 186.
+LaTeX Font Info:    ... okay on input line 186.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <7> on input line 186.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line 186.
+Package xypdf Info: Line width: 0.39998pt on input line 186.
+(/opt/local/share/texmf-texlive/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count272
+\scratchdimen=\dimen177
+\scratchbox=\box60
+\nofMPsegments=\count273
+\nofMParguments=\count274
+\everyMPshowfont=\toks28
+\MPscratchCnt=\count275
+\MPscratchDim=\dimen178
+\MPnumerator=\count276
+\makeMPintoPDFobject=\count277
+\everyMPtoPDFconversion=\toks29
+)
+Preview: Fontsize 10pt
+Preview: PDFoutput 1
+
+latex2htmlLength hsize=349.0pt
+
+latex2htmlLength vsize=682.0pt
+
+latex2htmlLength hoffset=0.0pt
+
+latex2htmlLength voffset=0.0pt
+
+latex2htmlLength topmargin=0.0pt
+
+latex2htmlLength topskip=0.00003pt
+
+latex2htmlLength headheight=0.0pt
+
+latex2htmlLength headsep=0.0pt
+
+latex2htmlLength parskip=0.0pt plus 1.0pt
+
+latex2htmlLength oddsidemargin=53.0pt
+
+latex2htmlLength evensidemargin=53.0pt
+
+
+:tex2html_wrap_inline3650:lthtmlCropMarkHeight:=12.83331pt
+
+:tex2html_wrap_inline3650:lthtmlCropMarkDepth:=1.49998pt:1ex:=4.30554pt
+Preview: Tightpage -32891 -32891 32891 32891
+[1{/opt/local/var/db/texmf/fonts/map/pdftex/updmap/pdftex.map}] <xymatrix 10x1 
+206>
+
+:tex2html_wrap_indisplay4207:lthtmlCropMarkHeight:=21.5pt
+
+:tex2html_wrap_indisplay4207:lthtmlCropMarkDepth:=21.3611pt:1ex:=4.30554pt
+[2]
+
+:tex2html_wrap_inline3658:lthtmlCropMarkHeight:=12.83331pt
+
+:tex2html_wrap_inline3658:lthtmlCropMarkDepth:=1.94444pt:1ex:=4.30554pt
+[3]
+
+:tex2html_wrap_inline3660:lthtmlCropMarkHeight:=12.94444pt
+
+:tex2html_wrap_inline3660:lthtmlCropMarkDepth:=1.94444pt:1ex:=4.30554pt
+[4]
+
+:tex2html_wrap_inline3662:lthtmlCropMarkHeight:=10.30554pt
+
+:tex2html_wrap_inline3662:lthtmlCropMarkDepth:=0.0pt:1ex:=4.30554pt
+[5]
+
+:tex2html_wrap_inline3664:lthtmlCropMarkHeight:=12.94444pt
+
+:tex2html_wrap_inline3664:lthtmlCropMarkDepth:=1.49998pt:1ex:=4.30554pt
+[6]
+
+:tex2html_wrap_inline3668:lthtmlCropMarkHeight:=12.79364pt
+
+:tex2html_wrap_inline3668:lthtmlCropMarkDepth:=1.49998pt:1ex:=4.30554pt
+[7]
+
+:tex2html_wrap_inline3672:lthtmlCropMarkHeight:=12.83331pt
+
+:tex2html_wrap_inline3672:lthtmlCropMarkDepth:=1.49998pt:1ex:=4.30554pt
+[8]
+
+:tex2html_wrap_inline3674:lthtmlCropMarkHeight:=12.83331pt
+
+:tex2html_wrap_inline3674:lthtmlCropMarkDepth:=1.49998pt:1ex:=4.30554pt
+[9]
+
+LaTeX Font Warning: Command \scriptsize invalid in math mode on input line 277.
+
+
+
+:tex2html_wrap_indisplay4218:lthtmlCropMarkHeight:=46.0pt
+
+:tex2html_wrap_indisplay4218:lthtmlCropMarkDepth:=35.0pt:1ex:=4.30554pt
+[10]
+
+:tex2html_wrap_inline3676:lthtmlCropMarkHeight:=13.5pt
+
+:tex2html_wrap_inline3676:lthtmlCropMarkDepth:=2.5pt:1ex:=4.30554pt
+[11]
+
+LaTeX Font Warning: Command \scriptsize invalid in math mode on input line 289.
+
+
+
+:tex2html_wrap_inline3678:lthtmlCropMarkHeight:=12.83331pt
+
+:tex2html_wrap_inline3678:lthtmlCropMarkDepth:=1.49998pt:1ex:=4.30554pt
+[12]
+
+:tex2html_wrap_inline3680:lthtmlCropMarkHeight:=13.5pt
+
+:tex2html_wrap_inline3680:lthtmlCropMarkDepth:=2.5pt:1ex:=4.30554pt
+[13]
+
+LaTeX Font Warning: Command \scriptsize invalid in math mode on input line 309.
+
+
+
+LaTeX Font Warning: Command \scriptsize invalid in math mode on input line 309.
+
+
+
+:tex2html_wrap_indisplay4223:lthtmlCropMarkHeight:=14.99002pt
+
+:tex2html_wrap_indisplay4223:lthtmlCropMarkDepth:=2.5pt:1ex:=4.30554pt
+[14]
+
+LaTeX Font Warning: Command \scriptsize invalid in math mode on input line 315.
+
+
+
+:tex2html_wrap_inline3682:lthtmlCropMarkHeight:=14.49002pt
+
+:tex2html_wrap_inline3682:lthtmlCropMarkDepth:=2.4821pt:1ex:=4.30554pt
+[15]
+
+:tex2html_wrap_indisplay4226:lthtmlCropMarkHeight:=13.5pt
+
+:tex2html_wrap_indisplay4226:lthtmlCropMarkDepth:=2.5pt:1ex:=4.30554pt
+[16]
+
+:tex2html_wrap_inline3684:lthtmlCropMarkHeight:=10.30554pt
+
+:tex2html_wrap_inline3684:lthtmlCropMarkDepth:=0.0pt:1ex:=4.30554pt
+[17]
+
+:tex2html_wrap_inline3688:lthtmlCropMarkHeight:=12.79364pt
+
+:tex2html_wrap_inline3688:lthtmlCropMarkDepth:=1.49998pt:1ex:=4.30554pt
+[18]
+
+:tex2html_wrap_inline3690:lthtmlCropMarkHeight:=12.83331pt
+
+:tex2html_wrap_inline3690:lthtmlCropMarkDepth:=1.49998pt:1ex:=4.30554pt
+[19]
+
+:tex2html_wrap_inline3692:lthtmlCropMarkHeight:=12.83331pt
+
+:tex2html_wrap_inline3692:lthtmlCropMarkDepth:=1.49998pt:1ex:=4.30554pt
+[20]
+
+:tex2html_wrap_inline3694:lthtmlCropMarkHeight:=10.30554pt
+
+:tex2html_wrap_inline3694:lthtmlCropMarkDepth:=1.94444pt:1ex:=4.30554pt
+[21]
+
+:tex2html_wrap_inline3696:lthtmlCropMarkHeight:=12.79364pt
+
+:tex2html_wrap_inline3696:lthtmlCropMarkDepth:=1.49998pt:1ex:=4.30554pt
+[22]
+
+:tex2html_wrap_inline3698:lthtmlCropMarkHeight:=12.79364pt
+
+:tex2html_wrap_inline3698:lthtmlCropMarkDepth:=1.49998pt:1ex:=4.30554pt
+[23]
+
+:tex2html_wrap_inline3700:lthtmlCropMarkHeight:=12.44444pt
+
+:tex2html_wrap_inline3700:lthtmlCropMarkDepth:=1.94444pt:1ex:=4.30554pt
+[24]
+
+:tex2html_wrap_inline3704:lthtmlCropMarkHeight:=12.44444pt
+
+:tex2html_wrap_inline3704:lthtmlCropMarkDepth:=0.0pt:1ex:=4.30554pt
+[25] <xymatrix 8x1 191>
+
+:tex2html_wrap_indisplay4241:lthtmlCropMarkHeight:=20.37221pt
+
+:tex2html_wrap_indisplay4241:lthtmlCropMarkDepth:=21.37221pt:1ex:=4.30554pt
+[26]
+
+:tex2html_wrap_indisplay4245:lthtmlCropMarkHeight:=13.5pt
+
+:tex2html_wrap_indisplay4245:lthtmlCropMarkDepth:=2.5pt:1ex:=4.30554pt
+[27]
+
+:tex2html_wrap_inline3720:lthtmlCropMarkHeight:=14.22614pt
+
+:tex2html_wrap_inline3720:lthtmlCropMarkDepth:=4.19319pt:1ex:=4.30554pt
+[28]
+
+:tex2html_wrap_indisplay4248:lthtmlCropMarkHeight:=65.50058pt
+
+:tex2html_wrap_indisplay4248:lthtmlCropMarkDepth:=54.50058pt:1ex:=4.30554pt
+[29] <xymatrix 5x1 139> <xymatrix 5x1 139>
+
+:tex2html_wrap_indisplay4252:lthtmlCropMarkHeight:=33.38335pt
+
+:tex2html_wrap_indisplay4252:lthtmlCropMarkDepth:=22.38335pt:1ex:=4.30554pt
+[30]
+
+:tex2html_wrap_inline3740:lthtmlCropMarkHeight:=12.94444pt
+
+:tex2html_wrap_inline3740:lthtmlCropMarkDepth:=0.0pt:1ex:=4.30554pt
+[31]
+
+:tex2html_wrap_inline3742:lthtmlCropMarkHeight:=12.94444pt
+
+:tex2html_wrap_inline3742:lthtmlCropMarkDepth:=0.0pt:1ex:=4.30554pt
+[32]
+
+:tex2html_wrap_indisplay4260:lthtmlCropMarkHeight:=13.5pt
+
+:tex2html_wrap_indisplay4260:lthtmlCropMarkDepth:=2.5pt:1ex:=4.30554pt
+[33]
+
+:tex2html_wrap_inline3748:lthtmlCropMarkHeight:=14.22614pt
+
+:tex2html_wrap_inline3748:lthtmlCropMarkDepth:=4.19319pt:1ex:=4.30554pt
+[34]
+
+:tex2html_wrap_indisplay4263:lthtmlCropMarkHeight:=61.0pt
+
+:tex2html_wrap_indisplay4263:lthtmlCropMarkDepth:=50.0pt:1ex:=4.30554pt
+[35] <xymatrix 3x3 187> <xymatrix 2x3 220> <xymatrix 2x2 131>
+
+:tex2html_wrap_indisplay4265:lthtmlCropMarkHeight:=55.5pt
+
+:tex2html_wrap_indisplay4265:lthtmlCropMarkDepth:=44.5pt:1ex:=4.30554pt
+[36]
+
+:tex2html_wrap_inline3768:lthtmlCropMarkHeight:=12.94444pt
+
+:tex2html_wrap_inline3768:lthtmlCropMarkDepth:=0.0pt:1ex:=4.30554pt
+[37]
+
+:tex2html_wrap_inline3770:lthtmlCropMarkHeight:=10.44444pt
+
+:tex2html_wrap_inline3770:lthtmlCropMarkDepth:=0.0pt:1ex:=4.30554pt
+[38]
+
+:tex2html_wrap_inline3772:lthtmlCropMarkHeight:=12.79364pt
+
+:tex2html_wrap_inline3772:lthtmlCropMarkDepth:=0.0pt:1ex:=4.30554pt
+[39]
+
+:tex2html_wrap_inline3780:lthtmlCropMarkHeight:=10.44444pt
+
+:tex2html_wrap_inline3780:lthtmlCropMarkDepth:=1.94444pt:1ex:=4.30554pt
+[40]
+
+:tex2html_wrap_inline3782:lthtmlCropMarkHeight:=12.94444pt
+
+:tex2html_wrap_inline3782:lthtmlCropMarkDepth:=0.0pt:1ex:=4.30554pt
+[41]
+
+:tex2html_wrap_inline3788:lthtmlCropMarkHeight:=12.94444pt
+
+:tex2html_wrap_inline3788:lthtmlCropMarkDepth:=0.0pt:1ex:=4.30554pt
+[42]
+
+:tex2html_wrap_inline3790:lthtmlCropMarkHeight:=12.94444pt
+
+:tex2html_wrap_inline3790:lthtmlCropMarkDepth:=0.0pt:1ex:=4.30554pt
+[43]
+
+:tex2html_wrap_indisplay4284:lthtmlCropMarkHeight:=13.5pt
+
+:tex2html_wrap_indisplay4284:lthtmlCropMarkDepth:=2.5pt:1ex:=4.30554pt
+[44]
+
+:tex2html_wrap_inline3802:lthtmlCropMarkHeight:=14.22614pt
+
+:tex2html_wrap_inline3802:lthtmlCropMarkDepth:=4.19319pt:1ex:=4.30554pt
+[45]
+
+:tex2html_wrap_indisplay4287:lthtmlCropMarkHeight:=103.0pt
+
+:tex2html_wrap_indisplay4287:lthtmlCropMarkDepth:=92.0pt:1ex:=4.30554pt
+[46]
+
+:tex2html_wrap_inline3804:lthtmlCropMarkHeight:=10.30554pt
+
+:tex2html_wrap_inline3804:lthtmlCropMarkDepth:=0.0pt:1ex:=4.30554pt
+[47]
+
+:tex2html_wrap_inline3806:lthtmlCropMarkHeight:=12.44444pt
+
+:tex2html_wrap_inline3806:lthtmlCropMarkDepth:=1.35971pt:1ex:=4.30554pt
+[48]
+
+:tex2html_wrap_inline3810:lthtmlCropMarkHeight:=12.83331pt
+
+:tex2html_wrap_inline3810:lthtmlCropMarkDepth:=2.33333pt:1ex:=4.30554pt
+[49]
+
+:tex2html_wrap_inline3812:lthtmlCropMarkHeight:=12.44444pt
+
+:tex2html_wrap_inline3812:lthtmlCropMarkDepth:=1.35971pt:1ex:=4.30554pt
+[50]
+
+:tex2html_wrap_inline3814:lthtmlCropMarkHeight:=10.30554pt
+
+:tex2html_wrap_inline3814:lthtmlCropMarkDepth:=2.33333pt:1ex:=4.30554pt
+[51]
+
+:tex2html_wrap_inline3816:lthtmlCropMarkHeight:=10.30554pt
+
+:tex2html_wrap_inline3816:lthtmlCropMarkDepth:=2.33333pt:1ex:=4.30554pt
+[52]
+
+:tex2html_wrap_inline3820:lthtmlCropMarkHeight:=12.94444pt
+
+:tex2html_wrap_inline3820:lthtmlCropMarkDepth:=2.86108pt:1ex:=4.30554pt
+[53]
+
+:tex2html_wrap_inline3826:lthtmlCropMarkHeight:=13.50006pt
+
+:tex2html_wrap_inline3826:lthtmlCropMarkDepth:=4.36115pt:1ex:=4.30554pt
+[54] <xymatrix 5x3 326>
+
+:tex2html_wrap_indisplay4301:lthtmlCropMarkHeight:=10.25pt
+
+:tex2html_wrap_indisplay4301:lthtmlCropMarkDepth:=90.68584pt:1ex:=4.30554pt
+[55]
+
+:tex2html_wrap_inline3838:lthtmlCropMarkHeight:=12.59525pt
+
+:tex2html_wrap_inline3838:lthtmlCropMarkDepth:=1.94444pt:1ex:=4.30554pt
+[56]
+
+:tex2html_wrap_inline3842:lthtmlCropMarkHeight:=12.59525pt
+
+:tex2html_wrap_inline3842:lthtmlCropMarkDepth:=1.94444pt:1ex:=4.30554pt
+[57]
+
+:tex2html_wrap_inline3844:lthtmlCropMarkHeight:=12.59525pt
+
+:tex2html_wrap_inline3844:lthtmlCropMarkDepth:=2.86108pt:1ex:=4.30554pt
+[58]
+
+:tex2html_wrap_inline3852:lthtmlCropMarkHeight:=12.55556pt
+
+:tex2html_wrap_inline3852:lthtmlCropMarkDepth:=0.0pt:1ex:=4.30554pt
+[59]
+
+:tex2html_wrap_inline3856:lthtmlCropMarkHeight:=12.55556pt
+
+:tex2html_wrap_inline3856:lthtmlCropMarkDepth:=0.0pt:1ex:=4.30554pt
+[60]
+
+:tex2html_wrap_inline3858:lthtmlCropMarkHeight:=12.55556pt
+
+:tex2html_wrap_inline3858:lthtmlCropMarkDepth:=1.94444pt:1ex:=4.30554pt
+[61]
+
+:tex2html_wrap_inline3860:lthtmlCropMarkHeight:=12.59525pt
+
+:tex2html_wrap_inline3860:lthtmlCropMarkDepth:=1.94444pt:1ex:=4.30554pt
+[62]
+
+:tex2html_wrap_inline3864:lthtmlCropMarkHeight:=12.94444pt
+
+:tex2html_wrap_inline3864:lthtmlCropMarkDepth:=1.94444pt:1ex:=4.30554pt
+[63]
+
+:tex2html_wrap_inline3866:lthtmlCropMarkHeight:=13.50006pt
+
+:tex2html_wrap_inline3866:lthtmlCropMarkDepth:=4.36115pt:1ex:=4.30554pt
+[64]
+
+:tex2html_wrap_inline3868:lthtmlCropMarkHeight:=12.44444pt
+
+:tex2html_wrap_inline3868:lthtmlCropMarkDepth:=0.83333pt:1ex:=4.30554pt
+[65]
+
+:tex2html_wrap_inline3874:lthtmlCropMarkHeight:=12.44444pt
+
+:tex2html_wrap_inline3874:lthtmlCropMarkDepth:=0.0pt:1ex:=4.30554pt
+[66]
+
+:tex2html_wrap_inline3876:lthtmlCropMarkHeight:=12.44444pt
+
+:tex2html_wrap_inline3876:lthtmlCropMarkDepth:=0.39098pt:1ex:=4.30554pt
+[67]
+
+:tex2html_wrap_indisplay4325:lthtmlCropMarkHeight:=26.00748pt
+
+:tex2html_wrap_indisplay4325:lthtmlCropMarkDepth:=2.5pt:1ex:=4.30554pt
+[68]
+
+:tex2html_wrap_inline3882:lthtmlCropMarkHeight:=26.82217pt
+
+:tex2html_wrap_inline3882:lthtmlCropMarkDepth:=4.19319pt:1ex:=4.30554pt
+[69]
+
+:tex2html_wrap_indisplay4328:lthtmlCropMarkHeight:=24.01115pt
+
+:tex2html_wrap_indisplay4328:lthtmlCropMarkDepth:=15.25008pt:1ex:=4.30554pt
+[70]
+
+:tex2html_wrap_indisplay4330:lthtmlCropMarkHeight:=47.82779pt
+
+:tex2html_wrap_indisplay4330:lthtmlCropMarkDepth:=36.82779pt:1ex:=4.30554pt
+[71]
+
+:tex2html_wrap_indisplay4332:lthtmlCropMarkHeight:=47.82779pt
+
+:tex2html_wrap_indisplay4332:lthtmlCropMarkDepth:=36.82779pt:1ex:=4.30554pt
+[72]
+
+:tex2html_wrap_indisplay4334:lthtmlCropMarkHeight:=35.82779pt
+
+:tex2html_wrap_indisplay4334:lthtmlCropMarkDepth:=24.82779pt:1ex:=4.30554pt
+[73]
+
+:tex2html_wrap_indisplay4336:lthtmlCropMarkHeight:=24.01115pt
+
+:tex2html_wrap_indisplay4336:lthtmlCropMarkDepth:=12.79865pt:1ex:=4.30554pt
+[74]
+
+:tex2html_wrap_inline3888:lthtmlCropMarkHeight:=10.30554pt
+
+:tex2html_wrap_inline3888:lthtmlCropMarkDepth:=1.94444pt:1ex:=4.30554pt
+[75]
+
+:tex2html_wrap_inline3890:lthtmlCropMarkHeight:=10.30554pt
+
+:tex2html_wrap_inline3890:lthtmlCropMarkDepth:=1.94444pt:1ex:=4.30554pt
+[76]
+
+:tex2html_wrap_inline3892:lthtmlCropMarkHeight:=12.44444pt
+
+:tex2html_wrap_inline3892:lthtmlCropMarkDepth:=0.0pt:1ex:=4.30554pt
+[77] <xymatrix 8x1 198>
+
+:tex2html_wrap_indisplay4343:lthtmlCropMarkHeight:=20.84447pt
+
+:tex2html_wrap_indisplay4343:lthtmlCropMarkDepth:=21.37221pt:1ex:=4.30554pt
+[78]
+
+:tex2html_wrap_inline3902:lthtmlCropMarkHeight:=12.79364pt
+
+:tex2html_wrap_inline3902:lthtmlCropMarkDepth:=1.49998pt:1ex:=4.30554pt
+[79]
+
+:tex2html_wrap_inline3904:lthtmlCropMarkHeight:=12.44444pt
+
+:tex2html_wrap_inline3904:lthtmlCropMarkDepth:=2.33333pt:1ex:=4.30554pt
+[80]
+
+:tex2html_wrap_inline3906:lthtmlCropMarkHeight:=12.44444pt
+
+:tex2html_wrap_inline3906:lthtmlCropMarkDepth:=1.94444pt:1ex:=4.30554pt
+[81]
+
+:tex2html_wrap_inline3912:lthtmlCropMarkHeight:=11.39098pt
+
+:tex2html_wrap_inline3912:lthtmlCropMarkDepth:=2.86108pt:1ex:=4.30554pt
+[82]
+
+:tex2html_wrap_inline3916:lthtmlCropMarkHeight:=12.83331pt
+
+:tex2html_wrap_inline3916:lthtmlCropMarkDepth:=2.86108pt:1ex:=4.30554pt
+[83]
+
+:tex2html_wrap_inline3922:lthtmlCropMarkHeight:=12.44444pt
+
+:tex2html_wrap_inline3922:lthtmlCropMarkDepth:=2.33333pt:1ex:=4.30554pt
+[84]
+
+:tex2html_wrap_inline3924:lthtmlCropMarkHeight:=11.39098pt
+
+:tex2html_wrap_inline3924:lthtmlCropMarkDepth:=2.33333pt:1ex:=4.30554pt
+[85]
+
+:tex2html_wrap_indisplay4360:lthtmlCropMarkHeight:=13.5pt
+
+:tex2html_wrap_indisplay4360:lthtmlCropMarkDepth:=2.5pt:1ex:=4.30554pt
+[86]
+
+:tex2html_wrap_inline3930:lthtmlCropMarkHeight:=14.22614pt
+
+:tex2html_wrap_inline3930:lthtmlCropMarkDepth:=4.19319pt:1ex:=4.30554pt
+[87]
+
+:tex2html_wrap_indisplay4363:lthtmlCropMarkHeight:=64.0pt
+
+:tex2html_wrap_indisplay4363:lthtmlCropMarkDepth:=53.0pt:1ex:=4.30554pt
+[88]
+
+:tex2html_wrap_inline3932:lthtmlCropMarkHeight:=14.80559pt
+
+:tex2html_wrap_inline3932:lthtmlCropMarkDepth:=0.0pt:1ex:=4.30554pt
+[89]
+
+:tex2html_wrap_inline3934:lthtmlCropMarkHeight:=10.30554pt
+
+:tex2html_wrap_inline3934:lthtmlCropMarkDepth:=1.94444pt:1ex:=4.30554pt
+[90]
+
+:tex2html_wrap_indisplay4367:lthtmlCropMarkHeight:=20.5pt
+
+:tex2html_wrap_indisplay4367:lthtmlCropMarkDepth:=9.5pt:1ex:=4.30554pt
+[91]
+
+:tex2html_wrap_inline3940:lthtmlCropMarkHeight:=12.94444pt
+
+:tex2html_wrap_inline3940:lthtmlCropMarkDepth:=0.0pt:1ex:=4.30554pt
+[92] <xymatrix 2x4 344>
+
+:tex2html_wrap_indisplay4372:lthtmlCropMarkHeight:=10.25pt
+
+:tex2html_wrap_indisplay4372:lthtmlCropMarkDepth:=135.15775pt:1ex:=4.30554pt
+[93]
+
+:tex2html_wrap_inline3950:lthtmlCropMarkHeight:=12.94444pt
+
+:tex2html_wrap_inline3950:lthtmlCropMarkDepth:=1.49998pt:1ex:=4.30554pt
+[94]
+
+:tex2html_wrap_inline3960:lthtmlCropMarkHeight:=12.94444pt
+
+:tex2html_wrap_inline3960:lthtmlCropMarkDepth:=0.0pt:1ex:=4.30554pt
+[95]
+
+:tex2html_wrap_inline3962:lthtmlCropMarkHeight:=12.94444pt
+
+:tex2html_wrap_inline3962:lthtmlCropMarkDepth:=1.94443pt:1ex:=4.30554pt
+[96]
+
+:tex2html_wrap_inline3966:lthtmlCropMarkHeight:=12.94444pt
+
+:tex2html_wrap_inline3966:lthtmlCropMarkDepth:=2.33333pt:1ex:=4.30554pt
+[97]
+
+:tex2html_wrap_inline3968:lthtmlCropMarkHeight:=12.83331pt
+
+:tex2html_wrap_inline3968:lthtmlCropMarkDepth:=2.33333pt:1ex:=4.30554pt
+[98]
+
+:tex2html_wrap_indisplay4386:lthtmlCropMarkHeight:=13.5pt
+
+:tex2html_wrap_indisplay4386:lthtmlCropMarkDepth:=2.5pt:1ex:=4.30554pt
+[99]
+
+:tex2html_wrap_inline3974:lthtmlCropMarkHeight:=14.22614pt
+
+:tex2html_wrap_inline3974:lthtmlCropMarkDepth:=4.19319pt:1ex:=4.30554pt
+[100]
+
+:tex2html_wrap_indisplay4389:lthtmlCropMarkHeight:=95.50089pt
+
+:tex2html_wrap_indisplay4389:lthtmlCropMarkDepth:=84.50089pt:1ex:=4.30554pt
+[101] (./images.aux) ) 
+Here is how much of TeX's memory you used:
+ 4709 strings out of 479382
+ 61928 string characters out of 5869397
+ 435055 words of memory out of 5000000
+ 22709 multiletter control sequences out of 15000+600000
+ 473161 words of font info for 46 fonts, out of 8000000 for 9000
+ 430 hyphenation exceptions out of 8191
+ 55i,22n,62p,3240b,738s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</opt/local/share/texmf-texlive/fonts/type1/public/amsfon
+ts/cm/cmex10.pfb></opt/local/share/texmf-texlive/fonts/type1/public/amsfonts/cm
+/cmmi10.pfb></opt/local/share/texmf-texlive/fonts/type1/public/amsfonts/cm/cmmi
+5.pfb></opt/local/share/texmf-texlive/fonts/type1/public/amsfonts/cm/cmmi7.pfb>
+</opt/local/share/texmf-texlive/fonts/type1/public/amsfonts/cm/cmr10.pfb></opt/
+local/share/texmf-texlive/fonts/type1/public/amsfonts/cm/cmr5.pfb></opt/local/s
+hare/texmf-texlive/fonts/type1/public/amsfonts/cm/cmr7.pfb></opt/local/share/te
+xmf-texlive/fonts/type1/public/amsfonts/cm/cmss10.pfb></opt/local/share/texmf-t
+exlive/fonts/type1/public/amsfonts/cm/cmss8.pfb></opt/local/share/texmf-texlive
+/fonts/type1/public/amsfonts/cm/cmsy10.pfb></opt/local/share/texmf-texlive/font
+s/type1/public/amsfonts/cm/cmsy5.pfb></opt/local/share/texmf-texlive/fonts/type
+1/public/amsfonts/cm/cmsy7.pfb></opt/local/share/texmf-texlive/fonts/type1/publ
+ic/amsfonts/cm/cmti10.pfb></opt/local/share/texmf-texlive/fonts/type1/public/am
+sfonts/cm/cmti7.pfb></opt/local/share/texmf-texlive/fonts/type1/public/amsfonts
+/cm/cmtt10.pfb></opt/local/share/texmf-texlive/fonts/type1/public/amsfonts/latx
+font/lcircle1.pfb></opt/local/share/texmf-texlive/fonts/type1/public/xypic/xyat
+ip10.pfb></opt/local/share/texmf-texlive/fonts/type1/public/xypic/xybtip10.pfb>
+Output written on images.pdf (101 pages, 205393 bytes).
+PDF statistics:
+ 420 PDF objects out of 1000 (max. 8388607)
+ 278 compressed objects within 3 object streams
+ 0 named destinations out of 1000 (max. 500000)
+ 1 words of extra memory for PDF output out of 10000 (max. 10000000)
+

@@ -1,0 +1,6 @@
+(RULES
+  f(a) -> b
+  f(a) -> c
+  b -> d
+  c -> d
+)

@@ -1,0 +1,18 @@
+SIGNATURE
+  double1 : Int => result_double1 ;
+  err_double1 : result_double1 ;
+  ret_double1 : Int => result_double1 ;
+  ret_sucsuc : Int => result_sucsuc ;
+  sucsuc : Int => result_sucsuc ;
+  u_3 : Int * Int * Int => result_double1 ;
+  u_4 : Int * Int * result_sucsuc => result_double1 ;
+  !INTEGER : Int ;
+
+RULES
+  sucsuc(x_1) -> ret_sucsuc(x_1 + 2) ;
+  u_3(x_1, i_2, z_2) -> ret_double1(z_2) [i_2 > x_1] ;
+  u_4(x_1, i_2, err_sucsuc) -> err_double1 ;
+  u_4(x_1, i_2, ret_sucsuc(w_1)) -> u_3(x_1, i_2 + 1, w_1) ;
+  u_3(x_1, i_2, z_2) -> u_4(x_1, i_2, sucsuc(z_2)) [i_2 <= x_1] ;
+  double1(x_1) -> u_3(x_1, 1, 0) ;
+

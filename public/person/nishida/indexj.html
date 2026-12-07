@@ -1,0 +1,251 @@
+<HTML>
+<HEAD>
+<meta http-equiv="Refresh" content="5;URL=https://www.lctrs.jp/nishida/">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html;charset=UTF-8">
+<TITLE>NISHIDA Naoki</TITLE>
+
+<STYLE type="text/css">
+ /* === ラジオボタンは非表示 ================== */
+#langSelect input[type="radio"]{
+  display    : none;
+}
+ 
+ /* === 各ラジオボタンのラベルをボタンに変更 == */
+#langSelect label{
+  display    : inline-block;
+  border     : 1px solid #ccc;
+  box-shadow : 2px 2px #999;
+  padding    : 2px 6px;
+}
+ 
+ /* === 選択されている言語のラベル色を変更 ==== */
+#langSelect input[type="radio"]:checked + label {
+  background : #ffa64d;
+}
+
+H1 {
+  border-top: solid 3px #3cb371;
+  border-bottom: solid 3px #3cb371;
+  position: relative;
+  background: #f4f4f4;/*背景色*/
+}
+
+H1:after {
+  position: absolute;
+  content: " ";
+  display: block;
+  border-bottom: solid 3px #025942; 
+  bottom: -3px;
+  width: 20%;
+}
+
+H1:before {
+  position: absolute;
+  content: " ";
+  display: block;
+  border-top: solid 3px #025942; 
+  top: -3px;
+  width: 20%;
+}
+
+H2 {
+  padding: 0.4em 0.5em;/*文字の上下 左右の余白*/
+  color: #494949;/*文字色*/
+  background: #f4f4f4;/*背景色*/
+  border-left: solid 5px #00775C;/*左線*/
+  border-bottom: solid 3px #d7d7d7;/*下線*/
+}
+
+H3 {
+  padding: 0.25em 0.5em;/*上下 左右の余白*/
+  color: #494949;/*文字色*/
+  background: transparent;/*背景透明に*/
+  border-left: solid 3px #009671;/*左線*/
+}
+
+A {
+  transition: color 0.5s;
+  text-decoration: none;
+}
+
+A:HOVER {
+   color: #ff7043;
+}
+
+A:ACTIVE {
+  color : #26a69a;
+}
+
+</STYLE>
+<SCRIPT>
+ // =========================================================
+ //      画面が開かれたときの初期設定
+ // =========================================================
+window.onload = function() {
+ 
+  // --- ブラウザのデフォルト言語を取得して初回の表示 ----- 
+  var wDef = (navigator.browserLanguage || navigator.language || navigator.userLanguage).substr(0,2);
+  if( wDef == "ja" ) {
+    langSet("ja");
+  } else {
+    langSet("en");
+  }
+}
+
+ // =========================================================
+ //      選択された言語のみ表示
+ // =========================================================
+function langSet(argLang){
+ 
+  if(argLang == "ja") {
+    var elm = document.getElementsByClassName("ja");
+    for (var i = 0; i < elm.length; i++) {
+      elm[i].style.display = '';
+    }
+    var elm = document.getElementsByClassName("en");
+    for (var i = 0; i < elm.length; i++) {
+      elm[i].style.display = 'none';
+    }
+  }
+  if(argLang == "en") {
+    var elm = document.getElementsByClassName("ja");
+    for (var i = 0; i < elm.length; i++) {
+      elm[i].style.display = 'none';
+    }
+    var elm = document.getElementsByClassName("en");
+    for (var i = 0; i < elm.length; i++) {
+      elm[i].style.display = '';
+    }
+  }
+}
+</SCRIPT>
+</HEAD>
+
+<BODY>
+
+<div id="langSelect">
+<p style="text-align : right">
+<SCRIPT>
+  var modified = new Date(document.lastModified);
+  var year = modified.getFullYear();
+  var month= modified.getMonth() + 1;
+  var date = modified.getDate();
+  document.write("<font class='ja'>" + "最終更新：" + year + "年" + month + "月" + date + "日" + "</font>");
+  document.write("<font class='en'>" + "Last Update: " + year + "/" + month + "/" + date + "</font>");
+</SCRIPT>
+  &nbsp;
+
+  <input type="radio" name="mylang" id="setJa" onClick="langSet('ja')" checked>
+  <label for="setJa">
+    <span class="ja">日本語</span>
+    <span class="en">Japanese</span>
+  </label>
+ 
+  <input type="radio" name="mylang" id="setEn" onClick="langSet('en')">
+  <label for="setEn">
+    <span class="ja">English</span>
+    <span class="en">English</span>
+  </label>
+</p>  
+</div>
+
+<div style="background-color: #fff3cd; color: #856404; border: 1px solid #ffeeba; padding: 15px; border-radius: 5px; font-weight: bold;">
+<P class="ja">西田直樹のホームページは新しいURL <a href="https://www.lctrs.jp/nishida/">https://www.lctrs.jp/nishida/</a> に移設しました．
+5秒後に自動で新しいURLにジャンプします．
+ジャンプしない場合には新しいURLを
+<a href="https://www.lctrs.jp/nishida/">https://www.lctrs.jp/nishida/</a>
+をクリックしてください．
+</P>
+<P class="en">The homepage of Naoki Nishida was moved to <a href="https://www.lctrs.jp/nishida/">https://www.lctrs.jp/nishida/</a>.
+You will be automatically redirected to a new URL in 5 seconds.
+If you are not automatically redirected, please click the new URL <a href="https://www.lctrs.jp/nishida/">https://www.lctrs.jp/nishida/</a>.
+</P>
+</div>
+
+<H1 class="ja">西田 直樹（NISHIDA Naoki）</H1>
+<H1 class="en">Naoki Nishida（西田 直樹）</H1>
+
+<IMG SRC="./selfsnaps/nishida_2024.jpg" HEIGHT="120" VSPACE="5" HSPACE="25" ALT="N.Nishida">
+
+<H4 class="ja">
+<a href="https://www.nagoya-u.ac.jp"><font color="black">名古屋大学</font></a>
+<a href="https://www.i.nagoya-u.ac.jp"><font color="black">大学院情報学研究科</font></a>
+<a href="https://www.i.nagoya-u.ac.jp/gs/css/"><font color="black">情報システム学専攻</font></a>
+<a href="/"><font color="black">計算論講座</font></a>
+教授</H4>
+<H4 class="en">Professor,
+<a href="https://www.i.nagoya-u.ac.jp/en/gs/css/"><font color="black">Department of Computing and Software Systems</font></a>,
+<a href="https://www.i.nagoya-u.ac.jp/en/"><font color="black">Graduate School of Informatics</font></a>,
+<a href="https://en.nagoya-u.ac.jp"><font color="black">Nagoya University</font></a></H4>
+
+<H4 class="ja">博士（工学）</H4>
+<H4 class="en">Doctor of Engineering</H4>
+
+<DL>
+<DT class="ja">所在地</DT>
+<DT class="en">Postal Address</DT>
+<DD class="ja">〒464-8601 名古屋市千種区不老町</DD>
+<DD class="en">Furo-cho, Chikusa-ku, Nagoya 4648601, Japan</DD>
+
+<DT class="ja">居室</DT>
+<DT class="en">Office</DT>
+<DD class="ja">IB電子情報館南棟5階 589</DD>
+<DD class="en">Room 589, IB south building</DD>
+
+<DT>Tel</DT>
+<DD class="ja">052-789-5141 <small><font color="red">業務に関係しない電話，お断り！！</font></small></DD>
+<DD class="en">+81-52-789-5141</DD>
+
+<DT class="ja">Eメールアドレス</DT>
+<DT class="en">E-mail</DT>
+<DD>nishida [at] i.nagoya-u.ac.jp</DD>
+<DD>naoki.nishida [at] nagoya-u.jp</DD>
+<DD>nishida.naoki.g5 [at] f.mail.nagoya-u.ac.jp</DD>
+<DD>
+<br>
+<UL>
+<LI class="ja">上記1つ目，2つ目のメールアドレスは上記3つ目のアドレスに転送されています．</LI>
+<LI class="en">The first and second email addresses above have been forwarded to the third address above.</LI>
+<LI class="ja"><FONT COLOR="red">2024年4月以降，私に送信されたメール，私が送信したメールが届かない事例が発生しています．</FONT></LI>
+<LI class="en"><FONT COLOR="red">Since April 2024, there have been cases where emails sent to/by me have not been delivered.</FONT></LI>
+<LI class="ja">返信がない場合などはお手数ですが，上記の3つ目のアドレスに直接，メールをお送りください．</LI>
+<LI class="en">If you do not receive a reply, please send an email directly to the third address above.</LI>
+</UL>
+<br>
+</DD>
+
+<DT class="ja">ホームページ（個人）</DT>
+<DT class="en">Homepage (Personal)</DT>
+<DD><A HREF="http://www.lctrs.jp/nishida/">http://www.lctrs.jp/nishida/</A></DD>
+
+<DT class="ja">以前のホームページ（個人）</DT>
+<DT class="en">Previous Homepage (Personal)</DT>
+<DD><A HREF="/person/nishida/">/person/nishida/</A></DD>
+
+<DT class="ja">研究者総覧</DT>
+<DT class="en">Nagoya University Profiles of Researchers</DT>
+<DD class="ja"><A HREF="https://profs.provost.nagoya-u.ac.jp/html/100002731_ja.html">https://profs.provost.nagoya-u.ac.jp/html/100002731_ja.html</A></DD>
+<DD class="en"><A HREF="https://profs.provost.nagoya-u.ac.jp/html/100002731_en.html">https://profs.provost.nagoya-u.ac.jp/html/100002731_en.html</A></DD>
+
+</DL>
+
+<H2 class="ja">リンク</H2>
+<H2 class="en">Links</H2>
+
+<UL>
+  <LI class="ja"><A HREF="/">酒井研究室・西田研究室</A></LI>
+  <LI class="en"><A HREF="/index-en.html">Sakai-Nishida Laboratory</A></LI>
+
+  <LI class="ja"><A HREF="https://www.i.nagoya-u.ac.jp">情報学部・情報学研究科</A></LI>
+  <LI class="en"><A HREF="https://www.i.nagoya-u.ac.jp/en/">School &amp; Graduate School of Informatics</A></LI>
+
+  <LI class="ja"><A HREF="https://www.nagoya-u.ac.jp">名古屋大学</A></LI>
+  <LI class="en"><A HREF="https://en.nagoya-u.ac.jp">Nagoya University</A></LI>
+
+  <LI class="ja"><A HREF="https://www.thers.ac.jp">東海国立大学機構</A></LI>
+  <LI class="en"><A HREF="https://www.thers.ac.jp/en/index.html">Tokai National Higher Education and Research System</A></LI>
+
+</UL>
+
+</BODY>
+</HTML>

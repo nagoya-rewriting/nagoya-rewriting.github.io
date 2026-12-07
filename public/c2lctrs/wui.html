@@ -1,0 +1,282 @@
+<html>
+
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=iso-8859-1">
+  <title>C2LCTRS+CTRL WUI</title>
+  <style type="text/css">
+  <!--
+    body {margin: 0px; background-color: white;}
+    h1 {width: 100%; margin: 0px; padding: 5px 20px;
+        background-color: teal; color: white;}
+    h2 {margin: 0px; padding: 5px 0px;}
+    table.body {width: 100%; margin: 0px; padding: 0px 0px 10px 0px;
+                background-color: white;}
+    table.body td {width: 50%; margin: 0px; padding: 0px 10px; vertical-align: top;}
+    table.query {background-color: white;}
+    p.box {background-color: white; border-style: solid; border-width:
+  thin; border-color: white;}
+    form {margin: 0px; padding: 0px;}
+    textarea {width: 100%; background-color: white;}
+    input.area {background-color: white;}
+    select {background-color: white;}
+    div.instruct {padding: 5px 0px 5px 20px;}
+    div.instruct_sub {padding: 0px 0px 0px 15px;}
+    .right {text-align: right;}
+    span.comment{font-size: smaller; color: #555555;}
+    span.space {margin: 0px 40px;}
+    input.button {background-color: white;}
+    #msg {background-color: white; display: block; margin: 1em;}
+    #info {background-color: white; display: none; margin: 1em;}
+  -->
+  </style>
+</head>
+
+<body>
+<a name="top">
+
+<!-- REST -->
+<!--
+<div class="instruct right">
+<form action="/c2lctrs/wui.html#top" method="post"
+enctype="multipart/form-data">
+  <input type="submit" name="clear" value="Reset">
+</form>
+</div>
+-->
+
+<form action="/c2lctrs/wui.html#" method="post"
+enctype="multipart/form-data">
+<input type="hidden" name=bgcolor value="white">
+<input type="hidden" name=jump value="">
+
+<table class="body">
+<tr>
+<td>
+
+<h2>C program (input)<span class="comment"></h2>
+
+<label for="spec">
+  <textarea name="spec" rows="40"
+  cols="60" wrap="soft"></textarea>
+</label>
+
+<div class="instruct right">
+  Examples
+  <select name="exfile">
+  <option value="" selected></option>
+  <option value="sum.c" >sum.c</option>
+  <option value="cstrncat.c" >cstrncat.c</option>
+  <option value="tocl/sum1.c" >sum1.c [KNF15]</option>
+  <option value="tocl/sum2.c" >sum2.c [KNF15]</option>
+  <option value="tocl/sum3.c" >sum3.c [KNF15]</option>
+  <option value="tocl/sum4.c" >sum4.c [KNF15]</option>
+  <option value="tocl/fact.c" >fact.c [KNF15]</option>
+  <option value="tocl/f_ex-3-3.c" >f_ex-3-3.c [KNF15]</option>
+  <option value="tocl/up.c" >up.c [KNF15]</option>
+  <option value="tocl/ncr.c" >ncr.c [KNF15]</option>
+  <option value="tocl/strcpy.c" >strcpy.c [KNF15]</option>
+  <option value="tocl/strlen.c" >strlen.c [KNF15]</option>
+  <option value="tocl/nag.c" >nag.c [KNF15]</option>
+  </select>
+  <input type="submit" name="example" value="Load">
+  <input type="submit" name="example" value="Add">
+</div>
+
+
+<div class="instruct right">
+  <input class="area" type="file" name="upfile">
+  <input type="submit" name="upload" value="Upload">
+  <input type="submit" name="upload" value="UploadAdd">
+</div>
+
+<!--
+<div class="instruct right">
+Format:
+  <input type="radio" name="format" value="lctrsopt" >
+    LCTRS (simplified)
+      &nbsp;&nbsp;
+  <input type="radio" name="format" value="lctrs" checked>
+    LCTRS (intermediate)
+&nbsp;&nbsp;
+      <input type="radio" name="format" value="cctrs" >
+      <select name="others">
+    <option value="none" selected>others</option>
+    <option value="cctrs" >
+    constrained TRS
+      </option>
+    </select>
+</div>
+-->
+<!--
+  <input type="hidden" name="format" value="lctrsopt">
+-->
+
+<div class="instruct right">
+  <input type="radio" name="selectquery" value="original" >
+  <code>QUERY</code>
+  <input type="text" name="query" size="50" value="">
+  (see also <a href="http://cl-informatik.uibk.ac.at/software/ctrl/" target="_blank">Ctrl page</a>)
+  <br>
+  <input type="radio" name="selectquery" value="memsafety" >
+  memory safety test for "main"
+  (<codee>--pre</code>&nbsp;<input type="text" name="preconst" size="50" value="">)
+</div>
+
+<div class="instruct right">
+     <code>./c2lctrs -symshared -char2int</code> <i>&lt;above textarea&gt;</i>
+<br>
+      <input type="checkbox" name="format" value="lctrsopt" >
+      simplification (<code>./ctrl <i>&lt;resulting LCTRS&gt;</i></code>)
+<br>
+  <input class="command" type="submit" name="run" value="Run!">
+<!--
+  timeout:
+    <input class="area" type="text" name="timeout" size="3"
+  value="300" disabled>
+-->
+  &nbsp;
+<form action="/c2lctrs/wui.html#top" method="post" enctype="multipart/form-data">
+  <input type="submit" name="clear" value="Reset">
+</form>
+</div>
+
+</td>
+<td>
+
+<h2></h2>
+
+<h4>Notes</h4>
+
+<p>
+Please don't write the following fragments in input programs.
+<ul>
+<li>expressions with side effects, e.g., <code>(x++)+2</code>, <code>i = i++;</code>, <code>x++ &lt; 0</code>.</li>
+<li>nests of function calles</li>
+</ul>
+One of the reason to extract above is to avoid compiler-specific semantics, e.g, <code>i = i++;</code>.
+A student has written <code>i = i++;</code> that behaves as <code>i++;</code> in his/her environment, but in a teacher's environment, the code behaves as <code>{ int j = i; j = i; i++; i = j; }</code> (i.e., <code>i = i;</code>).
+</p>
+
+<h4>Queries</h4>
+
+<ul>
+  <li><font color="navy"><code>normal form</code>&nbsp;&nbsp;<i>term</i></font><br>
+    e.g., <code>normal form sum(10)</code>
+  </li>
+
+  <li><font color="navy"><code>reduce constrained term</code>&nbsp;&nbsp;<i>term</i>&nbsp;&nbsp;<code>[</code><i>constraint</i><code>]</code></font><br>
+    e.g., <code>sum(x) [x &lt; 10]</code>
+  </li>
+
+  <li><font color="navy"><code>confluence</code></font>
+  </li>
+
+  <li><font color="navy"><code>termination</code></font>
+  </li>
+
+  <li><font color="navy"><code>equivalence</code>&nbsp;&nbsp;<i>term1</i>&nbsp;&nbsp;<code>-&gt;&lt;-</code>&nbsp;&nbsp;<i>term2</i>&nbsp;&nbsp;<code>[</code><i>constraint</i><code>]</code></font><br>
+    e.g., <code>sum1(x) -&gt;&lt- sum(x) [x &gt; 10]</code>
+  </li>
+
+  <li><font color="navy"><code>user-equivalence</code>&nbsp;&nbsp;<i>term1</i>&nbsp;&nbsp;<code>-&gt;&lt;-</code>&nbsp;&nbsp;<i>term2</i>&nbsp;&nbsp;<code>[</code><i>constraint</i><code>]</code></font><br>
+    e.g., <code>sum1(x) -&gt;&lt- sum(x) [x &gt; 10]</code>
+  </li>
+
+  <li><font color="navy"><code>print-simplification [</code><i>list</i><code>]</code> or
+    <code>simplification [</code><i>list</i><code>]</code></font><br>
+    e.g., <code>print-simplification [sum]</code>
+  </li>
+
+  <li><font color="navy"><code>do-simplify</code>&nbsp;&nbsp;<code>[</code><i>list</i><code>] and</code>&nbsp;&nbsp;<i>action</i></font><br>
+    e.g., <code>do_simplify [sum] and termination</code>
+  </li>
+</ul>
+
+<h4>Memory Safety Test</h4>
+
+<p>
+  By selecting <i>memory safety test</i>, a program is translated into an LCTRS with rules for <code>errortest</code>
+  and a query for memory safety test
+  <font color="navy"><code>equivalence errortest(main(...)) -><- true [<i>precondition</i>]</code></font>.
+A precondition for the test can be specified.
+</p>
+
+<p>
+When selecting memory safety test, the generated LCTRS is not simplified while it is shown in <b>Generated LCTRS (simplified version)</b>.
+</p>
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+<h2><a name="lctrs">Generated LCTRS </a></h2>
+
+<label for="verf">
+  <textarea rows="50" cols="60" wrap="soft" name="verf">
+</textarea>
+</label>
+
+<div class="instruct right">
+  <code>./ctrl</code> <i>&lt;above textarea&gt;</i> <input class="command" type="submit" name="run_ctrl" value="Run!">
+  timeout:
+    <input class="area" type="text" name="timeout" size="3"
+  value="300" disabled>
+  &nbsp;
+<form action="/c2lctrs/wui.html#top" method="post" enctype="multipart/form-data">
+  <input type="submit" name="clear" value="Reset">
+</form>
+</div>
+
+</td>
+<td>
+
+
+</td>
+
+</tr>
+
+<tr>
+<td>
+
+<h2><a name="ctrl">Result of Ctrl</a></h2>
+
+<label for="verf">
+  <textarea rows="50" cols="60" wrap="soft" readonly>
+</textarea>
+</label>
+
+<!-- REST -->
+<div class="instruct right">
+<form action="/c2lctrs/wui.html#top" method="post"
+enctype="multipart/form-data">
+  <input type="submit" name="clear" value="Reset">
+</form>
+</div>
+</td>
+
+<td>
+
+<h2></h2>
+
+<h4>Notes</h4>
+
+<ul>
+  <li>The current web interface doesn't work for the execution of <code>ctrl</code>, which takes a few seconds, e.g., a query with <code>equivalence</code>.
+    In such a case, it is recommended to run <code>Ctrl</code> on a local environment.
+  </li>
+</ul>
+
+</td>
+
+</tr>
+
+</table>
+
+
+</form>
+
+
+</body>
+</html>

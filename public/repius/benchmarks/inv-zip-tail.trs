@@ -1,0 +1,8 @@
+(VAR z y k ys xs x)
+(RULES
+  inv-zip(x) -> tp2(xs,ys) | inv-eval(id,x) -> tp2(k,nil), inv-zip_tail(nil,nil,k) -> tp3(xs,ys,id)
+  inv-eval(k,nil) -> tp2(k,nil)
+  inv-eval(k,cons(tuple2(x,y),z)) -> inv-eval(cont(k,x,y),z)
+  inv-zip_tail(xs,ys,id) -> tp3(xs,ys,id)
+  inv-zip_tail(xs,ys,cont(k,x,y)) -> inv-zip_tail(cons(x,xs),cons(y,ys),k)
+)

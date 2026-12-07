@@ -1,0 +1,77 @@
+(*
+(define (treelist t)
+  (case t
+    ((leaf) (return (make cons (make 0) (make nil))))
+    ((bin t1 t2) (let ((r1) (treelist t1))
+                   (let ((r2) (treelist t2))
+                     (let ((n rs) (appendn r1 r2))
+                       (return (make cons n rs))))))))
+
+(define (appendn x y)
+  (case x
+    ((nil) (return (make 1) y))
+    ((cons x1 xs) (let ((n z) (appendn xs y))
+                    (let ((z2) (id (make cons x1 z)))
+                      (let ((m) (inc n))
+                        (return m z2)))))))
+
+(define (id x)
+  (return x))
+*)
+(*
+datatype tree = Leaf | Bin of tree * tree;
+
+fun Inc( [] ) = [0]
+  | Inc( (0::xs) ) = 1 :: xs
+  | Inc( (1::xs) ) = 0::(Inc(xs));
+
+fun Appendn( [], y ) = (0,y)
+  | Appendn( (x1::xs), y ) = let 
+				 val (n,z) = Appendn( xs, y )
+			     in
+				 (n+1,x1::z)
+			     end;
+fun Treelist( Leaf ) = [0]
+  | Treelist( Bin( t1, t2 ) ) = 
+    let
+	val (n,rs) = Appendn( Treelist( t1 ), Treelist( t2 ) )
+    in
+	n :: rs
+    end;
+*)
+(*
+TRS =
+[
+  Treelist( Leaf ) -> Cons(0,Nil),
+  Treelist( Bin(t1,t2) ) -> LetTreelist(Appendn(Treelist(t1),Treelist(t2))),
+  LetTreelist( Pair(n,rs) ) -> Cons( n, rs ),
+  Appendn( Nil, y ) -> Pair( 0, y ),
+  Appendn( Cons(x1,xs), y ) -> LetAppendn( Appendn( xs, y ), x1 ),
+  LetAppendn( Pair(n,z), x1 ) -> Pair( Inc(n), Cons(x1,z) ),
+  Inc( 1 ) -> Cons( 0, 1 ),
+  Inc( Cons(0,xs) ) -> Cons( 1, xs ),
+  Inc( Cons(1,xs) ) -> Cons( 0, Inc( xs ) )
+]
+*)
+
+(* using the improved unraveling *)
+(* Repius Ver.0.4a *)
+(VAR t1 t2 v_4 v_3 y v_2 rs n x1 z xs v_1)
+(RULES
+  InvTreelist(Cons(0, Nil)) -> Tp1(Leaf)
+  InvTreelist(v_4) -> U_32(InvLetTreelist(v_4), v_4)
+  U_32(Tp1(v_3), v_4) -> U_33(InvAppendn(v_3), v_4, v_3)
+  U_33(Tp2(v_1, v_2), v_4, v_3) -> U_34(InvTreelist(v_1), InvTreelist(v_2), v_4, v_3, v_1, v_2)
+  U_34(Tp1(t1), Tp1(t2), v_4, v_3, v_1, v_2) -> Tp1(Bin(t1, t2))
+  InvAppendn(Pair(0, y)) -> Tp2(Nil, y)
+  InvAppendn(v_2) -> U_29(InvLetAppendn(v_2), v_2)
+  U_29(Tp2(v_1, x1), v_2) -> U_30(InvAppendn(v_1), v_2, v_1, x1)
+  U_30(Tp2(xs, y), v_2, v_1, x1) -> Tp2(Cons(x1, xs), y)
+  InvLetTreelist(Cons(n, rs)) -> Tp1(Pair(n, rs))
+  InvLetAppendn(Pair(v_1, Cons(x1, z))) -> U_31(InvInc(v_1), v_1, x1, z)
+  U_31(Tp1(n), v_1, x1, z) -> Tp2(Pair(n, z), x1)
+  InvInc(Cons(0, 1)) -> Tp1(1)
+  InvInc(Cons(1, xs)) -> Tp1(Cons(0, xs))
+  InvInc(Cons(0, v_1)) -> U_16(InvInc(v_1), v_1)
+  U_16(Tp1(xs), v_1) -> Tp1(Cons(1, xs))
+)

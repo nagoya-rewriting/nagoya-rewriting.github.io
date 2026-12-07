@@ -1,0 +1,16 @@
+(VAR m n x y)
+(RULES
+ GCD( m, 0 ) -> m
+ GCD( 0, n ) -> n
+ GCD( S(m), S(n) ) -> Ugcd1( m, n, Les( n, m ) )
+ Ugcd1( m, n, True ) -> GCD( n, Sub( m, n ) )
+ GCD( S(m), S(n) ) -> Ugcd2( m, n, Les( n, m ) )
+ Ugcd2( m, n, True ) -> GCD( m, Sub( n, m ) )
+ Les( 0, 0 ) -> False
+ Les( 0, S(y) ) -> True
+ Les( S(x), 0 ) -> False
+ Les( S(x), S(y) ) -> Les( x, y )
+ Sub( x, 0 ) -> x
+ Sub( 0, y ) -> 0
+ Sub( S(x), S(y) ) -> Sub(x,y)
+)

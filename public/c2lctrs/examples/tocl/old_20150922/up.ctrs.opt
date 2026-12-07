@@ -1,0 +1,9 @@
+SIGNATURE
+  ret_up : Int * Int => result_up ;
+  up : Int * Int => result_up ;
+  !INTEGER : Int ;
+
+RULES
+  up(best, x_1) -> ret_up(best, 0) [x_1 <= best] ;
+  up(best, x_1) -> ret_up(x_1, 1) [x_1 > best] ;
+

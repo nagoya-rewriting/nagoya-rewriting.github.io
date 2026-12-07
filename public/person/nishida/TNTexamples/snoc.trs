@@ -1,0 +1,6 @@
+(VAR y x xs)
+(RULES
+  Snoc( Nil, y ) -> Cons( y, Nil )
+  Snoc( Cons( x, xs ), y ) -> Cons( x, Snoc( xs, y ) )
+)
+(COMMENT example of program inversion shown by Kawabe and Gluck)

@@ -1,0 +1,29 @@
+
+THEORY ints;
+LOGIC QF_LIA;
+SOLVER internal;
+
+SIGNATURE
+  err_nag : result_nag ;
+  input : Int => result_input ;
+  nag : Int => result_nag ;
+  ret_input : Int * Int => result_input ;
+  ret_nag : Int => result_nag ;
+  ret_up : Int * Int => result_up ;
+  u_1 : Int * Int => result_nag ;
+  u_3 : Int * result_input => result_nag ;
+  u_6 : Int * result_up => result_nag ;
+  up : Int * Int => result_up ;
+  !INTEGER : Int ;
+
+RULES
+  up(b, k_1) -> ret_up(b, k_1) ;
+  input(b) -> ret_input(b, 0) ;
+  nag(b) -> u_1(b, 0) ;
+  u_1(b, i_3) -> u_3(i_3, input(b)) [i_3 < 10] ;
+  u_3(i_3, ret_input(w_3, w_2)) -> u_6(i_3, up(w_3, w_2)) ;
+  u_3(i_3, err_input) -> err_nag ;
+  u_6(i_3, ret_up(w_5, w_4)) -> u_1(w_5, i_3 + 1) ;
+  u_6(i_3, err_up) -> err_nag ;
+  u_1(b, i_3) -> ret_nag(b) [i_3 >= 10] ;
+

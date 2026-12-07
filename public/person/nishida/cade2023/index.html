@@ -1,0 +1,272 @@
+<html>
+<head>
+<title>Crisys2 CADE 2023 submission version</title>
+<LINK REL="STYLESHEET" HREF="mystyle.css">
+<script language="javascript">
+  function toggleVisible(divId) {
+    var div = document.getElementById(divId);
+    if (div) {
+      if (div.style.display != 'block') {
+        div.style.display = 'block';
+      } else {
+        div.style.display = 'none';
+      }
+    }
+  }
+</script>
+</head>
+<body>
+Updated: 
+Mar 11, 2023
+<hr>
+<h1>Crisys2apr : a proof system DCC- for All-Path Reachability problems in Crisys2</h1>
+<h2><a href="#KN23cade">CADE 2023 submission</a> version</h2>
+
+<p>This page provides a tool <b>Crisys2apr</b>, a proof system <i>DCC-</i> for <b>A</b>ll-<b>P</b>ath <b>R</b>eachability problems in <b>Crisys2</b>.
+<b>Crisys2</b>, <u>Constrained Rewriting Induction SYStem (version 2)</u>, is a proof system based on <i>Constrained Rewriting Induction</i> [<a href="#KN14">KN14</a>,<a href="#FKN17">FKN17</a>] for <i>logically constrained term rewrite systems</i> (LCTRSs) [<a href="#KN13">KN13</a>], the current version of which works interactively.
+<b>DCC-</b> [<a href="#KN22wpte">KN22wpte</a>] is a simplified variant of <b>DCC</b> [<a href="CL18">CL18</a>], a proof system for <i>all-path reachability</i> (APR) problems of LCTRSs.
+</p>
+
+<hr>
+<h4>News</h4>
+
+<dl>
+
+  <dt>March 11th, 2023</dt>
+  <dd>
+   Update examples.
+  </dd>
+  <dt>March 8th, 2023</dt>
+  <dd>
+   Open this page.
+  </dd>
+
+</dl>
+
+<hr>
+
+<h4>Contents</h4>
+<ul>
+ <li><a href="#downloads">Downloads</a></li>
+ <li><a href="#how2use">How to Use</a></li>
+ <li><a href="#input">Input Files</a></li>
+ <li><a href="#examples">Examples</a></li>
+ <li><a href="#references">References</a></li>
+ <li><a href="#contributers">Contributers</a></li>
+ <li><a href="#contact">Contact</a></li>
+</ul>
+
+<hr>
+<a name="downloads"><h2>Downloads</h2></a>
+
+<ul>
+  <li><a href="downloads/crisys2apr">crisys2apr</a> (OCaml bytecode)</li>
+</ul>
+
+<h3>Requirement</h3>
+
+<ul>
+	<li>The tool is implemented by <a href="https://ocaml.org">OCaml</a> (ver. 4.12.1), and to run the downloaded bytecode, <code>ocaml </code> (or later version) is necessary.</li>
+	<li>The tool needs an SMT solver that follows <a href="https://smtlib.cs.uiowa.edu">SMT-LIB 2 format</a>. Please put the following file <a href="downloads/crisys2.config"><code>crisys2.config</code></a> into the same directory as the tool:
+	<blockquote>
+<table border="1">
+<tr>
+<td>
+<pre>
+(SMTSOLVER STDIN "xxxx")
+(VERBOSE on)
+</pre>
+</td>
+</tr>
+</table>
+	</blockquote>
+Please replace <code>xxxx</code> by a command for the SMT solver you use. For example, please write <code>(SMTSOLVER STDIN "z3 -in")</code> for <a href="https://github.com/Z3Prover/z3">Z3</a>.
+
+</li>
+</ul>
+
+<hr>
+<a name="how2use"><h2>How to Use</h2></a>
+
+<!--
+<h3>For Solving APR problems</h3>
+-->
+
+<p>Run <code>crisys2apr</code> from Command Line as follows:
+<blockquote>
+<pre>
+> ./crisys2apr example_2-25_sf.rmt
+</pre>
+or
+<pre>
+> ocamlrun ./crisys2apr example_2-25_sf.rmt
+</pre>
+</blockquote>
+</p>
+
+<p>
+The tool tries to prove a problem written the input file, constructing a proof tree.
+The search space for proof trees is limited for the height, and the upper limit is <code>X * Y</code> from <code>[X,Y]</code> in <code>prove [X,Y] in main : apr;</code>.
+For example, the limit is 100 for <code>[10,10]</code>.
+</p>
+
+<!--
+<p>
+Unfortunately, the current version is a simply automated one of an interactive mode, and the tool tries to prove even after finding an unsolved subgoal.
+</p>
+-->
+
+<hr>
+<a name="input"><h2>Input Files</h2></a>
+
+
+<p>
+The tool takes an LCTRS written in a simplified varaint of <b>RMT</b> format.
+<a href="https://github.com/ciobaca/rmt"><b>RMT</b></a>, <u>Rewriting Modulo Theories Tool</u>, is a proof system for APR of LCTRSs (see also <a href="https://isr2019.minesparis.psl.eu/lecturers/stefan-ciobaca/">ISR 2019 Lecture by Stefan Ciobaca</a>).
+We restrict the format to <i>asynchronous integer transition systems with shared variables</i> [<a href="#KN23padl">KN23padl</a>] which are written as LCTRSs.
+</p>
+
+<hr>
+<a name="examples"><h2>Examples</h2></a>
+
+<h3>[<a href="#BK08">BK08</a>, <a href="examples/example_2-24_sf.rmt">Example 2.24</a>] for Starvation Freedom</h3>
+
+<table border="1">
+<tr>
+<td>
+<pre>
+sorts Loc, State;
+
+signature
+  state    : Loc Loc Int Int -> State,
+  noncrit1 : -> Loc,
+  wait1    : -> Loc,
+  crit1    : -> Loc,
+  noncrit2 : -> Loc,
+  wait2    : -> Loc,
+  crit2    : -> Loc,
+  success  : -> State,
+  error    : -> State;
+
+variables
+  P1 : Loc, P2 : Loc,
+  Y : Int, Y1 : Int, C : Int, C1 : Int;
+
+rewrite-system main
+  (state noncrit1 P2 Y C) /\ (band (mequals C1 1) (mle C 3))                                                   => (state wait1    P2 Y  C1),
+  (state wait1    P2 Y C) /\ (band (band (band (mgt Y 0) (mequals Y1 (mminus Y 1))) (mequals C1 0)) (mle C 3)) => (state crit1    P2 Y1 C1),
+  (state crit1    P2 Y C) /\ (band (mequals Y1 (mplus Y 1)) (mle C 3))                                         => (state noncrit1 P2 Y1 C ),
+
+  (state P1 noncrit2 Y C) /\ (band (bor (band (mgt C 0) (mequals C1 (mplus C 1))) (band (mle C 0) (mequals C1 C))) (mle C 3))                                                   => (state P1 wait2    Y  C1),
+  (state P1 wait2    Y C) /\ (band (band (band (mgt Y 0) (mequals Y1 (mminus Y 1))) (bor (band (mgt C 0) (mequals C1 (mplus C 1))) (band (mle C 0) (mequals C1 C)))) (mle C 3)) => (state P1 crit2    Y1 C1),
+  (state P1 crit2    Y C) /\ (band (band (mequals Y1 (mplus Y 1)) (bor (band (mgt C 0) (mequals C1 (mplus C 1))) (band (mle C 0) (mequals C1 C)))) (mle C 3))                   => (state P1 noncrit2 Y1 C1),
+    
+  (state P1 P2 Y C) => success,
+
+  (state wait1 P2    Y C) /\ (mgt C 3)                 => error,
+  (state wait1 wait2 Y C) /\ (band (mle Y 0) (mgt C 0)) => error;
+
+rewrite-system apr
+  (state noncrit1 noncrit2 Y C) /\ (band (mequals Y 1) (mequals C 0)) => success;
+
+prove [10,10] in main : apr;
+</pre>
+</td>
+</tr>
+</table>
+
+
+<hr>
+<a name="references"><h2>References</h2></a>
+
+<dl compact>
+
+ <dt>[<a name="KN23cade">KN23cade</a>]</dt>
+ <dd>Misaki Kojima and Naoki Nishida,<br>
+	<b>On Verifying Starvation under Process Fairness by Reduction to All-Path Reachability Problems</b>,<br>
+	submitted to <a href="https://easyconferences.eu/cade2023/">CADE 2023</a>.
+ </dd><br>
+ 
+ <dt>[<a name="KN23padl">KN23padl</a>]</dt>
+ <dd>Misaki Kojima and Naoki Nishida,<br>
+	<b>On Verifying Starvation Freedom by Reducing to All-Path Reachability of Logically Constrained Rewriting</b>,<br>
+	In <i>Proceedings of the 25th International Symposium on Practical Aspects of Declarative Languages (PADL 2023)</i>,
+	<i>Lecture Notes in Computer Science</i>, vol. 13880,
+        pp. 161-179, Springer, 2023.
+ </dd><br>
+ 
+ <dt>[<a name="KN22wpte">KN22wpte</a>]</dt>
+ <dd>Misaki Kojima and Naoki Nishida,<br>
+	<b>On Reducing Non-Occurrence of Specified Runtime Errors to All-Path Reachability Problems of Constrained Rewriting</b>,<br>
+	In <i>Informal Proceedings of <a href="https://wpte2022.github.io">the 9th International Workshop on Rewriting Techniques for Program Transformations and Evaluation</a></i> (WPTE 2022), 16 pages, 2022.<br>
+	[<a href="https://easychair.org/publications/preprint/TM7q">PDF</a>]
+ </dd><br>
+
+ <dt>[<a name="CL18">CL18</a>]</dt>
+ <dd>Stefan Ciobaca and Dorel Lucanu,<br>
+	<b>A Coinductive Approach to Proving Reachability Properties in Logically Constrained Term Rewriting Systems</b>,<br>
+      In <i>Proceedings of the 9th International Joint Conference on Automated Reasoning</i> (IJCAR 2018),<br>
+      <i>Lecture Notes in Computer Science</i>, vol. 10900,
+      pp. 295-311, 2018.<br>
+      Available from <a href="https://doi.org/10.1007/978-3-319-94205-6_20">Springer</a>.
+      </dd><br>
+
+ <dt>[<a name="KNF15">FKN17</a>]</dt>
+ <dd>Carsten Fuhs, Cynthia Kop, and Naoki Nishida,<br>
+      <b>Verifying Procedural Programs via Constrained Rewriting Induction</b>,<br>
+      <i>ACM Transactions on Computational Logic</i>,
+      vol. 18, no. 2, pp. 14:1-14:50, 2017.<br>
+      Available from <a href="https://doi.org/10.1145/3060143">ACM</a>.
+      </dd><br>
+
+ <dt>[<a name="KN14">KN14</a>]</dt>
+ <dd>Cynthia Kop and Naoki Nishida,<br>
+      <b>Automatic Constrained Rewriting Induction towards Verifying
+      Procedural Programs</b>,<br>
+      In <i>Proceedings of the 12th Asian Symposium on Programming
+      Languages and Systems</i> (APLAS 2014),<br>
+      <i>Lecture Notes in Computer Science</i>, vol. 8858,
+      pp. 334-353, 2014.<br>
+      Available from <a href="https://doi.org/10.1007/978-3-319-12736-1_18">Springer</a>.
+      </dd><br>
+
+ <dt>[<a name="KN13">KN13</a>]</dt>
+ <dd>Cynthia Kop and Naoki Nishida,<br>
+      <b>Term Rewriting with Logical Constraints</b>,<br>
+      In <i>Proceedings of the 9th International Symposium on Frontiers
+      of Combining Systems</i> (FroCoS 2013),<br>
+      <i>Lecture Notes in Computer Science</i>, vol. 8152,
+      pp. 343-358, 2013.<br>
+      Available from <a href="https://doi.org/10.1007/978-3-642-40885-4_24">Springer</a>.
+      </dd><br>
+
+<dt>[<a name="BK08">BK08</a>]</dt>
+<dd>Christel Baier and Joost-Pieter Katoen,<br>
+     <b>Principles of model checking</b>,<br>
+     MIT Press, 2008.
+     <//dd><br>
+
+</dl>
+
+<hr>
+
+<a name="contributers"><h2>Contributers</h2></a>
+
+<ul>
+  <li><a href="/person/nishida/index-en.html">Naoki Nishida</a> (Nagoya University)</li>
+  <li>Misaki Kojima (Nagoya University)</li>
+</ul>
+
+<hr>
+
+<a name="contact"><h2>Contact</h2></a>
+
+<dl>
+ <dt><a href="/person/nishida/index-en.html">Naoki Nishida</a> (Nagoya University)</dt>
+      <dd><code>nishida [at] i.nagoya-u.ac.jp</code></dd>
+</dl>
+
+<hr>
+
+</body>
+</html>

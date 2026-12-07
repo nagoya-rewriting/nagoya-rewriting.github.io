@@ -1,0 +1,12 @@
+(VAR t1 t2 n rs y x1 xs n z)
+(RULES
+  Treelist( Leaf ) -> Cons(0,Nil)
+  Treelist( Bin(t1,t2) ) -> LetTreelist(Appendn(Treelist(t1),Treelist(t2)))
+  LetTreelist( Pair(n,rs) ) -> Cons( n, rs )
+  Appendn( Nil, y ) -> Pair( 0, y )
+  Appendn( Cons(x1,xs), y ) -> LetAppendn( Appendn( xs, y ), x1 )
+  LetAppendn( Pair(n,z), x1 ) -> Pair( Inc(n), Cons(x1,z) )
+  Inc( 1 ) -> Cons( 0, 1 )
+  Inc( Cons(0,xs) ) -> Cons( 1, xs )
+  Inc( Cons(1,xs) ) -> Cons( 0, Inc( xs ) )
+)

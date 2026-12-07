@@ -1,0 +1,6 @@
+(VAR xs)
+(RULES
+  Inc( 1 ) -> Cons( 0, 1 )
+  Inc( Cons(0,xs) ) -> Cons( 1, xs )
+  Inc( Cons(1,xs) ) -> Cons( 0, Inc( xs ) )
+)

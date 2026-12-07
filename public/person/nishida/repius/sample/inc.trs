@@ -1,0 +1,12 @@
+(* SML/NJ
+  fun inc [] = [0]
+    | inc (0::xs) = 1 :: xs
+    | inc (1::xs) = 0 :: inc xs;
+*)
+(VAR xs y ys z zs)
+(RULES
+  inc( xs ) -> case xs
+                 of nil => cons( 0, nil )
+                  | cons( 0, ys ) => cons( 1, ys )
+		  | cons( 1, zs ) => cons( 0, inc( zs ) )
+)

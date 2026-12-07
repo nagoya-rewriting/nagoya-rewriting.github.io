@@ -1,0 +1,26 @@
+(define (unbin u)
+  (let ((z) (ub_tail u (make nil) (make id)))
+    (return z)))
+
+(define (ub_tail u b k)
+  (case u
+    ((one) 
+      (let ((z) (eval k b))
+        (return z)))
+    ((suc v)
+      (let ((x) (inc b))
+        (let ((y) (ub_tail v x k))
+          (return y))))))
+
+(define (eval f x)
+  (case f
+    ((id) (return x))))
+
+(define (inc x)
+  (case x
+    ((1) (return (make cons (make 0) (make 1))))
+    ((cons x1 xs)
+     (case x1
+       ((0) (return (make cons (make 1) xs)))
+       ((1) (let ((m) (inc xs))
+              (return (make cons (make 0) m))))))))

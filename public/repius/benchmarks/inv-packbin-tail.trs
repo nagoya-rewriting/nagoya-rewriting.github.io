@@ -1,0 +1,28 @@
+(VAR x y s1 ss t n u t2 s2 xs k x1)
+(RULES
+  inv-packbin(nil) -> tp1(nil)
+  inv-packbin(y) -> tp2(cons(s1,ss))
+                    | inv-eval(id,y) -> eval(k,cons(Pair(t,n),nil)),
+                      inv-packbinsub_tail(t,n,nil,k) -> tp4(s1,nil,ss,id)
+
+  inv-packbinsub_tail(s1,nil,ss,id) -> tp2(s1,nil,ss,id)
+
+  inv-packbinsub_tail(u,x,ss,k) -> inv-packbinsub_tail(t,n,cons(s1,ss),k)
+                               | inv-inc(x) -> tp1(n),
+                                 du(single(u)) -> pair(t,s1))
+  inv-packbinsub_tail(s2,nil,ss,cont(k,t2,n)) -> inv-packbinsub_tail(t,n,cons(s1,ss),k)
+                               | du(pair(t2,s2)) -> pair(t,s1))
+
+  inv-eval(k,cons(Pair(t,n),nil)) -> tp2(k,cons(Pair(t,n),nil))
+  inv-eval(k,cons(Pair(t2,n),x)) -> inv-eval(cont(k,t2,n),x)
+
+  inv-inc(cons(0,x1)) -> tp1(cons(1,xs)) | inv-inc(x1) -> tp1(xs)
+  inv-inc(cons(0,nil)) -> tp1(nil)
+  inv-inc(cons(1,xs)) -> tp1(cons(0,xs))
+
+  du(single(x)) -> pair(x,x)
+  du(pair(x,y)) -> eqchk(eq(x,y))
+  eqchk(single(x)) -> single(x)
+  eqchk(eq(x,y)) -> pair(x,y)
+  eq(x,x) -> single(x)
+)

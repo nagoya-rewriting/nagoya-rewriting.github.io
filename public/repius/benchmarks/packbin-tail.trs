@@ -1,0 +1,28 @@
+(COMMENT
+  This is obtained from packbin.trs by transforming packbinsub into
+  tail recusion. 
+)
+(VAR x y s1 ss t n u t2 s2 xs k)
+(RULES
+  packbin(nil) -> nil
+  packbin(cons(s1,ss)) -> packbinsub_tail(s1,nil,ss,id)
+
+  packbinsub_tail(t,n,nil,k) -> eval(k,cons(Pair(t,n),nil))
+  packbinsub_tail(t,n,cons(s1,ss),k) -> packbinsub_tail(u,inc(n),ss,k)
+                               | du(pair(t,s1)) -> single(u)
+  packbinsub_tail(t,n,cons(s1,ss),k) -> packbinsub_tail(s2,nil,ss,cont(k,t2,n))
+                               | du(pair(t,s1)) -> pair(t2,s2)
+
+  eval(id,x) -> x
+  eval(cont(k,t2,n),x) -> eval(k,cons(Pair(t2,n),x))
+
+  inc(nil) -> cons(0,nil)
+  inc(cons(0,xs)) -> cons(1,xs)
+  inc(cons(1,xs)) -> cons(0,inc(xs))
+
+  du(single(x)) -> pair(x,x)
+  du(pair(x,y)) -> eqchk(eq(x,y))
+  eqchk(single(x)) -> single(x)
+  eqchk(eq(x,y)) -> pair(x,y)
+  eq(x,x) -> single(x)
+)

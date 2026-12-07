@@ -1,0 +1,6 @@
+(VAR x xs ys)
+(RULES
+  palindrome(xs) -> psub(xs,nil)
+  psub(nil,ys) -> ys
+  psub(cons(x,xs),ys) -> cons(x,psub(xs,cons(x,ys)))
+)

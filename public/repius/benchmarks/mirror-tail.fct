@@ -1,0 +1,28 @@
+(define (mirror xs)
+  (let ((y) (mirror_tail xs (make id)))
+    (return y)))
+
+(define (mirror_tail xs0 k)
+  (case xs0
+    ((nil) 
+      (let ((y) (eval k (make nil)))
+        (return y)))
+    ((cons x xs)
+      (let ((y) (mirror_tail xs (make cont k x)))
+        (return y)))))
+
+(define (eval f y)
+  (case f
+    ((id) (return y))
+    ((cont k x) 
+      (case (du (make tuple x))
+        ((tuple x1 x2)
+          (let ((z) (snoc y x1))
+            (let ((z1) (eval k (make cons x2 z)))
+              (return z1))))))))
+
+(define (snoc x y)
+  (case x
+    ((nil) (return (make cons y (make nil))))
+    ((cons x1 xs) (let ((z) (snoc xs y))
+                    (return (make cons x1 z))))))

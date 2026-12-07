@@ -1,0 +1,9 @@
+(VAR v3 v4 v2 x2 x1 x3 x n t cn k)
+(RULES
+  inv-eval(k,cons(close(cn),t)) -> tp2(k,cons(close(cn),t))
+  inv-eval(k,cons(open(n),x)) -> inv-eval(cont(k,n),x)
+  inv-prnxml_tail(n,x3,x1,id) -> tp4(n,x3,x1,id)
+  inv-prnxml_tail(n,x,x1,cont(k,n)) -> inv-prnxml_tail(cn,t,branch(n,x1,x2),k) | inv-eval(id,x) -> tp2(v2,cons(close(v4),v3)), inv-prnxml_tail(v4,v3,leaf,v2) -> tp4(cn,t,x2,id)
+  inv-printxml(cons(open(n),x)) -> tp1(branch(n,x1,x2)) | inv-eval(id,x) -> tp2(k,cons(close(cn),t)), inv-prnxml_tail(cn,t,leaf,k) -> tp4(n,x3,x1,id), inv-printxml(x3) -> tp1(x2)
+  inv-printxml(nil) -> tp1(leaf)
+)

@@ -1,0 +1,22 @@
+(* SML/NJ
+  datatype 'a Tuple = Tp1 of 'a | Tp2 of 'a * 'a;
+
+  fun du (Tp1(x)) = Tp2( x, x )
+    | du (Tp2(x,y)) = if x = y then Tp1(x) else Tp2(x,y);
+
+  fun snoc ([], y) = [y]
+    | snoc (x::xs, y) = x :: snoc (xs, y);
+
+  fun mirror [] = []
+    | mirror (x::xs) = 
+      case du (Tp1(x))
+	   of Tp2(y1,y2) => y1 :: snoc (mirror xs, y2);
+*)
+(VAR x xs y1 y2 y)
+(RULES
+  Mirror( Nil ) -> Nil
+  Mirror( Cons(x,xs) ) -> CaseMirror( Du( Tp1( x ) ), xs )
+  CaseMirror( Tp2(y1,y2), xs ) -> Cons( y1, Snoc( Mirror(xs), y2 ) )
+  Snoc( Nil, y ) -> Cons( y, Nil )
+  Snoc( Cons( x, xs ), y ) -> Cons( x, Snoc( xs, y ) )
+)

@@ -1,0 +1,12 @@
+(VAR k y x t x2 s x1)
+(RULES
+  inv-printsexp(x1) -> tp1(s) | inv-pcar(x1) -> tp2(nil,s)
+  inv-pcar(cons(left,x2)) -> tp2(t,node(x,y)) | inv-pcar(x2) -> tp2(x1,x), inv-pcdr_tail(x1) -> tp3(t,y,id)
+  inv-pcar(cons(str(x),t)) -> tp2(t,symbol(x))
+  inv-pcar(cons(left,cons(right,t))) -> tp2(t,bot)
+  inv-eval(x) -> tp2(id,x)
+  inv-pcdr_tail(x1) -> tp3(t,symbol(x),k) | inv-eval(x1) -> tp2(k,cons(dot,cons(str(x),cons(right,t))))
+  inv-pcdr_tail(x1) -> tp3(t,bot,k) | inv-eval(x1) -> tp2(k,cons(right,t))
+  inv-pcdr_tail(x1) -> tp3(t,node(x,y),k) | inv-pcdr_tail(x1) -> tp3(t,y,cont(k,x))
+  inv-eval(x2) -> tp2(cont(k,x),y) | inv-eval(x2) -> tp2(k,x1), inv-pcar(x1) -> tp2(y,x)
+)

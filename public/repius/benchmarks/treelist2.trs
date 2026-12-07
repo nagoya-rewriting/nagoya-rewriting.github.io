@@ -1,0 +1,35 @@
+(COMMENT by Naoki Nishida)
+(COMMENT
+  This is a variant of treelist.trs.
+)
+(COMMENT
+  fun inc [] = [0]
+    | inc (0::xs) = 1 :: xs
+    | inc (1::xs) = 0 :: inc xs;
+
+  datatype Tree = Leaf | Bin of Tree * Tree;
+
+  fun appendn ([], ys) = []::ys
+    | appendn (x::xs, ys) = 
+      let
+  	  val n::zs = appendn (xs,ys)
+      in
+  	  (inc n)::(x::zs)
+      end;
+
+  fun treelist Leaf = [[]]
+    | treelist (Bin(t1,t2)) = appendn (treelist(t1), treelist(t2));
+)
+(VAR t1 t2 u1 u2 n rs y x1 xs z)
+(RULES
+  treelist(leaf) -> cons(nil,nil)
+  treelist(bin(t1,t2)) -> appendn(treelist(t1),treelist(t2))
+
+  appendn(nil,y) -> cons(nil,y)
+  appendn(cons(x1,xs),y) -> cons(inc(n),cons(x1,z))
+                          | appendn(xs,y) -> cons(n,z)
+
+  inc(nil) -> cons(0,nil)
+  inc(cons(0,xs)) -> cons(1,xs)
+  inc(cons(1,xs)) -> cons(0,inc(xs))
+)

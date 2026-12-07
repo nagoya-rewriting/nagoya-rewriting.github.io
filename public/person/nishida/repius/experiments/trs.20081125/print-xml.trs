@@ -1,0 +1,10 @@
+(VAR x n x1 x2 n1 n2 cn t)
+(RULES
+  Printxml( x ) -> Prnxmlnil( x )
+  Prnxmlnil( Leaf ) -> Nil
+  Prnxmlnil( Branch(n,x1,x2) ) -> CasePrnxmlnil( Du( Tp1(n) ), x1, x2 )
+  CasePrnxmlnil( Tp2(n1,n2), x1, x2 ) -> Cons( Open(n2), Prnxml(n1,Prnxmlnil(x2),x1) )
+  Prnxml( cn, t, Leaf ) -> Cons( Close(cn), t )
+  Prnxml( cn, t, Branch(n,x1,x2) ) -> CasePrnxml( Du(Tp1(n)), cn, t, x1,x2)
+  CasePrnxml( Tp2(n1,n2), cn, t, x1,x2 ) -> Cons( Open(n2), Prnxml(n1,Prnxml(cn,t,x2),x1) )
+)

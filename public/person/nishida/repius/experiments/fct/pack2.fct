@@ -1,0 +1,14 @@
+(define (pack s)
+  (case s
+    ((nil) (return (make nil)))
+    ((cons c r) (let ((p l) (len c (make 1) r))
+                  (let ((y) (pack l))
+                    (return (make cons p y)))))))
+
+(define (len c n s)
+  (case s
+    ((nil) (return (make pair c n) (make nil)))
+    ((cons d r) (case (du (make tuple c d))
+                  ((tuple e) (let ((p t) (len e (make s n) r))
+                               (return p t)))
+                  ((tuple e f) (return (make pair e n) (make cons f r)))))))

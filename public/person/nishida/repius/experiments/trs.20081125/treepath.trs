@@ -1,0 +1,7 @@
+(VAR t p ps l r c1 c2)
+(RULES
+  Treepaths( t ) -> Paths( t, Nil, Nil )
+  Paths( Leaf, p, ps ) -> Cons( p, ps )
+  Paths( Bin( l,r ),p,ps) -> CasePaths( Du( Tp1( p ) ), l,r,ps)
+  CasePaths( Tp2(c1,c2), l,r,ps) -> Paths( l, Cons(0,c2),Paths(r,Cons(S(0),c1),ps) )
+)

@@ -1,0 +1,39 @@
+%%%%%%%% INPUT TRS %%%%%%%%
+(VAR v_2 v_3 v_1 ys xs y x)
+(RULES
+  invinvdouble(xs) -> U2(id(nil), xs)
+  U2(tp1(xs), xs) -> tp1(nil)
+  invinvdouble(xs) -> U3(id(xs), xs)
+  U3(tp1(cons(y, ys)), xs) -> U4(invinvdouble(ys), y, ys, xs)
+  U4(tp1(v_1), y, ys, xs) -> U5(du(tp1(y)), v_1, y, ys, xs)
+  U5(tp2(v_2, v_3), v_1, y, ys, xs) -> tp1(cons(v_2, cons(v_3, v_1)))
+  id(x) -> tp1(x)
+  du(tp1(x)) -> tp2(x, x)
+  du(tp2(x, y)) -> eqchk(eq(x, y))
+  eqchk(tp1(x)) -> tp1(x)
+  eqchk(eq(x, y)) -> tp2(x, y)
+  eq(x, x) -> tp1(x)
+)
+%%%%%%%% TRY COMPLETION %%%%%%%%
+# Check SN of input TRS: ok
+=== 0 step (preprocess) ===
+(VAR v_2 v_3 v_1 ys xs y x)
+(RULES
+  U2(tp1(xs), xs) -> tp1(nil)
+  invinvdouble(xs) -> U3(id(xs), xs)
+  U3(tp1(cons(y, ys)), xs) -> U4(invinvdouble(ys), y, ys, xs)
+  U4(tp1(v_1), y, ys, xs) -> U5(du(tp1(y)), v_1, y, ys, xs)
+  U5(tp2(v_2, v_3), v_1, y, ys, xs) -> tp1(cons(v_2, cons(v_3, v_1)))
+  id(x) -> tp1(x)
+  du(tp1(x)) -> tp2(x, x)
+  du(tp2(x, y)) -> eqchk(eq(x, y))
+  eqchk(tp1(x)) -> tp1(x)
+  eqchk(eq(x, y)) -> tp2(x, y)
+  eq(x, x) -> tp1(x)
+)
+E = CP_e(R) =
+[ U2(id(nil), xs_1) = U3(id(xs_1), xs_1) ]
+=== 1 step ===
+(no orientable rule!)
+%%%%%%%% NOTES %%%%%%%%
+1 times to call AProVE.

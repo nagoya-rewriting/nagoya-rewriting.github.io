@@ -1,0 +1,40 @@
+(COMMENT from Gluck and Kawabe's paper)
+(COMMENT
+  The function pack-bin is another version of run-length encoding. It
+  uses binary representation for numbers.  
+)
+(COMMENT
+  fun inc [] = [0]
+    | inc (0::xs) = 1 :: xs
+    | inc (1::xs) = 0 :: inc xs;
+
+  datatype Nat = One | Suc of Nat;
+
+  fun packbinsub t n [] = (t,n)::nil
+    | packbinsub t n (s1::ss) = if t = s1 then packbinsub t (inc n) ss
+                                else (t,n)::packbinsub s1 [] ss;
+
+  fun packbin [] = []
+    | packbin (s1::ss) = packbinsub s1 [] ss;
+)
+(VAR x y s1 ss t n u t2 s2 xs)
+(RULES
+  packbin(nil) -> nil
+  packbin(cons(s1,ss)) -> packbinsub(s1,nil,ss)
+
+  packbinsub(t,n,nil) -> cons(Pair(t,n),nil)
+  packbinsub(t,n,cons(s1,ss)) -> packbinsub(u,inc(n),ss)
+                               | du(pair(t,s1)) -> single(u)
+  packbinsub(t,n,cons(s1,ss)) -> cons(Pair(t2,n),packbinsub(s2,nil,ss))
+                               | du(pair(t,s1)) -> pair(t2,s2)
+
+  inc(nil) -> cons(0,nil)
+  inc(cons(0,xs)) -> cons(1,xs)
+  inc(cons(1,xs)) -> cons(0,inc(xs))
+
+  du(single(x)) -> pair(x,x)
+  du(pair(x,y)) -> eqchk(eq(x,y))
+  eqchk(single(x)) -> single(x)
+  eqchk(eq(x,y)) -> pair(x,y)
+  eq(x,x) -> single(x)
+)

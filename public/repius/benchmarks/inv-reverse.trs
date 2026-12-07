@@ -1,0 +1,10 @@
+(COMMENT
+  This is obtained by applying repius 1.0 to reverse.trs.
+)
+(VAR x xs ys)
+(RULES
+  inv-reverse(ys) -> tp1(xs) | inv-rev(nil,ys) -> tp2(xs,nil)
+  inv-rev(xs,nil) -> tp2(xs,nil)
+  inv-rev(xs,cons(x,ys)) -> inv-rev(cons(x,xs),ys)
+)
+

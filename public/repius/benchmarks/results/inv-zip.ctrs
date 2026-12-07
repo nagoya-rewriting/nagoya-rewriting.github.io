@@ -1,0 +1,5 @@
+(VAR xs ys zs x y)
+(RULES
+  inv-zip(nil) -> tp2(nil,nil)
+  inv-zip(cons(tp2(x,y),zs)) -> tp2(cons(x,xs),cons(y,ys)) | inv-zip(zs) -> tp2(xs,ys)
+)

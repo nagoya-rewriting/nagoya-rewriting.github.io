@@ -1,0 +1,14 @@
+(COMMENT
+  This is obtained from unbin.trs by transforming unbin into tail
+  recusion. 
+)
+(VAR b v u xs x k)
+(RULES
+  unbin(u) -> ub_tail(u,nil,id)
+  ub_tail(one,b,k) -> eval(k,b)
+  ub_tail(suc(v),b,k) -> ub_tail(v,inc(b),k)
+  eval(id,x) -> x
+  inc(nil) -> cons(0,nil)
+  inc(cons(0,xs)) -> cons(1,xs)
+  inc(cons(1,xs)) -> cons(0,inc(xs))
+)

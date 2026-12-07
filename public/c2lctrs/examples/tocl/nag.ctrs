@@ -1,0 +1,51 @@
+THEORY ints;
+LOGIC QF_LIA;
+SOLVER internal;
+
+SIGNATURE
+  up: Int * Int => result_up;
+  ret_up: Int * Int => result_up;
+  input: Int => result_input;
+  ret_input: Int * Int => result_input;
+  nag: Int => result_nag;
+  u_1: Int * Int => result_nag;
+  u_2: Int * Int * Int => result_nag;
+  u_3: Int * Int * Int * result_input => result_nag;
+  u_4: Int * Int * Int * Int => result_nag;
+  err_nag: result_nag;
+  u_5: Int * Int * Int => result_nag;
+  u_6: Int * Int * Int * result_up => result_nag;
+  u_7: Int * Int * Int * Int => result_nag;
+  u_8: Int * Int * Int * Int => result_nag;
+  u_9: Int * Int * Int => result_nag;
+  u_10: Int * Int => result_nag;
+  u_11: Int * Int => result_nag;
+  u_12: Int * Int => result_nag;
+  u_13: Int => result_nag;
+  ret_nag: Int => result_nag;
+  !INTEGER;
+
+RULES
+  up(b, k_1) -> ret_up(b, k_1);
+  input(b) -> ret_input(b, 0);
+  nag(b) -> u_1(b, 0);
+  u_1(b, i_3) -> u_2(b, i_3, rnd_1)  [(i_3 < 10)];
+  u_2(b, i_3, k_4) -> u_3(b, i_3, k_4, input(b));
+  u_3(b, i_3, k_4, ret_input(w_3, w_2)) -> u_4(w_3, i_3, k_4, w_2);
+  u_3(b, i_3, k_4, err_input) -> err_nag;
+  u_4(b, i_3, k_4, w_2) -> u_5(b, i_3, w_2);
+  u_5(b, i_3, k_4) -> u_6(b, i_3, k_4, up(b, k_4));
+  u_6(b, i_3, k_4, ret_up(w_5, w_4)) -> u_7(w_5, i_3, k_4, w_4);
+  u_6(b, i_3, k_4, err_up) -> err_nag;
+  u_7(b, i_3, k_4, w_4) -> u_8(b, i_3, k_4, w_4);
+  u_8(b, i_3, k_4, w_6) -> u_9(b, i_3, k_4);
+  u_9(b, i_3, k_4) -> u_10(b, i_3);
+  u_10(b, i_3) -> u_11(b, i_3);
+  u_11(b, i_3) -> u_12(b, (i_3 + 1));
+  u_12(b, i_3) -> u_1(b, i_3);
+  u_1(b, i_3) -> u_13(b)  [(i_3 >= 10)];
+  u_13(b) -> ret_nag(b);
+
+QUERY print-simplification [up input nag]
+
+END OF FILE

@@ -1,0 +1,21 @@
+(COMMENT from Gluck and Kawabe's paper)
+(COMMENT
+  Like double, the function mirror duplicates each element in the
+  given list. But the duplicated elements are appended in the reverse
+  order to the end of the list. For example, mirror([A,B,C]) =
+  [A,B,C,C,B,A]. 
+)
+(COMMENT
+  fun snoc ([], y) = [y]
+    | snoc (x::xs, y) = x :: snoc (xs, y);
+
+  fun mirror [] = []
+    | mirror (x::xs) = x :: snoc (mirror xs, x);
+)
+(VAR x xs y)
+(RULES
+  mirror(nil) -> nil
+  mirror(cons(x,xs)) -> cons(x,snoc(mirror(xs),x))
+  snoc(nil,y) -> cons(y,nil)
+  snoc(cons(x,xs),y) -> cons(x,snoc(xs,y))
+)

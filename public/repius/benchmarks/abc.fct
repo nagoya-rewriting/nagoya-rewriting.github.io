@@ -1,0 +1,24 @@
+(define (f xs)
+  (let ((ys) (g xs (make nil)))
+    (return ys)))
+
+(define (g xs ys)
+  (case xs
+    ((nil) (return ys))
+    ((cons x1 xs1) 
+      (case xs1
+        ((nil)
+          (case x1
+            ((0) (return (make cons (make a) ys)))
+            ((1) (return (make cons (make b) ys)))))
+        ((cons x2 xs2)
+          (case x1
+            ((0)
+              (case x2
+                ((0) (let ((zs) (g (make cons (make 0) xs2) ys))
+                       (return (make cons (make a) zs))))
+                ((1) (let ((zs) (g xs2 (make cons (make b) ys)))
+                       (return (make cons (make c) zs))))))
+            ((1)
+              (let ((zs) (g (make cons x2 xs2) (make cons (make b) ys)))
+                (return zs)))))))))

@@ -1,0 +1,90 @@
+%%%%%%%% INPUT TRS %%%%%%%%
+(VAR y1 v_2 y2 xs v_1 y x)
+(RULES
+  InvMirror(Nil) -> Tp1(Nil)
+  InvMirror(v_2) -> U_1(InvCaseMirror(v_2), v_2)
+  U_1(Tp2(v_1, xs), v_2) -> U_2(Du(v_1), v_2, v_1, xs)
+  U_2(Tp1(x), v_2, v_1, xs) -> Tp1(Cons(x, xs))
+  InvCaseMirror(Cons(y1, v_2)) -> U_3(InvSnoc(v_2), y1, v_2)
+  U_3(Tp2(v_1, y2), y1, v_2) -> U_4(InvMirror(v_1), y1, v_2, v_1, y2)
+  U_4(Tp1(xs), y1, v_2, v_1, y2) -> Tp2(Tp2(y1, y2), xs)
+  InvSnoc(Cons(y, Nil)) -> Tp2(Nil, y)
+  InvSnoc(Cons(x, v_1)) -> U_5(InvSnoc(v_1), x, v_1)
+  U_5(Tp2(xs, y), x, v_1) -> Tp2(Cons(x, xs), y)
+  Du(Tp1(x)) -> Tp2(x, x)
+  Du(Tp2(x, y)) -> EqChk(EQ(x, y))
+  EqChk(Tp1(x)) -> Tp1(x)
+  EqChk(EQ(x, y)) -> Tp2(x, y)
+  EQ(x, x) -> Tp1(x)
+)
+%%%%%%%% TRY COMPLETION %%%%%%%%
+# Check SN of input TRS: ok
+=== 0 step (preprocess) ===
+(VAR y1 v_2 y2 xs v_1 y x)
+(RULES
+  InvMirror(v_2) -> U_1(InvCaseMirror(v_2), v_2)
+  U_1(Tp2(v_1, xs), v_2) -> U_2(Du(v_1), v_2, v_1, xs)
+  U_2(Tp1(x), v_2, v_1, xs) -> Tp1(Cons(x, xs))
+  InvCaseMirror(Cons(y1, v_2)) -> U_3(InvSnoc(v_2), y1, v_2)
+  U_3(Tp2(v_1, y2), y1, v_2) -> U_4(InvMirror(v_1), y1, v_2, v_1, y2)
+  U_4(Tp1(xs), y1, v_2, v_1, y2) -> Tp2(Tp2(y1, y2), xs)
+  InvSnoc(Cons(x, v_1)) -> U_5(InvSnoc(v_1), x, v_1)
+  U_5(Tp2(xs, y), x, v_1) -> Tp2(Cons(x, xs), y)
+  Du(Tp1(x)) -> Tp2(x, x)
+  Du(Tp2(x, y)) -> EqChk(EQ(x, y))
+  EqChk(Tp1(x)) -> Tp1(x)
+  EqChk(EQ(x, y)) -> Tp2(x, y)
+  EQ(x, x) -> Tp1(x)
+)
+CP =
+[ Tp1(Nil) = U_1(InvCaseMirror(Nil), Nil),
+  Tp2(Nil, x) = U_5(InvSnoc(Nil), x, Nil),
+  Tp1(x_1) = Tp2(x_1, x_1) ]
+=== 1 step ===
+(Selected Equation): U_1(InvCaseMirror(Nil), Nil) -> Tp1(Nil)
+(VAR y1 v_2 y2 xs v_1 y x)
+(RULES
+  InvMirror(v_2) -> U_1(InvCaseMirror(v_2), v_2)
+  U_1(Tp2(v_1, xs), v_2) -> U_2(Du(v_1), v_2, v_1, xs)
+  U_2(Tp1(x), v_2, v_1, xs) -> Tp1(Cons(x, xs))
+  InvCaseMirror(Cons(y1, v_2)) -> U_3(InvSnoc(v_2), y1, v_2)
+  U_3(Tp2(v_1, y2), y1, v_2) -> U_4(U_1(InvCaseMirror(v_1), v_1), y1, v_2, v_1, y2)
+  U_4(Tp1(xs), y1, v_2, v_1, y2) -> Tp2(Tp2(y1, y2), xs)
+  InvSnoc(Cons(x, v_1)) -> U_5(InvSnoc(v_1), x, v_1)
+  U_5(Tp2(xs, y), x, v_1) -> Tp2(Cons(x, xs), y)
+  Du(Tp1(x)) -> Tp2(x, x)
+  Du(Tp2(x, y)) -> Tp2(x, y)
+  EqChk(Tp1(x)) -> Tp1(x)
+  EqChk(EQ(x, y)) -> Tp2(x, y)
+  EQ(x, x) -> Tp1(x)
+  U_1(InvCaseMirror(Nil), Nil) -> Tp1(Nil)
+)
+E =
+[ U_5(InvSnoc(Nil), x, Nil) = Tp2(Nil, x),
+  Tp1(x_1) = Tp2(x_1, x_1) ]
+=== 2 step ===
+(Selected Equation): U_5(InvSnoc(Nil), x, Nil) -> Tp2(Nil, x)
+(VAR y1 v_2 y2 xs v_1 y x)
+(RULES
+  InvMirror(v_2) -> U_1(InvCaseMirror(v_2), v_2)
+  U_1(Tp2(v_1, xs), v_2) -> U_2(Du(v_1), v_2, v_1, xs)
+  U_2(Tp1(x), v_2, v_1, xs) -> Tp1(Cons(x, xs))
+  InvCaseMirror(Cons(y1, v_2)) -> U_3(InvSnoc(v_2), y1, v_2)
+  U_3(Tp2(v_1, y2), y1, v_2) -> U_4(U_1(InvCaseMirror(v_1), v_1), y1, v_2, v_1, y2)
+  U_4(Tp1(xs), y1, v_2, v_1, y2) -> Tp2(Tp2(y1, y2), xs)
+  InvSnoc(Cons(x, v_1)) -> U_5(InvSnoc(v_1), x, v_1)
+  U_5(Tp2(xs, y), x, v_1) -> Tp2(Cons(x, xs), y)
+  Du(Tp1(x)) -> Tp2(x, x)
+  Du(Tp2(x, y)) -> Tp2(x, y)
+  EqChk(Tp1(x)) -> Tp1(x)
+  EqChk(EQ(x, y)) -> Tp2(x, y)
+  EQ(x, x) -> Tp1(x)
+  U_1(InvCaseMirror(Nil), Nil) -> Tp1(Nil)
+  U_5(InvSnoc(Nil), x, Nil) -> Tp2(Nil, x)
+)
+E =
+[ Tp1(x_1) = Tp2(x_1, x_1) ]
+=== 3 step ===
+(no orientable rule!)
+%%%%%%%% NOTES %%%%%%%%
+3 times to call AProVE.

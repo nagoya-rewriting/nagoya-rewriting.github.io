@@ -1,0 +1,32 @@
+(define (printxml x)
+  (let ((z) (printxml_tail x (make id)))
+    (return z)))
+
+(define (printxml_tail n0 k)
+  (case n0
+    ((leaf)
+      (let ((z) (eval k (make nil)))
+        (return z)))
+    ((branch n x1 x2)
+      (let ((z) (printxml_tail x2 (make cont k n x1)))
+        (return z)))))
+
+(define (prnxml cn t n0)
+  (case n0
+    ((leaf) (return (make cons (make close cn) t)))
+    ((branch n x1 x2)
+      (let ((z1) (prnxml cn t x2))
+        (case (du (make tuple n))
+          ((tuple n1 n2)
+            (let ((z2) (prnxml n1 z1 x1))
+              (return (make cons (make open n2) z2)))))))))
+
+(define (eval f x)
+  (case f
+    ((id) (return x))
+    ((cont k n x1)
+      (case (du (make tuple n))
+        ((tuple n1 n2)
+          (let ((w) (prnxml n1 x x1))
+            (let ((z) (eval (make cons (make open n2) w)))
+              (return z))))))))

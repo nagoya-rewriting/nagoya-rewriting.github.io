@@ -1,0 +1,14 @@
+(COMMENT from Gluck and Kawabe's paper)
+(COMMENT
+  Given a list and an element, the function snoc appends the element
+  to the end of the list. For example, snoc([A,B],C) = [A,B,C]. 
+)
+(COMMENT
+  fun snoc ([], y) = [y]
+    | snoc (x::xs, y) = x :: snoc (xs, y);
+)
+(VAR y x xs)
+(RULES
+  snoc(nil,y) -> cons(y,nil)
+  snoc(cons(x,xs),y) -> cons(x,snoc(xs,y))
+)

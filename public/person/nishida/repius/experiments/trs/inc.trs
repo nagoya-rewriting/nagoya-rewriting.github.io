@@ -1,0 +1,11 @@
+(* SML/NJ
+  fun inc [] = [0]
+    | inc (0::xs) = 1 :: xs
+    | inc (1::xs) = 0 :: inc xs;
+*)
+(VAR xs)
+(RULES
+  Inc( Nil ) -> Cons( 0, Nil )
+  Inc( Cons(0,xs) ) -> Cons( 1, xs )
+  Inc( Cons(1,xs) ) -> Cons( 0, Inc( xs ) )
+)

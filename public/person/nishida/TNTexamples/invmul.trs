@@ -1,0 +1,12 @@
+(COMMENT inverse of multiplication)
+(VAR z x y v_1)
+(RULES
+  invmul(0) -> tp2(0, y)
+  invmul(0) -> tp2(x, 0)
+  invmul(S(z)) -> u_1(invadd(z), z)
+  u_1(tp2(w, y), z) -> u_2(invmul(w), z, w, y)
+  u_2(tp2(x, S(y)), z, w, y) -> tp2(S(x), S(y))
+  invadd(y) -> tp2(0, y)
+  invadd(S(w)) -> u_3(invadd(w), w)
+  u_3(tp2(x, y), w) -> tp2(S(x), y)
+)

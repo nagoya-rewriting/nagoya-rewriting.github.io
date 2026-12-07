@@ -1,0 +1,8 @@
+(VAR ws v2 k y xs x)
+(RULES
+  inv-snoc(x) -> tp2(xs,y) | inv-apply(id,x) -> tp2(k,cons(v2,nil)), inv-snoc_df(nil,v2,k) -> tp3(xs,y,id)
+  inv-apply(k,cons(y,nil)) -> tp2(k,cons(y,nil))
+  inv-apply(k,cons(x,ws)) -> inv-apply(app(k,x),ws)
+  inv-snoc_df(xs,y,id) -> tp3(xs,y,id)
+  inv-snoc_df(xs,y,app(k,x)) -> inv-snoc_df(cons(x,xs),y,k)
+)

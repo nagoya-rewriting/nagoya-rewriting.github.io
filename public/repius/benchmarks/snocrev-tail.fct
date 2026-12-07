@@ -1,0 +1,26 @@
+(define (snocrev xs)
+  (let ((x) (snocrev_tail xs (make id)))
+    (return x)))
+
+(define (snocrev_tail xs0 k)
+  (case xs0
+    ((nil) 
+      (let ((y) (eval k (make nil)))
+        (return y)))
+    ((cons x xs)
+      (let ((y) (snocrev_tail xs (make cont k x)))
+        (return y)))))
+
+(define (snoc x y)
+  (case x
+    ((nil) (return (make cons y (make nil))))
+    ((cons x1 xs) (let ((z) (snoc xs y))
+                    (return (make cons x1 z))))))
+
+(define (eval f y)
+    (case f
+      ((id) (return y))
+      ((cont k x) 
+        (let ((z) (snoc y x))
+          (let ((z2) (eval k z))
+            (return z2))))))

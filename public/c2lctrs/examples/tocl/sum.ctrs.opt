@@ -1,0 +1,16 @@
+
+THEORY ints;
+LOGIC QF_LIA;
+SOLVER internal;
+
+SIGNATURE
+  ret_sum : Int => result_sum ;
+  sum : Int => result_sum ;
+  u_2 : Int * Int * Int => result_sum ;
+  !INTEGER : Int ;
+
+RULES
+  sum(x_1) -> u_2(x_1, 0, 1) ;
+  u_2(x_1, z_2, i_3) -> u_2(x_1, z_2 + i_3, i_3 + 1) [i_3 <= x_1] ;
+  u_2(x_1, z_2, i_3) -> ret_sum(z_2) [i_3 > x_1] ;
+

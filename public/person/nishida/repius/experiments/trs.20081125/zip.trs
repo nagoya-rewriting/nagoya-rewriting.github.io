@@ -1,0 +1,5 @@
+(VAR x1 xs y1 ys)
+(RULES
+  Zip( Nil, Nil ) -> Nil
+  Zip( Cons(x1,xs), Cons(y1,ys) ) -> Cons(Tup2(x1,y1),Zip(xs,ys))
+)

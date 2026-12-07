@@ -1,0 +1,14 @@
+(COMMENT
+  This is obtained from printxml.trs by transforming printxml into
+  tail recusion, with selecting inner calls of prnxml.
+)
+(VAR x y n x1 x2 n1 n2 cn t k)
+(RULES
+  printxml(leaf) -> nil
+  printxml(branch(n,x1,x2)) -> cons(open(n),prnxml_tail(n,printxml(x2),x1,id))
+
+  prnxml_tail(cn,t,leaf,k) -> eval(k,cons(close(cn),t))
+  prnxml_tail(cn,t,branch(n,x1,x2),k) -> prnxml_tail(cn,t,x2,cont(k,n,x1))
+  eval(id,x) -> x
+  eval(cont(k,n,x1),x) -> eval(k,cons(open(n),prnxml_tail(n,x,x1,id)))
+)

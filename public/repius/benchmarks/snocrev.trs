@@ -1,0 +1,20 @@
+(COMMENT from Gluck and Kawabe's paper)
+(COMMENT
+  This is another version of list reversing function. The function
+  snocrev makes use of snoc to append each element to the end of a
+  list. 
+)
+(COMMENT
+  fun snoc ([], y) = [y]
+    | snoc (x::xs, y) = x :: snoc (xs, y);
+
+  fun snocrev [] = []
+    | snocrev (x::xs) = snoc (snocrev xs , x);
+)
+(VAR y x xs )
+(RULES
+  snoc(nil,y) -> cons(y,nil)
+  snoc(cons(x,xs),y) -> cons(x,snoc(xs,y))
+  snocrev(nil) -> nil
+  snocrev(cons(x,xs)) -> snoc(snocrev(xs),x)
+)

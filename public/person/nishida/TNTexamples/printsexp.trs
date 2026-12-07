@@ -1,0 +1,11 @@
+(VAR s t x y)
+(RULES
+  printsexp( s ) -> pcar( nil, s )
+  pcar( t, symbol(x) ) -> cons( str(x), t )
+  pcar( t, nil ) -> cons( left, cons( right, t ) )
+  pcar( t, cons(x,y) ) -> cons( left, pcar( pcdr( t, y ), x ))
+  pcdr( t, symbol(x) ) -> cons( dot, cons( str(x), cons( right, t )))
+  pcdr( t, nil ) -> cons( right, t )
+  pcdr( t, cons(x,y) ) -> pcar( pcdr( t, y ), x )
+)
+(COMMENT example for program inversion shown by Kawabe and Gluck)

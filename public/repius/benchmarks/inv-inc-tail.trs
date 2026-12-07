@@ -1,0 +1,10 @@
+(VAR v2 k xs x)
+(RULES
+  inv-inc(x) -> tp1(xs) | inv-eval(id,x) -> tp2(k,cons(0,nil)), inv-inc_tail(nil,k) -> tp2(xs,id)
+  inv-inc(x) -> tp1(xs) | inv-eval(id,x) -> tp2(k,cons(1,v2)), inv-inc_tail(cons(0,v2),k) -> tp2(xs,id)
+  inv-eval(k,cons(1,xs)) -> tp2(k,cons(1,xs))
+  inv-eval(k,cons(0,nil)) -> tp2(k,cons(0,nil))
+  inv-eval(k,cons(0,x)) -> inv-eval(cont(k),x)
+  inv-inc_tail(xs,id) -> tp2(xs,id)
+  inv-inc_tail(xs,cont(k)) -> inv-inc_tail(cons(1,xs),k)
+)

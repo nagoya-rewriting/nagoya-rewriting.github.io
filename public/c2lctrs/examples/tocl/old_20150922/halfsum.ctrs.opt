@@ -1,0 +1,14 @@
+SIGNATURE
+  halfsum : Int => result_halfsum ;
+  ret_halfsum : Int => result_halfsum ;
+  u_3 : Int * Int * Int => result_halfsum ;
+  u_4 : Int * Int * Int => result_halfsum ;
+  !INTEGER : Int ;
+
+RULES
+  u_3(thold_1, ret_2, d_3) -> ret_halfsum(0) [d_3 >= 100000] ;
+  u_4(thold_1, ret_2, d_3) -> u_3(thold_1, ret_2, d_3 * 2) [ret_2 <= thold_1] ;
+  u_4(thold_1, ret_2, d_3) -> ret_halfsum(ret_2) [ret_2 > thold_1] ;
+  u_3(thold_1, ret_2, d_3) -> u_4(thold_1, ret_2 + 1 div d_3, d_3) [d_3 < 100000] ;
+  halfsum(thold_1) -> u_3(thold_1, 0, 2) ;
+

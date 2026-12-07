@@ -1,0 +1,10 @@
+(* SML/NJ
+  fun double [] = []
+    | double (x::xs) = x :: x :: double xs;
+*)
+(VAR xs y ys)
+(RULES
+  double( xs ) -> case xs
+                    of nil => nil
+		     | cons( y, ys ) => cons( y, cons( y, double( ys )  ) )
+)

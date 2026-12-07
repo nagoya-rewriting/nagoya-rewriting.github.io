@@ -1,0 +1,12 @@
+(VAR xs x ys zs)
+(RULES
+  f(xs) -> g(xs,nil,nil)
+  g(nil,ys,zs) -> h(ys,zs)
+  g(cons(x,nil),ys,zs) -> h(cons(x,ys),zs)
+  g(cons(0,cons(0,xs)),ys,zs) -> g(cons(0,xs),ys,cons(C_a,zs))
+  g(cons(0,cons(1,xs)),ys,zs) -> g(xs,cons(b,ys),cons(C_c,zs))
+  g(cons(1,cons(x,xs)),ys,zs) -> g(cons(x,xs),cons(b,ys),zs)
+  h(ys,nil) -> ys
+  h(ys,cons(C_a,zs)) -> h(cons(a,ys),zs)
+  h(ys,cons(C_b,zs)) -> h(cons(c,ys),zs)
+)

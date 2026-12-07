@@ -1,0 +1,9 @@
+(VAR x b u v xs ys)
+(RULES
+  inv-unbin(b) -> tp1(u) | inv-ub(1,b) -> tp1(u)
+  inv-ub(u,nil) -> tp1(u)
+  inv-ub(v,x) -> inv-ub(s(v),b) | inv-inc(x) -> tp1(b)
+  inv-inc(cons(0,nil)) -> tp1(nil)
+  inv-inc(cons(1,xs)) -> tp1(cons(0,xs))
+  inv-inc(cons(0,ys)) -> tp1(cons(1,xs)) | inv-inc(ys) -> tp1(xs)
+)

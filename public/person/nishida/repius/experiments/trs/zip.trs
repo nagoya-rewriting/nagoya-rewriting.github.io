@@ -1,0 +1,9 @@
+(* SML/NJ
+  fun zip ([],[]) = []
+    | zip (x::xs, y::ys) = (x,y) :: zip (xs,ys);
+*)
+(VAR x xs y ys)
+(RULES
+  Zip( Nil, Nil ) -> Nil
+  Zip( Cons(x,xs), Cons(y,ys) ) -> Cons(Tup2(x,y),Zip(xs,ys))
+)

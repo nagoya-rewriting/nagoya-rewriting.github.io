@@ -1,0 +1,27 @@
+%%%%%%%% INPUT TRS %%%%%%%%
+(VAR t s1 u v_2 s2 ss t2 n v_1 xs y x)
+(RULES
+  invPackbin(Nil) -> id(Nil)
+  invPackbin(v_1) -> U2(invSub(v_1, Nil), v_1)
+  U2(tp2(s1, ss), v_1) -> id(Cons(s1, ss))
+  invSub(Cons(Pair(t, n), Nil), n) -> id(tp2(t, Nil))
+  invSub(v_1, n) -> U3(invCaseSub(v_1, n), v_1, n)
+  U3(tp2(du(tp2(t, s1)), ss), v_1, n) -> id(tp2(t, Cons(s1, ss)))
+  invCaseSub(v_2, n) -> U4(Inc_1(n), v_2, n)
+  U4(v_1, v_2, n) -> U5(invSub(v_2, v_1), v_1, v_2, n)
+  U5(tp2(u, ss), v_1, v_2, n) -> id(tp2(tp1(u), ss))
+  invCaseSub(Cons(Pair(t2, n), v_1), n) -> U6(invSub(v_1, Nil), t2, v_1, n)
+  U6(tp2(s2, ss), t2, v_1, n) -> id(tp2(tp2(t2, s2), ss))
+  Inc_1(Nil) -> id(Cons(0, Nil))
+  Inc_1(Cons(0, xs)) -> id(Cons(1, xs))
+  Inc_1(Cons(1, xs)) -> U7(Inc_1(xs), xs)
+  U7(v_1, xs) -> id(Cons(0, v_1))
+  id(x) -> x
+  du(tp1(x)) -> tp2(x, x)
+  du(tp2(x, y)) -> eqchk(eq(x, y))
+  eqchk(tp1(x)) -> tp1(x)
+  eqchk(eq(x, y)) -> tp2(x, y)
+  eq(x, x) -> tp1(x)
+)
+%%%%%%%% TRY COMPLETION %%%%%%%%
+This TRS may NOT be SN.

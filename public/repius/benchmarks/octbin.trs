@@ -1,0 +1,42 @@
+(COMMENT from Gluck and Kawabe's paper)
+(COMMENT
+  The function octbin converts octal natural numbers into binary
+  natural numbers. As in the example of inc, octal numbers are
+  represented by reverse lists of octal digits ending with non-zero
+  digit. For example, we write octal number 372 as (2 7 . 3).  
+)
+(COMMENT
+  fun octbin [1]  = []
+    | octbin [2]  = [0,1]
+    | octbin [3]  = [1,1]
+    | octbin [4]  = [0,0,1]
+    | octbin [5]  = [1,0,1]
+    | octbin [6]  = [0,1,1]
+    | octbin [7]  = [1,1,1]
+    | octbin (0::xs) = 0 :: 0 :: 0 :: octbin xs
+    | octbin (1::xs) = 1 :: 0 :: 0 :: octbin xs
+    | octbin (2::xs) = 0 :: 1 :: 0 :: octbin xs
+    | octbin (3::xs) = 1 :: 1 :: 0 :: octbin xs
+    | octbin (4::xs) = 0 :: 0 :: 1 :: octbin xs
+    | octbin (5::xs) = 1 :: 0 :: 1 :: octbin xs
+    | octbin (6::xs) = 0 :: 1 :: 1 :: octbin xs
+    | octbin (7::xs) = 1 :: 1 :: 1 :: octbin xs;
+)
+(VAR xs x)
+(RULES
+  octbin(cons(1,nil)) -> nil
+  octbin(cons(2,nil)) -> cons(0,nil)
+  octbin(cons(3,nil)) -> cons(1,nil)
+  octbin(cons(4,nil)) -> cons(0,cons(0,nil))
+  octbin(cons(5,nil)) -> cons(1,cons(0,nil))
+  octbin(cons(6,nil)) -> cons(0,cons(1,nil))
+  octbin(cons(7,nil)) -> cons(1,cons(1,nil))
+  octbin(cons(0,cons(x,xs))) -> cons(0,cons(0,cons(0,octbin(cons(x,xs)))))
+  octbin(cons(1,cons(x,xs))) -> cons(1,cons(0,cons(0,octbin(cons(x,xs)))))
+  octbin(cons(2,cons(x,xs))) -> cons(0,cons(1,cons(0,octbin(cons(x,xs)))))
+  octbin(cons(3,cons(x,xs))) -> cons(1,cons(1,cons(0,octbin(cons(x,xs)))))
+  octbin(cons(4,cons(x,xs))) -> cons(0,cons(0,cons(1,octbin(cons(x,xs)))))
+  octbin(cons(5,cons(x,xs))) -> cons(1,cons(0,cons(1,octbin(cons(x,xs)))))
+  octbin(cons(6,cons(x,xs))) -> cons(0,cons(1,cons(1,octbin(cons(x,xs)))))
+  octbin(cons(7,cons(x,xs))) -> cons(1,cons(1,cons(1,octbin(cons(x,xs)))))
+)

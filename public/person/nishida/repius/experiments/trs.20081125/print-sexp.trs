@@ -1,0 +1,10 @@
+(VAR s t x y)
+(RULES
+  Printsexp( s ) -> Pcar( Nil, s )
+  Pcar( t, Symbol(x) ) -> Cons( Symbol(x), t )
+  Pcar( t, Nil ) -> Cons( Left, Cons( Right, t ) )
+  Pcar( t, Cons(x,y) ) -> Cons( Left, Pcar( Pcdr( t, y ), x ))
+  Pcdr( t, Symbol(x) ) -> Cons( Dot, Cons( Symbol(x), Cons( Right, t )))
+  Pcdr( t, Nil ) -> Cons( Right, t )
+  Pcdr( t, Cons(x,y) ) -> Pcar( Pcdr( t, y ), x )
+)

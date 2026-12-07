@@ -1,0 +1,17 @@
+(COMMENT
+  This is obtained from printsexp.trs by transforming pcdr into tail
+  recusion. 
+)
+(VAR s t x y k)
+(RULES
+  printsexp(s) -> pcar(nil,s)
+  pcar(t,symbol(x)) -> cons(str(x),t)
+  pcar(t,bot) -> cons(left,cons(right,t))
+  pcar(t,node(x,y)) -> cons(left,pcar(pcdr_tail(t,y,id),x))
+  pcdr_tail(t,symbol(x),k) -> eval(k,cons(dot,cons(str(x),cons(right,t))))
+  pcdr_tail(t,bot,k) -> eval(k,cons(right,t))
+  pcdr_tail(t,node(x,y),k) -> pcdr_tail(t,y,cont(k,x))
+
+  eval(id,x) -> x
+  eval(cont(k,x),y) -> eval(k,pcar(y,x))
+)

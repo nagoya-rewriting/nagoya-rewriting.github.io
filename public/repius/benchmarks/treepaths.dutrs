@@ -1,0 +1,21 @@
+(COMMENT
+  datatype Tree = Leaf | Bin of Tree * Tree;
+
+  fun paths Leaf p ps = p :: ps
+    | paths (Bin(l,r)) p ps = paths l (0 :: p) (paths r (1 :: p) ps);
+
+  fun treepath t = paths t [] [];
+)
+(VAR x y t p ps l r c1 c2)
+(RULES
+  treepaths( t ) -> paths( t, nil, nil )
+  paths( leaf, p, ps ) -> cons( p, ps )
+  paths( bin( l,r ),p,ps) -> paths( l, cons(0,c2),paths(r,cons(1,c1),ps) )
+                               | du(single(p)) -> pair(c1,c2)
+
+  du(single(x)) -> pair(x,x)
+  du(pair(x,y)) -> eqchk(eq(x,y))
+  eqchk(single(x)) -> single(x)
+  eqchk(eq(x,y)) -> pair(x,y)
+  eq(x,x) -> single(x)
+)

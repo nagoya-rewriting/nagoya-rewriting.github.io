@@ -1,0 +1,16 @@
+(COMMENT from Gluck and Kawabe's paper)
+(COMMENT
+  Given two lists with same length, the function zip builds a list of
+  pairs where the first components are taken from the first list, and
+  the second from the second list. For example, zip([A,B,C],[D,E,F]) =
+  [(A,D),(B,E),(C,F)].  
+)
+(COMMENT
+  fun zip ([],[]) = []
+    | zip (x::xs, y::ys) = (x,y) :: zip (xs,ys);
+)
+(VAR x xs y ys)
+(RULES
+  zip(nil,nil) -> nil
+  zip(cons(x,xs),cons(y,ys)) -> cons(tuple2(x,y),zip(xs,ys))
+)

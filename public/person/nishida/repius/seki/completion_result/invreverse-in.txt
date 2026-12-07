@@ -1,0 +1,19 @@
+%%%%%%%% INPUT TRS %%%%%%%%
+(VAR xs zs z ys v_1 x)
+(RULES
+  invreverse(v_1) -> U2(invfrev(v_1, nil), v_1)
+  U2(xs, v_1) -> id(xs)
+  invfrev(ys, ys) -> U3(id(nil), ys)
+  U3(xs, ys) -> id(xs)
+  invfrev(v_1, ys) -> U4(invfrev(v_1), v_1, ys)
+  U4(tp2(zs, cons(z, ys)), v_1, ys) -> U5(id(cons(z, zs)), zs, z, v_1, ys)
+  U5(xs, zs, z, v_1, ys) -> id(xs)
+  invfrev(ys) -> U6(id(nil), ys)
+  U6(xs, ys) -> id(tp2(xs, ys))
+  invfrev(v_1) -> U7(invfrev(v_1), v_1)
+  U7(tp2(zs, cons(z, ys)), v_1) -> U8(id(cons(z, zs)), zs, z, ys, v_1)
+  U8(xs, zs, z, ys, v_1) -> id(tp2(xs, ys))
+  id(x) -> x
+)
+%%%%%%%% TRY COMPLETION %%%%%%%%
+This TRS may NOT be SN.

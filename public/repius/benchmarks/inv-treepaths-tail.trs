@@ -1,0 +1,7 @@
+(VAR v1 l r ps p k t x)
+(RULES
+  inv-treepaths(x) -> tp1(t) | inv-eval(id,x) -> tp_paths_tail(t,nil,nil,id)
+  inv-eval(k,cons(p,ps)) -> inv-paths_tail(leaf,p,ps,k)
+  inv-paths_tail(r,cons(1,p),ps,cont(k,l,p)) -> inv-paths_tail(bin(l,r),p,ps,k)
+  inv-eval(k,v1) -> inv-eval(cont(k,l,p),x) | inv-eval(id,v1) -> tp_paths_tail(l,cons(0,p),x,id)
+)

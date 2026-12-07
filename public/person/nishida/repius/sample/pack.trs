@@ -1,0 +1,26 @@
+(* SML/NJ
+  datatype 'a Tuple = Tp1 of 'a | Tp2 of 'a * 'a;
+
+  fun du (Tp1(x)) = Tp2( x, x )
+    | du (Tp2(x,y)) = if x = y then Tp1(x) else Tp2(x,y);
+
+  datatype Nat = One | Suc of Nat;
+
+  fun sub t n [] = (t,n) :: []
+    | sub t n (s1::ss) =
+      case du (Tp2(t,s1))
+	  of Tp1(u) => sub u (Suc n) ss
+        | Tp2(t2,s2) => (t2,n) :: sub s2 One ss
+
+  fun pack [] = []
+    | pack (s1::ss) = sub s1 One ss;
+*)
+(VAR s1 ss t n u s2)
+(RULES
+  Pack( Nil ) -> Nil
+  Pack( Cons(s1,ss) ) -> Sub( s1, One, ss )
+  Sub( t, n, Nil ) -> Cons( Pair( t, n ), Nil )
+  Sub( t, n, Cons(s1,ss) ) -> CaseSub( Du( Tp2(t,s1) ), n, ss )
+  CaseSub( Tp1( u ), n, ss ) -> Sub( u, Suc(n), ss )
+  CaseSub( Tp2(t2,s2), n, ss ) -> Cons(Pair(t2,n),Sub(s2,One,ss))
+)

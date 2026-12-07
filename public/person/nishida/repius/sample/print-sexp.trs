@@ -1,0 +1,25 @@
+(* SML/NJ
+  datatype Sexp = Symbol of string | Nil | Cons of Sexp * Sexp;
+  datatype SigSexp = Left | Right | Dot | Str of string;
+
+  fun pcar t (Symbol x) = (Str x) :: t
+    | pcar t Nil = Left :: Right :: t
+    | pcar t (Cons(x,y)) = Left :: pcar (pcdr t y) x
+  and pcdr t (Symbol x) = Dot :: (Str x) :: Right :: t
+    | pcdr t Nil = Right :: t
+    | pcdr t (Cons(x,y)) = pcar (pcdr t y) x;
+
+  fun printsexp s = pcar [] s;
+*)
+(VAR s t x y ys)
+(RULES
+  printsexp( s ) -> pcar( nil, s )
+  pcar( t, s ) -> case s
+                    of symbol( x ) => cons( str( x ), t )
+		     | nil => cons( left, cons( right, t ) )
+		     | cons( y, ys ) => cons( left, pcar( pcdr( t, ys ), y ) )
+  pcdr( t, s ) -> case s
+                    of symbol( x ) => cons( dot, cons( str( x ), cons( right, t ) ))
+		     | nil => cons( right, t )
+		     | cons( y, ys ) => pcar( pcdr( t, ys ), y )
+)

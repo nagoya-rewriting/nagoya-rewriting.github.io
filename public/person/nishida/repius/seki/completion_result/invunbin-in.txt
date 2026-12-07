@@ -1,0 +1,22 @@
+%%%%%%%% INPUT TRS %%%%%%%%
+(VAR u v v_2 b ys v_1 zs xs x)
+(RULES
+  invunbin(v_1) -> U2(invub(v_1, nil), v_1)
+  U2(u, v_1) -> id(u)
+  invub(b, b) -> U3(id(2), b)
+  U3(x, b) -> id(x)
+  invub(v_2, b) -> U4(inc_1(b), v_2, b)
+  U4(v_1, v_2, b) -> U5(invub(v_2, v_1), v_1, v_2, b)
+  U5(v, v_1, v_2, b) -> U6(id(suc(v)), v, v_1, v_2, b)
+  U6(x, v, v_1, v_2, b) -> id(x)
+  inc_1(xs) -> U7(id_1(xs), xs)
+  U7(nil, xs) -> id(cons(0, nil))
+  inc_1(xs) -> U8(id_1(xs), xs)
+  U8(cons(0, ys), xs) -> id(cons(1, ys))
+  inc_1(xs) -> U9(id_1(xs), xs)
+  U9(cons(1, zs), xs) -> U10(inc_1(zs), zs, xs)
+  U10(v_1, zs, xs) -> id(cons(0, v_1))
+  id(x) -> x
+)
+%%%%%%%% TRY COMPLETION %%%%%%%%
+This TRS may NOT be SN.

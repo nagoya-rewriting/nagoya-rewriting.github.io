@@ -1,0 +1,8 @@
+(COMMENT provided by Kazutaka Matsuda via his paper. )
+(VAR y1 x1 y2 w y)
+(RULES
+  exp(Z) -> Z
+  exp(S(x1)) -> ex(x1,ex(x1,Z))
+  ex(Z,y1) -> S(y1)
+  ex(S(x1),y1) -> ex(x1,ex(x1,y1))
+)

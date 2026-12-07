@@ -1,0 +1,22 @@
+(* SML/NJ
+  datatype 'a Tuple = Tp1 of 'a | Tp2 of 'a * 'a;
+
+  fun du (Tp1(x)) = Tp2( x, x )
+    | du (Tp2(x,y)) = if x = y then Tp1(x) else Tp2(x,y);
+
+  datatype Tree = Leaf | Bin of Tree * Tree;
+
+  fun paths Leaf p ps = p :: ps
+    | paths (Bin(l,r)) p ps =
+      case du (Tp1(p))
+	  of Tp2(c1,c2) => paths l (0 :: c2) (paths r (1 :: c1) ps);
+
+  fun treepath t = paths t [] [];
+*)
+(VAR t p ps l r c1 c2)
+(RULES
+  Treepaths( t ) -> Paths( t, Nil, Nil )
+  Paths( Leaf, p, ps ) -> Cons( p, ps )
+  Paths( Bin( l,r ),p,ps) -> CasePaths( Du( Tp1( p ) ), l,r,ps)
+  CasePaths( Tp2(c1,c2), l,r,ps) -> Paths( l, Cons(0,c2),Paths(r,Cons(1,c1),ps) )
+)

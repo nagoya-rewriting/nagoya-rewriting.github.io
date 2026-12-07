@@ -1,0 +1,36 @@
+THEORY ints;
+LOGIC QF_LIA;
+SOLVER internal;
+
+SIGNATURE
+  fib1: Int => result_fib1;
+  u_1: Int * Int => result_fib1;
+  u_2: Int * Int * Int => result_fib1;
+  u_3: Int * Int * Int * Int => result_fib1;
+  u_4: Int * Int * Int * Int => result_fib1;
+  u_5: Int * Int * Int * Int * Int => result_fib1;
+  u_6: Int * Int * Int * Int * Int => result_fib1;
+  u_7: Int * Int * Int * Int * Int => result_fib1;
+  u_8: Int * Int * Int * Int => result_fib1;
+  u_9: Int * Int * Int * Int => result_fib1;
+  u_10: Int * Int * Int * Int => result_fib1;
+  ret_fib1: Int => result_fib1;
+  !INTEGER;
+
+RULES
+  fib1(x_1) -> u_1(x_1, 0);
+  u_1(x_1, i_2) -> u_2(x_1, i_2, 0);
+  u_2(x_1, i_2, y_2) -> u_3(x_1, i_2, y_2, 1);
+  u_3(x_1, i_2, y_2, z_2) -> u_4(x_1, 0, y_2, z_2);
+  u_4(x_1, i_2, y_2, z_2) -> u_5(x_1, i_2, y_2, z_2, y_2) <-- [(i_2 < x_1)];
+  u_5(x_1, i_2, y_2, z_2, tmp_3) -> u_6(x_1, i_2, z_2, z_2, tmp_3);
+  u_6(x_1, i_2, y_2, z_2, tmp_3) -> u_7(x_1, i_2, y_2, (z_2 + tmp_3), tmp_3);
+  u_7(x_1, i_2, y_2, z_2, tmp_3) -> u_8(x_1, i_2, y_2, z_2);
+  u_8(x_1, i_2, y_2, z_2) -> u_9(x_1, i_2, y_2, z_2);
+  u_9(x_1, i_2, y_2, z_2) -> u_10(x_1, (i_2 + 1), y_2, z_2);
+  u_10(x_1, i_2, y_2, z_2) -> u_4(x_1, i_2, y_2, z_2);
+  u_4(x_1, i_2, y_2, z_2) -> ret_fib1(y_2) <-- [(i_2 >= x_1)];
+
+QUERY simplification [fib1]
+
+END OF FILE

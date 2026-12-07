@@ -1,0 +1,23 @@
+(VAR x y s1 ss t n u s2 zs ys xs)
+(RULES
+
+  inv-pack(nil) -> tp1(nil)
+  inv-pack(xs) -> tp1(cons(s1,ss)) 
+     | inv-f(xs,nil) -> tp2(cons(tuple2(t,n),nil),zs),
+       inv-packsub(t,n,nil,zs) -> tp4(s1,one,ss,nil)
+
+  inv-packsub(s1,one,ss,nil) -> tp4(s1,one,ss,nil)
+  inv-packsub(u,Suc(n),ss,zs) -> inv-packsub(t,n,cons(s1,ss),zs)
+    | du(single(u)) -> pair(t,s1)
+  inv-packsub(s2,one,ss,cons(c(t2,n),zs)) -> inv-packsub(t,n,cons(s1,ss),zs)
+    | du(pair(t2,s2)) -> pair(t,s1)
+
+  inv-f(cons(tuple2(t,n),nil),zs) -> tp2(cons(tuple2(t,n),nil),zs)
+  inv-f(cons(tuple2(t2,n),ys),zs) -> inv-f(ys,cons(c(t2,n),zs))
+
+  du(single(x)) -> pair(x,x)
+  du(pair(x,y)) -> eqchk(eq(x,y))
+  eqchk(single(x)) -> single(x)
+  eqchk(eq(x,y)) -> pair(x,y)
+  eq(x,x) -> single(x)
+)

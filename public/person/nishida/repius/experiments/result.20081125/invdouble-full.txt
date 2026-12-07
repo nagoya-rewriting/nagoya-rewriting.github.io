@@ -1,0 +1,57 @@
+%%%%%%%% INPUT TRS %%%%%%%%
+(VAR v_2 xs2 x1 x2 v_1 y x)
+(RULES
+  InvDouble(Nil) -> Tp1(Nil)
+  InvDouble(v_2) -> U_1(InvCaseDouble(v_2), v_2)
+  U_1(Tp2(v_1, xs2), v_2) -> U_2(Du(v_1), v_2, v_1, xs2)
+  U_2(Tp1(x), v_2, v_1, xs2) -> Tp1(Cons(x, xs2))
+  InvCaseDouble(Cons(x1, Cons(x2, v_1))) -> U_3(InvDouble(v_1), x1, x2, v_1)
+  U_3(Tp1(xs2), x1, x2, v_1) -> Tp2(Tp2(x1, x2), xs2)
+  Du(Tp1(x)) -> Tp2(x, x)
+  Du(Tp2(x, y)) -> EqChk(EQ(x, y))
+  EqChk(Tp1(x)) -> Tp1(x)
+  EqChk(EQ(x, y)) -> Tp2(x, y)
+  EQ(x, x) -> Tp1(x)
+)
+%%%%%%%% TRY COMPLETION %%%%%%%%
+# Check SN of input TRS: ok
+=== 0 step (preprocess) ===
+(VAR v_2 xs2 x1 x2 v_1 y x)
+(RULES
+  InvDouble(v_2) -> U_1(InvCaseDouble(v_2), v_2)
+  U_1(Tp2(v_1, xs2), v_2) -> U_2(Du(v_1), v_2, v_1, xs2)
+  U_2(Tp1(x), v_2, v_1, xs2) -> Tp1(Cons(x, xs2))
+  InvCaseDouble(Cons(x1, Cons(x2, v_1))) -> U_3(InvDouble(v_1), x1, x2, v_1)
+  U_3(Tp1(xs2), x1, x2, v_1) -> Tp2(Tp2(x1, x2), xs2)
+  Du(Tp1(x)) -> Tp2(x, x)
+  Du(Tp2(x, y)) -> EqChk(EQ(x, y))
+  EqChk(Tp1(x)) -> Tp1(x)
+  EqChk(EQ(x, y)) -> Tp2(x, y)
+  EQ(x, x) -> Tp1(x)
+)
+CP =
+[ Tp1(Nil) = U_1(InvCaseDouble(Nil), Nil),
+  Tp1(x_1) = Tp2(x_1, x_1) ]
+=== 1 step ===
+(Selected Equation): U_1(InvCaseDouble(Nil), Nil) -> Tp1(Nil)
+(VAR v_2 xs2 x1 x2 v_1 y x)
+(RULES
+  InvDouble(Nil) -> Tp1(Nil)
+  InvDouble(v_2) -> U_1(InvCaseDouble(v_2), v_2)
+  U_1(Tp2(v_1, xs2), v_2) -> U_2(Du(v_1), v_2, v_1, xs2)
+  U_2(Tp1(x), v_2, v_1, xs2) -> Tp1(Cons(x, xs2))
+  InvCaseDouble(Cons(x1, Cons(x2, v_1))) -> U_3(U_1(InvCaseDouble(v_1), v_1), x1, x2, v_1)
+  U_3(Tp1(xs2), x1, x2, v_1) -> Tp2(Tp2(x1, x2), xs2)
+  Du(Tp1(x)) -> Tp2(x, x)
+  Du(Tp2(x, y)) -> Tp2(x, y)
+  EqChk(Tp1(x)) -> Tp1(x)
+  EqChk(EQ(x, y)) -> Tp2(x, y)
+  EQ(x, x) -> Tp1(x)
+  U_1(InvCaseDouble(Nil), Nil) -> Tp1(Nil)
+)
+E =
+[ Tp1(x_1) = Tp2(x_1, x_1) ]
+=== 2 step ===
+(no orientable rule!)
+%%%%%%%% NOTES %%%%%%%%
+2 times to call AProVE.

@@ -1,0 +1,28 @@
+THEORY ints;
+LOGIC NIA;
+SOLVER internal;
+
+SIGNATURE
+  fact: Int => result_fact;
+  u_1: Int * Int => result_fact;
+  u_2: Int * Int * Int => result_fact;
+  u_3: Int * Int * Int => result_fact;
+  u_4: Int * Int * Int => result_fact;
+  u_5: Int * Int * Int => result_fact;
+  u_6: Int * Int => result_fact;
+  ret_fact: Int => result_fact;
+  !INTEGER;
+
+RULES
+  fact(x_1) -> u_1(x_1, 1);
+  u_1(x_1, z_2) -> u_2(x_1, z_2, 1);
+  u_2(x_1, z_2, i_3) -> u_3(x_1, (z_2 * i_3), i_3) <-- [(i_3 <= x_1)];
+  u_3(x_1, z_2, i_3) -> u_4(x_1, z_2, i_3);
+  u_4(x_1, z_2, i_3) -> u_5(x_1, z_2, (i_3 + 1));
+  u_5(x_1, z_2, i_3) -> u_2(x_1, z_2, i_3);
+  u_2(x_1, z_2, i_3) -> u_6(x_1, z_2) <-- [(i_3 > x_1)];
+  u_6(x_1, z_2) -> ret_fact(z_2);
+
+QUERY simplification [fact]
+
+END OF FILE

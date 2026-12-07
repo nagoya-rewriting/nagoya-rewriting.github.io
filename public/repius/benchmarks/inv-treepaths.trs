@@ -1,0 +1,10 @@
+(COMMENT
+  This is obtained by applying repius 1.0 to treepaths.trs.
+)
+(VAR t qs qss ps pss r l)
+(RULES
+  inv-treepaths(cons(qs,qss)) -> tp1(t) | inv-paths(leaf,qs,qss) ->  tp3(t,nil,nil)
+  inv-paths(t,nil,nil) -> tp3(t,nil,nil)
+  inv-paths(r,cons(1,ps),pss) -> tp3(r,cons(1,ps),pss)
+  inv-paths(l,cons(0,ps),cons(qs,qss)) -> inv-paths(bin(l,r),ps,pss) | inv-paths(leaf,qs,qss) -> tp3(r,cons(1,ps),pss)
+)

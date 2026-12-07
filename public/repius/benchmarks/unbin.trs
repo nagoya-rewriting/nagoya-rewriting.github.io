@@ -1,0 +1,30 @@
+(COMMENT from Gluck and Kawabe's paper)
+(COMMENT
+  The function unbin converts unary natural numbers into binary
+  natural numbers. As in the example of inc, binary numbers have no
+  leading zeros and are represented by reversed lists of binary digits
+  ending with 1. Unary numbers are constructed from 1 and the
+  successor s. 
+)
+(COMMENT
+  fun inc [] = [0]
+    | inc (0::xs) = 1 :: xs
+    | inc (1::xs) = 0 :: inc xs;
+
+  datatype Nat = One | Suc of Nat;
+
+  fun ub One b = b
+    | ub (Suc v) b = ub v (inc b);
+
+  fun unbin u = ub u [];
+)
+(VAR b v u xs)
+(RULES
+  unbin(u) -> ub(u,nil)
+  ub(one,b) -> b
+  ub(suc(v),b) -> ub(v,inc(b))
+
+  inc(nil) -> cons(0,nil)
+  inc(cons(0,xs)) -> cons(1,xs)
+  inc(cons(1,xs)) -> cons(0,inc(xs))
+)

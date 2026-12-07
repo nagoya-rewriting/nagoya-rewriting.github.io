@@ -1,0 +1,13 @@
+(* SML/NJ
+  fun frev [] ys = ys
+    | frev (x::xs) ys = frev xs (x::ys);
+
+  fun reverse xs = frev xs [];
+*)
+(VAR  x xs ys z zs)
+(RULES
+  reverse( xs ) -> frev( xs, nil )
+  frev( xs, ys ) -> case xs
+                      of nil => ys
+		       | cons( z, zs ) => frev( zs, cons( z, ys ) )
+)

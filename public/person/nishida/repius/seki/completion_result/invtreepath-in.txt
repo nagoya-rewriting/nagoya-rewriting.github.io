@@ -1,0 +1,26 @@
+%%%%%%%% INPUT TRS %%%%%%%%
+(VAR t p r ps l v_1 v_2 c1 c2 y x)
+(RULES
+  invTreepaths(v_1) -> U2(invPaths(v_1, Nil, Nil), v_1)
+  U2(t, v_1) -> id(t)
+  invPaths(Cons(p, ps), p, ps) -> id(Leaf)
+  invPaths(v_1, p, ps) -> U3(invCasePaths(v_1, du(tp1(p)), ps), v_1, p, ps)
+  U3(tp2(l, r), v_1, p, ps) -> id(Bin(l, r))
+  invCasePaths(v_2, tp2(c1, c2), ps) -> U4(invPaths(v_2, Cons(0, c2)), v_2, c1, c2, ps)
+  U4(tp2(l, v_1), v_2, c1, c2, ps) -> U5(invPaths(v_1, Cons(1, c1), ps), l, v_1, v_2, c1, c2, ps)
+  U5(r, l, v_1, v_2, c1, c2, ps) -> id(tp2(l, r))
+  invPaths(Cons(p, ps), p) -> id(tp2(Leaf, ps))
+  invPaths(v_1, p) -> U6(invCasePaths(v_1, du(tp1(p))), v_1, p)
+  U6(tp3(l, r, ps), v_1, p) -> id(tp2(Bin(l, r), ps))
+  invCasePaths(v_2, tp2(c1, c2)) -> U7(invPaths(v_2, Cons(0, c2)), v_2, c1, c2)
+  U7(tp2(l, v_1), v_2, c1, c2) -> U8(invPaths(v_1, Cons(1, c1)), l, v_1, v_2, c1, c2)
+  U8(tp2(r, ps), l, v_1, v_2, c1, c2) -> id(tp3(l, r, ps))
+  id(x) -> x
+  du(tp1(x)) -> tp2(x, x)
+  du(tp2(x, y)) -> eqchk(eq(x, y))
+  eqchk(tp1(x)) -> tp1(x)
+  eqchk(eq(x, y)) -> tp2(x, y)
+  eq(x, x) -> tp1(x)
+)
+%%%%%%%% TRY COMPLETION %%%%%%%%
+This TRS may NOT be SN.

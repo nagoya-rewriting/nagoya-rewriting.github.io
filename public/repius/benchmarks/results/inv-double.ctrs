@@ -1,0 +1,5 @@
+(VAR x ys xs)
+(RULES
+  inv-double(nil) -> tp1(nil)
+  inv-double(cons(x,cons(x,ys))) -> tp1(cons(x,xs)) | inv-double(ys) -> tp1(xs)
+)

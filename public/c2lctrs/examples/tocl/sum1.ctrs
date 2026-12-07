@@ -1,0 +1,31 @@
+THEORY arrays;
+LOGIC QF_INTARRAY;
+SOLVER arrsolver;
+
+SIGNATURE
+  sum1: IntArray * Int => result_sum1;
+  u_1: IntArray * Int * Int => result_sum1;
+  u_2: IntArray * Int * Int * Int => result_sum1;
+  u_3: IntArray * Int * Int * Int => result_sum1;
+  err_sum1: result_sum1;
+  u_4: IntArray * Int * Int * Int => result_sum1;
+  u_5: IntArray * Int * Int * Int => result_sum1;
+  u_6: IntArray * Int * Int => result_sum1;
+  ret_sum1: IntArray * Int => result_sum1;
+  !INTEGER;
+  !ARRAY!Int : IntArray;
+
+RULES
+  sum1(arr_1, n_1) -> u_1(arr_1, n_1, 0);
+  u_1(arr_1, n_1, ret_2) -> u_2(arr_1, n_1, ret_2, 0);
+  u_2(arr_1, n_1, ret_2, i_3) -> u_3(arr_1, n_1, (ret_2 + select(arr_1, i_3)), i_3)  [((i_3 < n_1) /\ (0 <= i_3 < size(arr_1)))];
+  u_2(arr_1, n_1, ret_2, i_3) -> err_sum1  [((i_3 < n_1) /\ (0 > i_3 \/ i_3 >= size(arr_1)))];
+  u_3(arr_1, n_1, ret_2, i_3) -> u_4(arr_1, n_1, ret_2, i_3);
+  u_4(arr_1, n_1, ret_2, i_3) -> u_5(arr_1, n_1, ret_2, (i_3 + 1));
+  u_5(arr_1, n_1, ret_2, i_3) -> u_2(arr_1, n_1, ret_2, i_3);
+  u_2(arr_1, n_1, ret_2, i_3) -> u_6(arr_1, n_1, ret_2)  [(i_3 >= n_1)];
+  u_6(arr_1, n_1, ret_2) -> ret_sum1(arr_1, ret_2);
+
+QUERY print-simplification [sum1]
+
+END OF FILE

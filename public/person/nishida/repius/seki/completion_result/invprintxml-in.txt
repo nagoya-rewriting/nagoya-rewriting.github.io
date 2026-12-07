@@ -1,0 +1,63 @@
+%%%%%%%% INPUT TRS %%%%%%%%
+(VAR cn t x2 n v_3 v_1 x1 v_4 v_2 y x)
+(RULES
+  invprintxml(v_1) -> U2(invprnxmlnil(v_1), v_1)
+  U2(x, v_1) -> id(x)
+  invprnxmlnil(nil) -> U3(id(leaft))
+  U3(x) -> id(x)
+  invprnxmlnil(cons(open(v_4), v_2)) -> U4(invprnxml(v_2), v_4, v_2)
+  U4(tp3(v_3, v_1, x1), v_4, v_2) -> U5(du(tp2(v_3, v_4)), v_3, v_1, x1, v_4, v_2)
+  U5(n, v_3, v_1, x1, v_4, v_2) -> U6(invprnxmlnil(v_1), n, v_3, v_1, x1, v_4, v_2)
+  U6(x2, n, v_3, v_1, x1, v_4, v_2) -> U7(id(branck(n, x1, x2)), x2, n, v_3, v_1, x1, v_4, v_2)
+  U7(x, x2, n, v_3, v_1, x1, v_4, v_2) -> id(x)
+  invprnxml(cons(close(cn), t)) -> U8(id(leaf), cn, t)
+  U8(x, cn, t) -> id(tp3(cn, t, x))
+  invprnxml(cons(open(v_4), v_2)) -> U9(invprnxml(v_2), v_4, v_2)
+  U9(tp3(v_3, v_1, x1), v_4, v_2) -> U10(du(tp2(v_3, v_4)), v_3, v_1, x1, v_4, v_2)
+  U10(n, v_3, v_1, x1, v_4, v_2) -> U11(invprnxml(v_1), n, v_3, v_1, x1, v_4, v_2)
+  U11(tp3(cn, t, x2), n, v_3, v_1, x1, v_4, v_2) -> U12(id(branck(n, x1, x2)), cn, t, x2, n, v_3, v_1, x1, v_4, v_2)
+  U12(x, cn, t, x2, n, v_3, v_1, x1, v_4, v_2) -> id(tp3(cn, t, x))
+  id(x) -> x
+  du(tp1(x)) -> tp2(x, x)
+  du(tp2(x, y)) -> eqchk(eq(x, y))
+  eqchk(tp1(x)) -> tp1(x)
+  eqchk(eq(x, y)) -> tp2(x, y)
+  eq(x, x) -> tp1(x)
+)
+%%%%%%%% TRY COMPLETION %%%%%%%%
+# Check SN of input TRS: ok
+=== 0 step (preprocess) ===
+(VAR cn t x2 n v_3 v_1 x1 v_4 v_2 y x)
+(RULES
+  invprintxml(v_1) -> U2(invprnxmlnil(v_1), v_1)
+  U2(x, v_1) -> id(x)
+  invprnxmlnil(nil) -> U3(id(leaft))
+  U3(x) -> id(x)
+  invprnxmlnil(cons(open(v_4), v_2)) -> U4(invprnxml(v_2), v_4, v_2)
+  U4(tp3(v_3, v_1, x1), v_4, v_2) -> U5(du(tp2(v_3, v_4)), v_3, v_1, x1, v_4, v_2)
+  U5(n, v_3, v_1, x1, v_4, v_2) -> U6(invprnxmlnil(v_1), n, v_3, v_1, x1, v_4, v_2)
+  U6(x2, n, v_3, v_1, x1, v_4, v_2) -> U7(id(branck(n, x1, x2)), x2, n, v_3, v_1, x1, v_4, v_2)
+  U7(x, x2, n, v_3, v_1, x1, v_4, v_2) -> id(x)
+  invprnxml(cons(close(cn), t)) -> U8(id(leaf), cn, t)
+  U8(x, cn, t) -> id(tp3(cn, t, x))
+  invprnxml(cons(open(v_4), v_2)) -> U9(invprnxml(v_2), v_4, v_2)
+  U9(tp3(v_3, v_1, x1), v_4, v_2) -> U10(du(tp2(v_3, v_4)), v_3, v_1, x1, v_4, v_2)
+  U10(n, v_3, v_1, x1, v_4, v_2) -> U11(invprnxml(v_1), n, v_3, v_1, x1, v_4, v_2)
+  U11(tp3(cn, t, x2), n, v_3, v_1, x1, v_4, v_2) -> U12(id(branck(n, x1, x2)), cn, t, x2, n, v_3, v_1, x1, v_4, v_2)
+  U12(x, cn, t, x2, n, v_3, v_1, x1, v_4, v_2) -> id(tp3(cn, t, x))
+  id(x) -> x
+  du(tp1(x)) -> tp2(x, x)
+  du(tp2(x, y)) -> eqchk(eq(x, y))
+  eqchk(tp1(x)) -> tp1(x)
+  eqchk(eq(x, y)) -> tp2(x, y)
+  eq(x, x) -> tp1(x)
+)
+E = CP_e(R) =
+[] 
+%%%%%%%% RESULT %%%%%%%%
+Success (0 steps).
+%%%%%%%% NOTES %%%%%%%%
+1 times to call AProVE.
+R is INCR.
+----
+R has overlaps but no root-overlay.

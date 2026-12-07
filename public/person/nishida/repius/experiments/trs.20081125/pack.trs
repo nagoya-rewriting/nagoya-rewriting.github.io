@@ -1,0 +1,9 @@
+(VAR s1 ss t n u s2)
+(RULES
+  Pack( Nil ) -> Nil
+  Pack( Cons(s1,ss) ) -> Sub( s1, 1, ss )
+  Sub( t, n, Nil ) -> Cons( Pair( t, n ), Nil )
+  Sub( t, n, Cons(s1,ss) ) -> CaseSub( Du( Tp2(t,s1) ), n, ss )
+  CaseSub( Tp1( u ), n, ss ) -> Sub( u, S(n), ss )
+  CaseSub( Tp2(t2,s2), n, ss ) -> Cons(Pair(t2,n),Sub(s2,1,ss))
+)

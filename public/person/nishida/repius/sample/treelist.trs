@@ -1,0 +1,49 @@
+(* SML/NJ
+  fun inc [] = [0]
+    | inc (0::xs) = 1 :: xs
+    | inc (1::xs) = 0 :: inc xs;
+
+  datatype Tree = Leaf | Bin of Tree * Tree;
+
+  fun appendn ([], ys) = ([], ys)
+    | appendn (x::xs, ys) = 
+      let
+  	  val (n,zs) = appendn (xs,ys)
+      in
+  	  (inc n, x::zs)
+      end;
+
+  fun treelist Leaf = [[]]
+    | treelist (Bin(t1,t2)) =
+      let
+	  val (n,rs) = appendn (treelist(t1), treelist(t2))
+      in
+	  n :: rs
+      end;
+*)
+(VAR x xs y ys z zs t t1 t2 n rs)
+(RULES
+  treelist( t ) -> case t
+                     of leaf => cons( nil, nil )
+		      | bin( t1, t2 ) =>
+		        let
+			    pair( n, rs ) = appendn( treelist( t1 ), treelist( t2 ) )
+			in
+			    cons( n, rs )
+			end
+
+  appendn( xs, ys ) -> case xs
+                         of nil => pair( nil, ys )
+			  | cons( z, zs ) => 
+			    let
+			        pair( n, rs ) = appendn( zs, ys )
+			    in
+			        pair( inc( n ), rs )
+			    end
+
+  inc( xs ) -> case xs
+                 of nil => cons( 0, nil )
+                  | cons( 0, ys ) => cons( 1, ys )
+		  | cons( 1, zs ) => cons( 0, inc( zs ) )
+
+)

@@ -1,0 +1,49 @@
+%%%%%%%% INPUT TRS %%%%%%%%
+(VAR xs ys v_2 v_3 zs vs z v v_1 y x)
+(RULES
+  invzip(nil) -> U2(id(nil))
+  U2(ys) -> U3(id(nil), ys)
+  U3(xs, ys) -> id(tp2(xs, ys))
+  invzip(cons(pair(z, v), v_1)) -> U4(invzip(v_1), z, v, v_1)
+  U4(tp2(zs, vs), z, v, v_1) -> U5(id(cons(v, vs)), zs, vs, z, v, v_1)
+  U5(v_3, zs, vs, z, v, v_1) -> U6(id(cons(z, zs)), v_3, zs, vs, z, v, v_1)
+  U6(v_2, v_3, zs, vs, z, v, v_1) -> U7(du(tp2(v_2, v_3)), v_2, v_3, zs, vs, z, v, v_1)
+  U7(ys, v_2, v_3, zs, vs, z, v, v_1) -> U8(id(nil), ys, v_2, v_3, zs, vs, z, v, v_1)
+  U8(xs, ys, v_2, v_3, zs, vs, z, v, v_1) -> id(tp2(xs, ys))
+  id(x) -> x
+  du(tp1(x)) -> tp2(x, x)
+  du(tp2(x, y)) -> eqchk(eq(x, y))
+  eqchk(tp1(x)) -> tp1(x)
+  eqchk(eq(x, y)) -> tp2(x, y)
+  eq(x, x) -> tp1(x)
+)
+%%%%%%%% TRY COMPLETION %%%%%%%%
+# Check SN of input TRS: ok
+=== 0 step (preprocess) ===
+(VAR xs ys v_2 v_3 zs vs z v v_1 y x)
+(RULES
+  invzip(nil) -> U2(id(nil))
+  U2(ys) -> U3(id(nil), ys)
+  U3(xs, ys) -> id(tp2(xs, ys))
+  invzip(cons(pair(z, v), v_1)) -> U4(invzip(v_1), z, v, v_1)
+  U4(tp2(zs, vs), z, v, v_1) -> U5(id(cons(v, vs)), zs, vs, z, v, v_1)
+  U5(v_3, zs, vs, z, v, v_1) -> U6(id(cons(z, zs)), v_3, zs, vs, z, v, v_1)
+  U6(v_2, v_3, zs, vs, z, v, v_1) -> U7(du(tp2(v_2, v_3)), v_2, v_3, zs, vs, z, v, v_1)
+  U7(ys, v_2, v_3, zs, vs, z, v, v_1) -> U8(id(nil), ys, v_2, v_3, zs, vs, z, v, v_1)
+  U8(xs, ys, v_2, v_3, zs, vs, z, v, v_1) -> id(tp2(xs, ys))
+  id(x) -> x
+  du(tp1(x)) -> tp2(x, x)
+  du(tp2(x, y)) -> eqchk(eq(x, y))
+  eqchk(tp1(x)) -> tp1(x)
+  eqchk(eq(x, y)) -> tp2(x, y)
+  eq(x, x) -> tp1(x)
+)
+E = CP_e(R) =
+[] 
+%%%%%%%% RESULT %%%%%%%%
+Success (0 steps).
+%%%%%%%% NOTES %%%%%%%%
+1 times to call AProVE.
+R is INCR.
+----
+R has overlaps but no root-overlay.

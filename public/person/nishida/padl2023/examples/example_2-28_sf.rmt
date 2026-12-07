@@ -1,0 +1,36 @@
+sorts Loc, State;
+
+signature
+  state    : Loc Loc Loc Int -> State,
+  noncrit2 : -> Loc,
+  crit2    : -> Loc,
+  noncrit1 : -> Loc,
+  crit1    : -> Loc,
+  unlock   : -> Loc,
+  lock     : -> Loc,
+  success  : -> State,
+  error    : -> State;
+
+variables
+  P1 : Loc, P2 : Loc, P3 : Loc, C : Int, C1 : Int;
+
+rewrite-system main
+  (state noncrit1 P2 unlock C) /\ (mequals C1 0) => (state crit1    P2 lock   C1),
+  (state crit1    P2 lock   C) /\ (mequals C1 1) => (state noncrit1 P2 unlock C1),
+
+  (state P1 noncrit2 unlock C) /\ (bor (band (mgt C 0) (mequals C1 (mplus C 1))) (band (mle C 0) (mequals C1 C))) => (state P1 crit2    lock   C1),
+  (state P1 crit2    lock   C) /\ (bor (band (mgt C 0) (mequals C1 (mplus C 1))) (band (mle C 0) (mequals C1 C))) => (state P1 noncrit2 unlock C1),
+
+  (state P1 P2 P3 C) => success,
+
+  (state noncrit1 P2 P3 C) /\ (mgt C 10) => error,
+
+  (state noncrti1 noncrit2 lock   C) /\ (mgt C 0) => error,
+  (state crit1    crit2    unlock C) /\ (mgt C 0) => error;
+
+rewrite-system apr
+  (state noncrit1 noncrit2 unlock 1) => success;
+
+prove [10,10] in main : apr;
+
+

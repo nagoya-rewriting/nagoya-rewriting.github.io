@@ -1,0 +1,17 @@
+(define (reverse xs)
+  (let ((y) (rev_tail xs (make nil) (make id)))
+    (return y)))
+
+(define (rev_tail xs0 ys k)
+  (case xs0
+    ((nil) 
+      (let ((z) (eval k ys))
+        (return z)))
+    ((cons x xs)
+      (let ((y) (rev_tail xs (make cons x ys) k))
+             (return y)))))
+
+(define (eval f ys)
+    (case f
+      ((id) 
+        (return ys))))

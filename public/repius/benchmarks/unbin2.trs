@@ -1,0 +1,14 @@
+(COMMENT from Nishida and Vidal's paper)
+(COMMENT
+  This is a variant of unbin.trs.
+)
+(VAR b v u xs)
+(RULES
+  unbin(u) -> ub(u,nil)
+  ub(suc(zero),b) -> b
+  ub(suc(suc(v)),b) -> ub(suc(v),inc(b))
+
+  inc(nil) -> cons(0,nil)
+  inc(cons(0,xs)) -> cons(1,xs)
+  inc(cons(1,xs)) -> cons(0,inc(xs))
+)

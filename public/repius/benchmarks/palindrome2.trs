@@ -1,0 +1,7 @@
+(VAR x xs y ys z)
+(RULES
+  parindrome(xs) -> psub(xs,nil,bot)
+  psub(nil,ys,bot) -> ys
+  psub(xs,ys,c(z)) -> psub(xs,cons(z,ys),bot)
+  psub(cons(x,xs),ys,bot) -> cons(x,psub(xs,ys,c(x)))
+)

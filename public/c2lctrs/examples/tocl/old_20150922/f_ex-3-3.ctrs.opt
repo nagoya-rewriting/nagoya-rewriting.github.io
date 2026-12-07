@@ -1,0 +1,14 @@
+SIGNATURE
+  f : Int => result_f ;
+  ret_f : Int => result_f ;
+  u_2 : Int => result_f ;
+  u_3 : Int * Int => result_f ;
+  !INTEGER : Int ;
+
+RULES
+  u_3(x_1, z_2) -> ret_f(z_2 + x_1) [x_1 <= 0] ;
+  u_3(x_1, z_2) -> u_3(x_1 - 1, z_2 + (x_1 - 1)) [x_1 > 0] ;
+  u_2(x_1) -> u_3(x_1, 0) [x_1 >= 0] ;
+  u_2(x_1) -> ret_f(0) [x_1 < 0] ;
+  f(x_1) -> u_2(x_1) ;
+

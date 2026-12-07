@@ -1,0 +1,8 @@
+(VAR xs y x k ws)
+(RULES
+  snoc(xs,y) -> snoc_df(xs,y,id)
+  snoc_df(nil,y,k) -> apply(k,cons(y,nil))
+  snoc_df(cons(x,xs),y,k) -> snoc_df(xs,y,app(k,x))
+  apply(id,x) -> x
+  apply(app(k,x),ws) -> apply(k,cons(x,ws))
+)

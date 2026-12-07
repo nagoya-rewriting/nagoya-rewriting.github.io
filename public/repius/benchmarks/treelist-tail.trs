@@ -1,0 +1,21 @@
+(COMMENT
+  This is obtained from treelist.trs by transforming treelist into
+  tail recusion. 
+  Out of scope?
+)
+(VAR t1 t2 u1 u2 n rs y x1 xs z k x)
+(RULES
+  treelist(leaf) -> cons(nil,nil)
+  treelist(bin(t1,t2)) -> cons(n,rs) 
+                        | treelist(t1) -> u1,
+                          treelist(t2) -> u2,
+                          appendn(u1,u2) -> tuple2(n,rs)
+
+  appendn(nil,y) -> tuple2(nil,y)
+  appendn(cons(x1,xs),y) -> tuple2(inc(n),cons(x1,z))
+                          | appendn(xs,y) -> tuple2(n,z)
+
+  inc(nil) -> cons(0,nil)
+  inc(cons(0,xs)) -> cons(1,xs)
+  inc(cons(1,xs)) -> cons(0,inc(xs))
+)

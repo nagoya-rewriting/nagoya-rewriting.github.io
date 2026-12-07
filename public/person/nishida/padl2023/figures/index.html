@@ -1,0 +1,1544 @@
+<!DOCTYPE HTML>
+
+<!--Converted with LaTeX2HTML 2021 (Released January 1, 2021) -->
+<HTML lang="en">
+<HEAD>
+<TITLE>examples</TITLE>
+<META NAME="description" CONTENT="examples">
+<META NAME="keywords" CONTENT="examples">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=utf-8">
+<META NAME="viewport" CONTENT="width=device-width, initial-scale=1.0">
+<META NAME="Generator" CONTENT="LaTeX2HTML v2021">
+
+<LINK REL="STYLESHEET" HREF="examples.css">
+
+<LINK REL="next" HREF="node1.html">
+</HEAD>
+
+<BODY >
+
+<DIV CLASS="navigation"><!--Navigation Panel-->
+<A
+ HREF="node1.html">
+<IMG WIDTH="37" HEIGHT="24" ALT="next" SRC="next.png"></A> 
+<IMG WIDTH="26" HEIGHT="24" ALT="up" SRC="up_g.png"> 
+<IMG WIDTH="63" HEIGHT="24" ALT="previous" SRC="prev_g.png">   
+<BR>
+<B> Next:</B> <A
+ HREF="node1.html">References</A>
+<BR>
+<BR></DIV>
+<!--End of Navigation Panel-->
+
+<P>
+Consider the following program graph for <SPAN  CLASS="textit">Peterson's mutual exclusion algorithm</SPAN>&nbsp;[<A
+ HREF="node1.html#BK08">1</A>, Example&nbsp;2.25], which specifies the behavior of process <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.16ex; vertical-align: -0.46ex; " SRC="img1.svg"
+ ALT="$P_i$"></SPAN>:
+<DIV CLASS="displaymath">
+<!-- MATH
+ \begin{displaymath}
+\xymatrix @C=5ex{
+            \ar[r] & \ovalbox{$\mathsf{noncrit}_i$} \ar[rrrr]^{\langle b_i,x \rangle:=\langle \mathsf{true},\mathsf{1}-i \rangle} &&&& \ovalbox{$\mathsf{wait}_i$} \ar[rrrr]^{x=i \,\lor\,\lnot b_{1-i}} &&&& \ovalbox{$\mathsf{crit}_i$} \ar@/^12pt/[llllllll]^{b_i:=\mathsf{false}}
+        }
+\end{displaymath}
+ -->
+
+<IMG
+ STYLE="height: 8.76ex; vertical-align: -5.08ex; " SRC="img2.svg"
+ ALT="$\displaystyle \xymatrix @C=5ex{
+\ar[r] &amp; \ovalbox{$\mathsf{noncrit}_i$} \ar[rr...
+...&amp;&amp;&amp; \ovalbox{$\mathsf{crit}_i$} \ar@/^12pt/[llllllll]^{b_i:=\mathsf{false}}
+}
+$">
+</DIV>
+Two processes <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.26ex; vertical-align: -0.57ex; " SRC="img3.svg"
+ ALT="$P_0,P_1$"></SPAN> share Boolean variables <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.29ex; vertical-align: -0.57ex; " SRC="img4.svg"
+ ALT="$b_0,b_1$"></SPAN> and an integer variable <SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.23ex; vertical-align: -0.12ex; " SRC="img5.svg"
+ ALT="$x$"></SPAN>;
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.19ex; vertical-align: -0.46ex; " SRC="img6.svg"
+ ALT="$b_i$"></SPAN> indicates that <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.16ex; vertical-align: -0.46ex; " SRC="img1.svg"
+ ALT="$P_i$"></SPAN> wants to enter the critical section <!-- MATH
+ $\mathsf{crit}_i$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.15ex; vertical-align: -0.46ex; " SRC="img7.svg"
+ ALT="$\mathsf{crit}_i$"></SPAN>;
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.23ex; vertical-align: -0.12ex; " SRC="img5.svg"
+ ALT="$x$"></SPAN> stores the identifier of the process that has priority for the critical section at that time.
+The AITS consisting of <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.16ex; vertical-align: -0.46ex; " SRC="img8.svg"
+ ALT="$\mathit{PG}_0$"></SPAN> and <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.16ex; vertical-align: -0.46ex; " SRC="img9.svg"
+ ALT="$\mathit{PG}_1$"></SPAN> is represented by the following LCTRS:
+<DIV CLASS="displaymath">
+<!-- MATH
+ \begin{displaymath}
+\mathcal{R}_{\scriptsize 1} =
+  \left\{ \begin{array}{l@{\,}l@{\,}l@{\>}c@{\>}l@{\,}l@{\,}l@{}ll}
+  \mathsf{state}(\mathsf{noncrit}_0,& p_1,& b_0, b_1, x) & \to & \mathsf{state}(\mathsf{wait}_0, & p_1, & b'_0, b_1, x'&) & [\, b'_0=\mathsf{true} \land x'=\mathsf{1}\,]\\
+  \mathsf{state}(\mathsf{wait}_0,& p_1,& b_0, b_1, x) & \to & \mathsf{state}(\mathsf{crit}_0,& p_1,& b_0, b_1, x &) & [\, x=\mathsf{0}\lor \lnot b_1 \,] \\
+  \mathsf{state}(\mathsf{crit}_0,& p_1,& b_0, b_1, x) & \to & \mathsf{state}(\mathsf{noncrit}_0,& p_1,& b'_0, b_1, x&) & [\, b'_0=\mathsf{false} \,] \\[3pt]
+\mathsf{state}(p_0,&\hspace{-3ex}\mathsf{noncrit}_1,& b_0, b_1, x) & \to & \mathsf{state}(p_0,&\hspace{-2ex} \mathsf{wait}_1,& b_0, b'_1, x'&) & [\, b'_1=\mathsf{true} \land x'=\mathsf{0}\,]\\
+  \mathsf{state}(p_0,& \hspace{-3ex}\mathsf{wait}_1,& b_0, b_1, x) & \to & \mathsf{state}(p_0,&\hspace{-2ex} \mathsf{crit}_1,& b_0, b_1, x&) & [\, x=\mathsf{1}\lor \lnot b_0 \,] \\
+  \mathsf{state}(p_0,&\hspace{-3ex} \mathsf{crit}_1,& b_0, b_1, x) & \to & \mathsf{state}(p_0,&\hspace{-2ex}\mathsf{noncrit}_1,& b_0, b'_1, x&) & [\, b'_0=\mathsf{false} \,]\\
+ \end{array} \right\}
+\end{displaymath}
+ -->
+
+<IMG
+ STYLE="height: 17.59ex; vertical-align: -8.25ex; " SRC="img10.svg"
+ ALT="$\displaystyle \mathcal{R}_{\scriptsize 1} =
+\left\{ \begin{array}{l@{\,}l@{\,}...
+...rit}_1,&amp; b_0, b'_1, x&amp;) &amp; [\, b'_0=\mathsf{false} \,]\\
+\end{array} \right\}
+$">
+</DIV>
+The initial state is the term <!-- MATH
+ $\mathsf{state}(\mathsf{noncrit}_0,\mathsf{noncrit}_1,\mathsf{false}, \mathsf{false}, \mathsf{0})$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.55ex; vertical-align: -0.70ex; " SRC="img11.svg"
+ ALT="$\mathsf{state}(\mathsf{noncrit}_0,\mathsf{noncrit}_1,\mathsf{false}, \mathsf{false}, \mathsf{0})$"></SPAN>.
+For the <SPAN  CLASS="textit">race freedom</SPAN> of mutual exclusion in the above LCTRS <!-- MATH
+ $\mathcal{R}_{\scriptsize 1}$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.16ex; vertical-align: -0.46ex; " SRC="img12.svg"
+ ALT="$\mathcal{R}_{\scriptsize 1}$"></SPAN>, the error states are represented by <!-- MATH
+ $\langle \mathsf{state}(\mathsf{crit}_0,\mathsf{crit}_1,b_0, b_1, x) \mid \mathsf{true} \rangle$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.55ex; vertical-align: -0.70ex; " SRC="img13.svg"
+ ALT="$\langle \mathsf{state}(\mathsf{crit}_0,\mathsf{crit}_1,b_0, b_1, x) \mid \mathsf{true} \rangle$"></SPAN>, and we generate the following LCTRS:
+<DIV CLASS="displaymath">
+<!-- MATH
+ \begin{displaymath}
+\mathcal{R}_{\scriptsize 1}^\forall
+    =
+    \mathcal{R}_{\scriptsize 1}
+    \cup
+    \{~
+    \mathsf{state}(p_0,p_1,b_0,b_1,x) \to \mathsf{success}, ~
+    \mathsf{state}(\mathsf{crit}_0,\mathsf{crit}_1,b_0,b_1,x) \to \mathsf{error}
+    ~\}
+\end{displaymath}
+ -->
+
+<IMG
+ STYLE="height: 2.89ex; vertical-align: -0.70ex; " SRC="img14.svg"
+ ALT="$\displaystyle \mathcal{R}_{\scriptsize 1}^\forall
+=
+\mathcal{R}_{\scriptsize ...
+...thsf{state}(\mathsf{crit}_0,\mathsf{crit}_1,b_0,b_1,x) \to \mathsf{error}
+~\}
+$">
+</DIV>
+The race freedom is reduced to the following APR problem of <!-- MATH
+ $\mathcal{R}_{\scriptsize 1}^\forall$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.77ex; vertical-align: -0.69ex; " SRC="img15.svg"
+ ALT="$\mathcal{R}_{\scriptsize 1}^\forall$"></SPAN>:
+<DIV CLASS="displaymath">
+<!-- MATH
+ \begin{displaymath}
+\langle
+\mathsf{state}(\mathsf{noncrit}_0,\mathsf{noncrit}_1,\mathsf{false}, \mathsf{false}, \mathsf{0})
+\mid \mathsf{true} \rangle
+\Rightarrow
+\langle \mathsf{success}\mid \mathsf{true} \rangle
+\end{displaymath}
+ -->
+
+<IMG
+ STYLE="height: 2.55ex; vertical-align: -0.70ex; " SRC="img16.svg"
+ ALT="$\displaystyle \langle
+\mathsf{state}(\mathsf{noncrit}_0,\mathsf{noncrit}_1,\mat...
+...f{true} \rangle
+\Rightarrow
+\langle \mathsf{success}\mid \mathsf{true} \rangle
+$">
+</DIV>
+
+<P>
+If we add to the LCTRS in [<A
+ HREF="node1.html#BK08">1</A>, Example&nbsp;2.25] a shared variable <SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.23ex; vertical-align: -0.12ex; " SRC="img17.svg"
+ ALT="$z$"></SPAN> that is incremented in moving from <!-- MATH
+ $\mathsf{crit}_i$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.15ex; vertical-align: -0.46ex; " SRC="img7.svg"
+ ALT="$\mathsf{crit}_i$"></SPAN> to <!-- MATH
+ $\mathsf{noncrit}_i$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.15ex; vertical-align: -0.46ex; " SRC="img18.svg"
+ ALT="$\mathsf{noncrit}_i$"></SPAN>, then the AITS has infinitely many states.
+
+<P>
+Mutual Exclusion with Semaphores [<A
+ HREF="node1.html#BK08">1</A>, Example&nbsp;2.24]
+
+<P>
+Two processes <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.16ex; vertical-align: -0.46ex; " SRC="img19.svg"
+ ALT="$P_0$"></SPAN> and <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.16ex; vertical-align: -0.46ex; " SRC="img20.svg"
+ ALT="$P_1$"></SPAN> share a binary semaphore <SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.68ex; vertical-align: -0.57ex; " SRC="img21.svg"
+ ALT="$y$"></SPAN>, a lock to access the critical sections <!-- MATH
+ $\mathsf{crit}_0$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.15ex; vertical-align: -0.46ex; " SRC="img22.svg"
+ ALT="$\mathsf{crit}_0$"></SPAN> and <!-- MATH
+ $\mathsf{crit}_1$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.15ex; vertical-align: -0.46ex; " SRC="img23.svg"
+ ALT="$\mathsf{crit}_1$"></SPAN>:
+If <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.17ex; vertical-align: -0.57ex; " SRC="img24.svg"
+ ALT="$y=0$"></SPAN>, then the semaphore is currently possessed by one of the processes;
+otherwise, the semaphore is available, and a process enters the critical section, decrementing the value of <SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.68ex; vertical-align: -0.57ex; " SRC="img21.svg"
+ ALT="$y$"></SPAN> by <SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.72ex; vertical-align: -0.12ex; " SRC="img25.svg"
+ ALT="$1$"></SPAN>;
+when the process exits the critical section, it increments the value of <SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.68ex; vertical-align: -0.57ex; " SRC="img21.svg"
+ ALT="$y$"></SPAN> by <SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.72ex; vertical-align: -0.12ex; " SRC="img25.svg"
+ ALT="$1$"></SPAN>.
+<DIV CLASS="displaymath">
+<!-- MATH
+ \begin{displaymath}
+\xymatrix @C=6ex{
+            \ar[r] & \ovalbox{$\mathsf{noncrit}_i$} \ar[rrr] &&& \ovalbox{$\mathsf{wait}_i$} \ar[rrr]^{y>0 : y:=y-1} &&& \ovalbox{$\mathsf{crit}_i$} \ar@/^12pt/[llllll]^{y:=y+1}
+        }
+\end{displaymath}
+ -->
+
+<IMG
+ STYLE="height: 8.50ex; vertical-align: -5.08ex; " SRC="img26.svg"
+ ALT="$\displaystyle \xymatrix @C=6ex{
+\ar[r] &amp; \ovalbox{$\mathsf{noncrit}_i$} \ar[rr...
+...{y&gt;0 : y:=y-1} &amp;&amp;&amp; \ovalbox{$\mathsf{crit}_i$} \ar@/^12pt/[llllll]^{y:=y+1}
+}
+$">
+</DIV>
+Note that this AITS is race-free but not starvation-free due to unfair execution paths.
+
+<P>
+Starvation freedom for <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.16ex; vertical-align: -0.46ex; " SRC="img19.svg"
+ ALT="$P_0$"></SPAN> w.r.t. its critical section <!-- MATH
+ $\mathsf{crit}_0$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.15ex; vertical-align: -0.46ex; " SRC="img22.svg"
+ ALT="$\mathsf{crit}_0$"></SPAN> is reduced by our method to the APR problem
+<DIV CLASS="displaymath">
+<!-- MATH
+ \begin{displaymath}
+\langle \mathsf{state}(\mathsf{noncrit}_0,\mathsf{noncrit}_1,\mathsf{1},\mathsf{0}) \mid \mathsf{true} \rangle
+\Rightarrow
+\langle \mathsf{success} \mid \mathsf{true} \rangle
+\end{displaymath}
+ -->
+
+<IMG
+ STYLE="height: 2.55ex; vertical-align: -0.70ex; " SRC="img27.svg"
+ ALT="$\displaystyle \langle \mathsf{state}(\mathsf{noncrit}_0,\mathsf{noncrit}_1,\mat...
+...true} \rangle
+\Rightarrow
+\langle \mathsf{success} \mid \mathsf{true} \rangle
+$">
+</DIV>
+of the following LCTRS over the signature
+<!-- MATH
+ $\Sigma^{\mathit{int}}_{\mathit{theory}}\cup \{%\left\{
+\mathsf{noncrit}_0,
+\mathsf{wait}_0,
+\mathsf{crit}_0,
+\mathsf{noncrit}_1,
+\mathsf{wait}_1,
+\mathsf{crit}_1  :  \mathtt{loc}, ~
+\mathsf{state}  :  \mathtt{loc} \times \mathtt{loc} \times \mathtt{int} \times \mathtt{int} \Rightarrow \mathtt{state}, ~
+\mathsf{success},
+\mathsf{error}  :  \mathtt{state}
+\} %\right\}$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 3.11ex; vertical-align: -1.09ex; " SRC="img28.svg"
+ ALT="$\Sigma^{\mathit{int}}_{\mathit{theory}}\cup \{%\left\{
+\mathsf{noncrit}_0,
+\mat...
+...athtt{state}, ~
+\mathsf{success},
+\mathsf{error} : \mathtt{state}
+\} %\right\}
+$"></SPAN>:
+<DIV CLASS="displaymath">
+<!-- MATH
+ \begin{displaymath}
+\left\{
+\begin{array}{r@{\>}c@{\>}ll}
+   \mathsf{state}(\mathsf{noncrit}_0,\mathit{p}_1,\mathit{y},\mathit{c})
+ & \to
+ & \mathsf{state}(\mathsf{wait}_0,\mathit{p}_1,\mathit{y},\mathit{c'})
+ & [\, \mathit{c'} = \mathsf{1} \,]\\
+   \mathsf{state}(\mathsf{wait}_0,\mathit{p}_1,\mathit{y},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{crit}_0,\mathit{p}_1,\mathit{y'},\mathit{c'})
+ & [\, \mathit{y} > \mathsf{0} \land \mathit{y'} = \mathit{y} - \mathsf{1} \land \mathit{c'} = \mathsf{0} \,]\\
+  \mathsf{state}(\mathsf{crit}_0,\mathit{p}_1,\mathit{y},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{noncrit}_0,\mathit{p}_1,\mathit{y'},\mathit{c})
+ & [\, \mathit{y'} = \mathit{y} + \mathsf{1} \,]\\[3pt]
+   \mathsf{state}(\mathit{p}_0,\mathsf{noncrit}_1,\mathit{y},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathit{p}_0,\mathsf{wait}_1,\mathit{y},\mathit{c'})
+ & [\, \mathit{c'} = \mathsf{inc}_{\geq\mathsf{1}}(c) \,]\\
+   \mathsf{state}(\mathit{p}_0,\mathsf{wait}_1,\mathit{y},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathit{p}_0,\mathsf{crit}_1,\mathit{y'},\mathit{c'})
+ & [\, \mathit{y} > \mathsf{0} \land \mathit{y'} = \mathit{y} - \mathsf{1} \land \mathit{c'} = \mathsf{inc}_{\geq\mathsf{1}}(c) \,]\\
+   \mathsf{state}(\mathit{p}_0,\mathsf{crit}_1,\mathit{y},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathit{p}_0,\mathsf{noncrit}_1,\mathit{y'},\mathit{c'})
+ & [\, \mathit{y'} = \mathit{y} + \mathsf{1} \land \mathit{c'} = \mathsf{inc}_{\geq\mathsf{1}}(c) \,]\\%[3pt]
+   \mathsf{state}(\mathit{p}_0,\mathit{p}_1,\mathit{y},\mathit{c})
+ & \to 
+ & \mathsf{success}\\[3pt]
+   \mathsf{state}(\mathsf{wait}_0,\mathit{p}_1,\mathit{y},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{c}_{\mathit{max}} \,]\\
+   \mathsf{state}(\mathsf{wait}_0,\mathsf{wait}_1,\mathit{y},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \neg(\mathit{y} > \mathsf{0}) \land \mathit{c} > \mathsf{0} \,]\\
+\end{array}
+\right\}
+\end{displaymath}
+ -->
+
+<IMG
+ STYLE="height: 26.61ex; vertical-align: -12.77ex; " SRC="img29.svg"
+ ALT="$\displaystyle \left\{
+\begin{array}{r@{\&gt;}c@{\&gt;}ll}
+\mathsf{state}(\mathsf{non...
+...thit{y} &gt; \mathsf{0}) \land \mathit{c} &gt; \mathsf{0} \,]\\
+\end{array}\right\}
+$">
+</DIV>
+
+<P>
+Mutual Exclusion by Means of an Arbiter [<A
+ HREF="node1.html#BK08">1</A>, Example&nbsp;2.28]
+
+<P>
+Two processes <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.16ex; vertical-align: -0.46ex; " SRC="img19.svg"
+ ALT="$P_0$"></SPAN> and <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.16ex; vertical-align: -0.46ex; " SRC="img20.svg"
+ ALT="$P_1$"></SPAN> alternate infinitely often between noncritical and critical sections, and 
+the third process, named <SPAN  CLASS="textit">Arbiter</SPAN>, behaves like a semaphore:
+    <DIV CLASS="displaymath">
+<!-- MATH
+ \begin{displaymath}
+\begin{array}{cc}
+        \xymatrix @C=3ex{
+            \ar[r] & \ovalbox{$\mathsf{noncrit}_i$} \ar[rrr]^{request} &&& \ovalbox{$\mathsf{crit}_i$} \ar@<0.8ex>[lll]^{release}
+        }
+	&
+    
+        \xymatrix @C=3ex{
+            \ar[r] & \ovalbox{$\mathsf{unlock}$} \ar[rrr]^{request} &&& \ovalbox{$\mathsf{lock}$} \ar@<0.8ex>[lll]^{release}
+        }
+    \\[20pt]
+    \mbox{(a) $P_i$}
+    &
+	\mbox{(b) \textit{Arbiter}}
+    \end{array}
+    
+\end{displaymath}
+ -->
+
+<IMG
+ STYLE="height: 11.75ex; vertical-align: -5.31ex; " SRC="img30.svg"
+ ALT="$\displaystyle \begin{array}{cc}
+\xymatrix @C=3ex{
+\ar[r] &amp; \ovalbox{$\maths...
+...}
+}
+\\ [20pt]
+\mbox{(a) $P_i$}
+&amp;
+\mbox{(b) \textit{Arbiter}}
+\end{array} $">
+</DIV>
+Processes <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.16ex; vertical-align: -0.46ex; " SRC="img19.svg"
+ ALT="$P_0$"></SPAN> and <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.16ex; vertical-align: -0.46ex; " SRC="img20.svg"
+ ALT="$P_1$"></SPAN> have to transition simultaneously with <SPAN  CLASS="textit">Arbiter</SPAN> by means of <SPAN  CLASS="textit">handshaking</SPAN>&mdash;this ITS is not an AITS but an <SPAN  CLASS="textit">ITS with handshaking</SPAN>.
+When the location of <SPAN  CLASS="textit">Arbiter</SPAN> is <SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.84ex; vertical-align: -0.12ex; " SRC="img31.svg"
+ ALT="$\mathsf{lock}$"></SPAN>, the critical section is locked, and when the location is <!-- MATH
+ $\mathsf{unlock}$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.84ex; vertical-align: -0.12ex; " SRC="img32.svg"
+ ALT="$\mathsf{unlock}$"></SPAN>, the critical section is free.
+Note that this ITS is race-free but not starvation-free due to unfair execution paths.
+
+<P>
+Starvation freedom for <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.16ex; vertical-align: -0.46ex; " SRC="img19.svg"
+ ALT="$P_0$"></SPAN> w.r.t. its critical section <!-- MATH
+ $\mathsf{crit}_0$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.15ex; vertical-align: -0.46ex; " SRC="img22.svg"
+ ALT="$\mathsf{crit}_0$"></SPAN> is reduced by our method to the APR problem
+<DIV CLASS="displaymath">
+<!-- MATH
+ \begin{displaymath}
+\langle \mathsf{state}(\mathsf{noncrit}_0,\mathsf{noncrit}_1,\mathsf{unlock},\mathsf{1}) \mid \mathsf{true} \rangle
+\Rightarrow
+\langle \mathsf{success} \mid \mathsf{true} \rangle
+\end{displaymath}
+ -->
+
+<IMG
+ STYLE="height: 2.55ex; vertical-align: -0.70ex; " SRC="img33.svg"
+ ALT="$\displaystyle \langle \mathsf{state}(\mathsf{noncrit}_0,\mathsf{noncrit}_1,\mat...
+...true} \rangle
+\Rightarrow
+\langle \mathsf{success} \mid \mathsf{true} \rangle
+$">
+</DIV>
+of the following LCTRS over the signature
+<!-- MATH
+ $\Sigma^{\mathit{int}}_{\mathit{theory}}\cup\{
+\mathsf{noncrit}_0,
+\mathsf{crit}_0,
+\mathsf{noncrit}_1,
+\mathsf{crit}_1,
+\mathsf{unlock},
+\mathsf{lock} : \mathtt{loc}, ~
+\mathsf{state} : \mathtt{loc} \times \mathtt{loc} \times \mathtt{loc} \times \mathtt{int} \Rightarrow \mathtt{state}, ~
+\mathsf{success},
+\mathsf{error} : \mathtt{state}
+\}$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 3.11ex; vertical-align: -1.09ex; " SRC="img34.svg"
+ ALT="$\Sigma^{\mathit{int}}_{\mathit{theory}}\cup\{
+\mathsf{noncrit}_0,
+\mathsf{crit}...
+...htarrow \mathtt{state}, ~
+\mathsf{success},
+\mathsf{error} : \mathtt{state}
+\}
+$"></SPAN>:
+<DIV CLASS="displaymath">
+<!-- MATH
+ \begin{displaymath}
+\left\{
+\begin{array}{r@{\,}c@{\,}l@{\,}l}
+   \mathsf{state}(\mathsf{noncrit}_0,\mathit{p}_1,\mathsf{unlock},\mathit{c})
+ & \to
+ & \mathsf{state}(\mathsf{crit}_0,\mathit{p}_1,\mathsf{lock},\mathit{c'})
+ & [\, \mathit{c'} = \mathsf{0} \,]\\
+   \mathsf{state}(\mathsf{crit}_0,\mathit{p}_1,\mathsf{lock},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{noncrit}_0,\mathit{p}_1,\mathsf{unlock},\mathit{c'})
+ & [\, \mathit{c'} = \mathsf{1} \,]\\[3pt]
+   \mathsf{state}(\mathit{p}_0,\mathsf{noncrit}_1,\mathsf{unlock},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathit{p}_0,\mathsf{crit}_1,\mathsf{lock},\mathit{c'})
+ & [\, \mathit{c'} \!= \mathsf{inc}_{\geq\mathsf{1}}(c) \,]\\
+   \mathsf{state}(\mathit{p}_0,\mathsf{crit}_1,\mathsf{lock},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathit{p}_0,\mathsf{noncrit}_1,\mathsf{unlock},\mathit{c'})
+ & [\, \mathit{c'} \!= \mathsf{inc}_{\geq\mathsf{1}}(c) \,]\\[3pt]
+   \mathsf{state}(\mathit{p}_0,\mathit{p}_1,\mathit{p}_2,\mathit{c})
+ & \to 
+ & \mathsf{success}\\[3pt]
+   \mathsf{state}(\mathsf{noncrit}_0,\mathit{p}_1,\mathit{p}_2,\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{c}_{\mathit{max}} \,]\\
+   \mathsf{state}(\mathsf{noncrit}_0,\mathsf{noncrit}_1,\mathsf{lock},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{0} \,]\\
+   \mathsf{state}(\mathsf{crit}_0,\mathsf{crit}_1,\mathsf{unlock},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{0} \,]\\
+\end{array}
+\right\}
+\end{displaymath}
+ -->
+
+<IMG
+ STYLE="height: 24.53ex; vertical-align: -11.73ex; " SRC="img35.svg"
+ ALT="$\displaystyle \left\{
+\begin{array}{r@{\,}c@{\,}l@{\,}l}
+\mathsf{state}(\maths...
+...o
+&amp; \mathsf{error}
+&amp; [\, \mathit{c} &gt; \mathsf{0} \,]\\
+\end{array}\right\}
+$">
+</DIV>
+
+<P>
+Railroad Crossing [<A
+ HREF="node1.html#BK08">1</A>, Example&nbsp;2.30]
+
+<P>
+A railroad crossing control system consists of three processes <SPAN  CLASS="textit">Train</SPAN>, <SPAN  CLASS="textit">Gate</SPAN>, and <SPAN  CLASS="textit">Controller</SPAN>:
+<DIV CLASS="displaymath">
+<!-- MATH
+ \begin{displaymath}
+\begin{array}{ccc}
+        \xymatrix @R=3ex@C=4ex{
+        \ar[d]\\
+            \ovalbox{$\mathsf{far}$} \ar[rr]^{approach} && \ovalbox{$\mathsf{near}$} \ar[ld]^{enter} \\
+            & \ovalbox{$\mathsf{in}$} \ar[lu]^{exit} &
+        }
+	&
+	
+        \xymatrix @R=3ex@C=7ex{
+            \ar[d]\\
+            \ovalbox{$\mathsf{ctrl0}$} \ar[d]_{approach} & \ovalbox{$\mathsf{ctrl3}$} \ar[l]_{raise} \\
+            \ovalbox{$\mathsf{ctrl1}$} \ar[r]_{lower} & \ovalbox{$\mathsf{ctrl2}$} \ar[u]_{exit}
+         }
+    &
+    
+        \xymatrix @R=3ex@C=7ex{
+            \ar[d] \\
+             \ovalbox{$\mathsf{up}$} \ar[r]^{lower} & \ovalbox{$\mathsf{down}$} \ar@<0.8ex>[l]^{raise}
+        }
+    \\[70pt]
+    \mbox{(a) \textit{Train}}
+    &
+	\mbox{(b) \textit{Controller}}
+	&
+    \mbox{(c) \textit{Gate}}
+\end{array}
+\end{displaymath}
+ -->
+
+<IMG
+ STYLE="height: 21.98ex; vertical-align: -10.45ex; " SRC="img36.svg"
+ ALT="$\displaystyle \begin{array}{ccc}
+\xymatrix @R=3ex@C=4ex{
+\ar[d]\\
+\ovalbo...
+...n}}
+&amp;
+\mbox{(b) \textit{Controller}}
+&amp;
+\mbox{(c) \textit{Gate}}
+\end{array}$">
+</DIV>
+Process <SPAN  CLASS="textit">Train</SPAN> has three locations, <SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.84ex; vertical-align: -0.12ex; " SRC="img37.svg"
+ ALT="$\mathsf{far}$"></SPAN>, <SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.26ex; vertical-align: -0.12ex; " SRC="img38.svg"
+ ALT="$\mathsf{near}$"></SPAN>, and <SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.80ex; vertical-align: -0.12ex; " SRC="img39.svg"
+ ALT="$\mathsf{in}$"></SPAN>:
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.84ex; vertical-align: -0.12ex; " SRC="img37.svg"
+ ALT="$\mathsf{far}$"></SPAN> means that a train is not close to the crossing;
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.26ex; vertical-align: -0.12ex; " SRC="img38.svg"
+ ALT="$\mathsf{near}$"></SPAN> means that  the train is approaching the crossing and has just sent a
+signal to notify this;
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.80ex; vertical-align: -0.12ex; " SRC="img39.svg"
+ ALT="$\mathsf{in}$"></SPAN> means that the train is at the crossing.
+Process <SPAN  CLASS="textit">Gate</SPAN> has two locations, <SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.71ex; vertical-align: -0.57ex; " SRC="img40.svg"
+ ALT="$\mathsf{up}$"></SPAN> and <SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.84ex; vertical-align: -0.12ex; " SRC="img41.svg"
+ ALT="$\mathsf{down}$"></SPAN>:
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.71ex; vertical-align: -0.57ex; " SRC="img40.svg"
+ ALT="$\mathsf{up}$"></SPAN> and <SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.84ex; vertical-align: -0.12ex; " SRC="img41.svg"
+ ALT="$\mathsf{down}$"></SPAN> mean that the bar of the gate is up and down, respectively.
+Process <SPAN  CLASS="textit">Controller</SPAN> transitions from state <!-- MATH
+ $\mathsf{ctrl0}$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.84ex; vertical-align: -0.12ex; " SRC="img42.svg"
+ ALT="$\mathsf{ctrl0}$"></SPAN> to location <!-- MATH
+ $\mathsf{ctrl1}$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.84ex; vertical-align: -0.12ex; " SRC="img43.svg"
+ ALT="$\mathsf{ctrl1}$"></SPAN> when the train is approaching the crossing, i.e., <SPAN  CLASS="textit">Train</SPAN> transitions from <SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.84ex; vertical-align: -0.12ex; " SRC="img37.svg"
+ ALT="$\mathsf{far}$"></SPAN> to <SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.26ex; vertical-align: -0.12ex; " SRC="img38.svg"
+ ALT="$\mathsf{near}$"></SPAN>;
+then, the controller sends a signal to the gate in order to raise the gate. 
+Locations <SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.80ex; vertical-align: -0.12ex; " SRC="img39.svg"
+ ALT="$\mathsf{in}$"></SPAN> and <SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.84ex; vertical-align: -0.12ex; " SRC="img41.svg"
+ ALT="$\mathsf{down}$"></SPAN> can be considered critical sections of <SPAN  CLASS="textit">Train</SPAN> and <SPAN  CLASS="textit">Gate</SPAN>, respectively.
+Note that this AITS is race- and starvation-free.
+
+<P>
+Starvation freedom for <SPAN  CLASS="textit">Train</SPAN> w.r.t. its critical section <SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.80ex; vertical-align: -0.12ex; " SRC="img39.svg"
+ ALT="$\mathsf{in}$"></SPAN> is reduced by our method to the APR problem
+<DIV CLASS="displaymath">
+<!-- MATH
+ \begin{displaymath}
+\langle \mathsf{state}(\mathsf{far},\mathsf{ctrl0},\mathsf{up},\mathsf{0}) \mid \mathsf{true} \rangle
+\Rightarrow
+\langle \mathsf{success} \mid \mathsf{true} \rangle
+\end{displaymath}
+ -->
+
+<IMG
+ STYLE="height: 2.55ex; vertical-align: -0.70ex; " SRC="img44.svg"
+ ALT="$\displaystyle \langle \mathsf{state}(\mathsf{far},\mathsf{ctrl0},\mathsf{up},\m...
+...true} \rangle
+\Rightarrow
+\langle \mathsf{success} \mid \mathsf{true} \rangle
+$">
+</DIV>
+of the following LCTRS over the signature
+<!-- MATH
+ $\Sigma^{\mathit{int}}_{\mathit{theory}}\cup\{
+\mathsf{far},
+\mathsf{near},
+\mathsf{in},
+\mathsf{ctrl0},
+\mathsf{ctrl1},
+\mathsf{ctrl2},
+\mathsf{ctrl3},
+\mathsf{up},
+\mathsf{down} : \mathtt{loc}, ~
+\mathsf{state} : \mathtt{loc} \times \mathtt{loc} \times \mathtt{loc} \times \mathtt{int} \Rightarrow \mathtt{state}, ~
+\mathsf{success},
+\mathsf{error} : \mathtt{state}
+\}$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 3.11ex; vertical-align: -1.09ex; " SRC="img45.svg"
+ ALT="$\Sigma^{\mathit{int}}_{\mathit{theory}}\cup\{
+\mathsf{far},
+\mathsf{near},
+\mat...
+...htarrow \mathtt{state}, ~
+\mathsf{success},
+\mathsf{error} : \mathtt{state}
+\}
+$"></SPAN>:
+<DIV CLASS="displaymath">
+<!-- MATH
+ \begin{displaymath}
+\left\{
+\begin{array}{r@{\>}c@{\>}ll}
+   \mathsf{state}(\mathsf{far},\mathsf{ctrl0},\mathit{g},\mathit{c})
+ & \to
+ & \mathsf{state}(\mathsf{near},\mathsf{ctrl1},\mathit{g},\mathit{c}')
+ & [\, \mathit{c}' = \mathsf{1} \,]\\
+   \mathsf{state}(\mathsf{near},\mathit{ct},\mathit{g},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{in},\mathit{ct},\mathit{g},\mathit{c}')
+ & [\, \mathit{c}' = \mathsf{0} \,]\\
+   \mathsf{state}(\mathsf{in},\mathsf{ctrl2},\mathit{g},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{far},\mathsf{ctrl3},\mathit{g},\mathit{c})\\[3pt]
+   \mathsf{state}(\mathit{t},\mathsf{ctrl1},\mathsf{up},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathit{t},\mathsf{ctrl2},\mathsf{down},\mathit{c}')
+ & [\, \mathit{c}' = \mathsf{inc}_{\geq\mathsf{1}}(\mathit{c}) \,]\\
+   \mathsf{state}(\mathit{t},\mathsf{ctrl3},\mathsf{down},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathit{t},\mathsf{ctrl0},\mathsf{up},\mathit{c})
+ & [\, \mathit{c}' = \mathsf{inc}_{\geq\mathsf{1}}(\mathit{c}) \,]\\[3pt]
+  \mathsf{state}(\mathit{t},\mathit{ct},\mathit{g},\mathit{c})
+ & \to 
+ & \mathsf{success}\\[3pt]
+   \mathsf{state}(\mathsf{near},\mathit{ct},\mathit{g},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{c}_{\mathit{max}} \,]\\
+   \mathsf{state}(\mathsf{far},\mathsf{ctrl1},\mathsf{down},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{0} \,]\\
+   \mathsf{state}(\mathsf{far},\mathsf{ctrl2},\mathsf{down},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{0} \,]\\
+   \mathsf{state}(\mathsf{far},\mathsf{ctrl2},\mathsf{up},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{0} \,]\\
+   \mathsf{state}(\mathsf{far},\mathsf{ctrl3},\mathsf{up},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{0} \,]\\
+   \mathsf{state}(\mathsf{in},\mathsf{ctrl0},\mathsf{up},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{0} \,]\\
+   \mathsf{state}(\mathsf{in},\mathsf{ctrl0},\mathsf{down},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{0} \,]\\
+   \mathsf{state}(\mathsf{in},\mathsf{ctrl3},\mathsf{up},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{0} \,]\\
+   \mathsf{state}(\mathsf{in},\mathsf{ctrl1},\mathsf{down},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{0} \,]\\
+\end{array}
+\right\}
+\end{displaymath}
+ -->
+
+<IMG
+ STYLE="height: 43.97ex; vertical-align: -21.48ex; " SRC="img46.svg"
+ ALT="$\displaystyle \left\{
+\begin{array}{r@{\&gt;}c@{\&gt;}ll}
+\mathsf{state}(\mathsf{far...
+...o
+&amp; \mathsf{error}
+&amp; [\, \mathit{c} &gt; \mathsf{0} \,]\\
+\end{array}\right\}
+$">
+</DIV>
+
+<P>
+Generalized Peterson’s Mutual Exclusion&nbsp;[<A
+ HREF="node1.html#BK08">1</A>, Exercise&nbsp;2.7]
+
+<P>
+Given an arbitrary number <SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.23ex; vertical-align: -0.12ex; " SRC="img47.svg"
+ ALT="$n$"></SPAN> (<SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.04ex; vertical-align: -0.43ex; " SRC="img48.svg"
+ ALT="$\ge 2$"></SPAN>),
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.23ex; vertical-align: -0.12ex; " SRC="img47.svg"
+ ALT="$n$"></SPAN> processes <!-- MATH
+ $P_0,\ldots,P_{n-1}$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.35ex; vertical-align: -0.66ex; " SRC="img49.svg"
+ ALT="$P_0,\ldots,P_{n-1}$"></SPAN> (<SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.04ex; vertical-align: -0.43ex; " SRC="img50.svg"
+ ALT="$n\geq 2$"></SPAN>) share variables <!-- MATH
+ $p_0, \ldots, p_{n-1}$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.77ex; vertical-align: -0.66ex; " SRC="img51.svg"
+ ALT="$p_0, \ldots, p_{n-1}$"></SPAN> and <!-- MATH
+ $y_1, \ldots, y_{n-1}$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.77ex; vertical-align: -0.66ex; " SRC="img52.svg"
+ ALT="$y_1, \ldots, y_{n-1}$"></SPAN>.
+The basic concept of the mutual exclusion algorithm is that each process passes through <SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.23ex; vertical-align: -0.12ex; " SRC="img47.svg"
+ ALT="$n$"></SPAN> &ldquo;levels&rdquo;&mdash;<!-- MATH
+ $\mathsf{level}_{i,1},\ldots,\mathsf{level}_{i,n-1}$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.50ex; vertical-align: -0.78ex; " SRC="img53.svg"
+ ALT="$\mathsf{level}_{i,1},\ldots,\mathsf{level}_{i,n-1}$"></SPAN> are waiting locations of <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.16ex; vertical-align: -0.46ex; " SRC="img1.svg"
+ ALT="$P_i$"></SPAN>&mdash;before acquiring access to the critical section <!-- MATH
+ $\mathsf{crit}_i$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.15ex; vertical-align: -0.46ex; " SRC="img7.svg"
+ ALT="$\mathsf{crit}_i$"></SPAN>, where
+<!-- MATH
+ $\phi_{i,j} =~ {y_j \ne i}\lor \bigwedge_{0\le k<n, k\ne i}p_k < j$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.98ex; vertical-align: -1.13ex; " SRC="img54.svg"
+ ALT="$\phi_{i,j} =~ {y_j \ne i}\lor \bigwedge_{0\le k&lt;n, k\ne i}p_k &lt; j
+$"></SPAN>:
+    <DIV CLASS="displaymath">
+<!-- MATH
+ \begin{displaymath}
+\xymatrix @R=5ex@C=12ex{
+            \ar[d] \\
+            \ovalbox{$\mathsf{noncrit}_i$} \ar[d]^{\langle p_i, y_1\rangle := \langle\mathsf{1},i\rangle} &&& \ovalbox{$\mathsf{crit}_i$} \ar[lll]_{p_i := \mathsf{0}}
+            & \ovalbox{$\mathsf{level}_{i,n-1}$} \ar[l]_{\phi_{i,n-1}} \\
+            \ovalbox{$\mathsf{level}_{i,1}$} \ar[rr]_{\phi_{i,1}: \langle p_i,y_2\rangle := \langle\mathsf{2},i\rangle} && \,\cdots\, \ar[rr]_{\hspace{-3ex}\phi_{i,n-3}: \langle p_i,y_{n-2}\rangle := \langle n-2, i\rangle} && \ovalbox{$\mathsf{level}_{i,n-2}$} \ar[u]^{\phi_{i,n-2}: \langle p_i,y_{n-1}\rangle := \langle n-1, i\rangle}
+        }
+    
+\end{displaymath}
+ -->
+
+<IMG
+ STYLE="height: 22.20ex; vertical-align: -21.18ex; " SRC="img55.svg"
+ ALT="$\displaystyle \xymatrix @R=5ex@C=12ex{
+\ar[d] \\
+\ovalbox{$\mathsf{noncrit}_...
+...\ar[u]^{\phi_{i,n-2}: \langle p_i,y_{n-1}\rangle := \langle n-1, i\rangle}
+}
+$">
+</DIV>
+If <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.21ex; vertical-align: -0.57ex; " SRC="img56.svg"
+ ALT="$p_i = j$"></SPAN>, then process <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.16ex; vertical-align: -0.46ex; " SRC="img1.svg"
+ ALT="$P_i$"></SPAN> is currently at level <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.21ex; vertical-align: -0.57ex; " SRC="img57.svg"
+ ALT="$j$"></SPAN>;
+if <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.42ex; vertical-align: -0.78ex; " SRC="img58.svg"
+ ALT="$y_j = i$"></SPAN>, then process <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.16ex; vertical-align: -0.46ex; " SRC="img1.svg"
+ ALT="$P_i$"></SPAN> has the lowest priority at level <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.21ex; vertical-align: -0.57ex; " SRC="img57.svg"
+ ALT="$j$"></SPAN>.
+Process <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.16ex; vertical-align: -0.46ex; " SRC="img1.svg"
+ ALT="$P_i$"></SPAN> starts at level <SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.75ex; vertical-align: -0.12ex; " SRC="img59.svg"
+ ALT="$\mathsf{0}$"></SPAN> (the non-critical section <!-- MATH
+ $\mathsf{noncrit}_i$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.15ex; vertical-align: -0.46ex; " SRC="img18.svg"
+ ALT="$\mathsf{noncrit}_i$"></SPAN>).
+When trying to access the critical section, the process moves to level <SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.75ex; vertical-align: -0.12ex; " SRC="img60.svg"
+ ALT="$\mathsf{1}$"></SPAN>, having that <!-- MATH
+ $p_i = \mathsf{1}$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.20ex; vertical-align: -0.57ex; " SRC="img61.svg"
+ ALT="$p_i = \mathsf{1}$"></SPAN> and <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.21ex; vertical-align: -0.57ex; " SRC="img62.svg"
+ ALT="$y_1 = i$"></SPAN>.
+The process at level <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.21ex; vertical-align: -0.57ex; " SRC="img57.svg"
+ ALT="$j$"></SPAN> can move to the next level either when its priority at the level is not the lowest, i.e., the case where <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.29ex; vertical-align: -0.57ex; " SRC="img63.svg"
+ ALT="$y_1 \ne i$"></SPAN>, or when all other processes are at  lower levels, i.e., the case where <!-- MATH
+ $\bigwedge_{0\le k<n, k\ne i}p_k < j$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.98ex; vertical-align: -1.13ex; " SRC="img64.svg"
+ ALT="$\bigwedge_{0\le k&lt;n, k\ne i}p_k &lt; j$"></SPAN>.
+The process moves to level <SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.92ex; vertical-align: -0.31ex; " SRC="img65.svg"
+ ALT="$n-1$"></SPAN> after repeating this.
+Moving from level <SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.92ex; vertical-align: -0.31ex; " SRC="img65.svg"
+ ALT="$n-1$"></SPAN>, the process can finally enter the critical section.
+Note that this AITS is race-free for any <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.04ex; vertical-align: -0.43ex; " SRC="img50.svg"
+ ALT="$n\geq 2$"></SPAN>, starvation-free for <SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.72ex; vertical-align: -0.12ex; " SRC="img66.svg"
+ ALT="$n=2$"></SPAN> but not for <SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.81ex; vertical-align: -0.21ex; " SRC="img67.svg"
+ ALT="$n&gt;2$"></SPAN> due to unfair execution paths.
+
+<P>
+Starvation freedom for process <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.16ex; vertical-align: -0.46ex; " SRC="img19.svg"
+ ALT="$P_0$"></SPAN> w.r.t. its critical sections <!-- MATH
+ $\mathsf{crit}_0$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.15ex; vertical-align: -0.46ex; " SRC="img22.svg"
+ ALT="$\mathsf{crit}_0$"></SPAN> is reduced by our method to the APR problem
+<DIV CLASS="displaymath">
+<!-- MATH
+ \begin{displaymath}
+\langle
+   \mathsf{state}(\overbrace{\mathsf{noncrit},\ldots,\mathsf{noncrit}}^n,\overbrace{\mathsf{0},\ldots,\mathsf{0}}^n,\overrightarrow{{y}_{1..n-1}},\mathsf{0})
+   \mid \mathsf{true} \rangle
+ \Rightarrow
+ \langle \mathsf{success} \mid \mathsf{true} \rangle
+\end{displaymath}
+ -->
+
+<IMG
+ STYLE="height: 5.44ex; vertical-align: -0.70ex; " SRC="img68.svg"
+ ALT="$\displaystyle \langle
+\mathsf{state}(\overbrace{\mathsf{noncrit},\ldots,\maths...
+...ue} \rangle
+\Rightarrow
+\langle \mathsf{success} \mid \mathsf{true} \rangle
+$">
+</DIV>
+of the following LCTRS over the signature
+<!-- MATH
+ $\Sigma^{\mathit{int}}_{\mathit{theory}}\cup\{
+\mathsf{noncrit}_0,
+\ldots,
+\mathsf{noncrit}_{n-1},
+\mathsf{level}_{0,1},
+\mathsf{level}_{0,2},
+ \ldots,
+\mathsf{level}_{0,n-1},
+\ldots,
+\mathsf{level}_{n-1,n-1},
+\mathsf{crit}_0,
+\ldots,
+\mathsf{crit}_{n-1} : \mathtt{loc},
+\mathsf{state} : \overbrace{\mathtt{loc} \times \cdots \times \mathtt{loc}}^n \times \overbrace{\mathtt{int} \times \cdots \times \mathtt{int}}^n \times \overbrace{\mathtt{int} \times \cdots \times \mathtt{int}}^{n-1} \times \mathtt{int} \Rightarrow \mathtt{state}, 
+\mathsf{success},
+\mathsf{error} : \mathtt{state}
+\}$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 6.02ex; vertical-align: -1.09ex; " SRC="img69.svg"
+ ALT="$\Sigma^{\mathit{int}}_{\mathit{theory}}\cup\{
+\mathsf{noncrit}_0,
+\ldots,
+\math...
+...ghtarrow \mathtt{state},
+\mathsf{success},
+\mathsf{error} : \mathtt{state}
+\}
+$"></SPAN>:
+<DIV CLASS="displaymath">
+<!-- MATH
+ \begin{displaymath}
+\mathcal{R}_0 \cup (\bigcup_{i=1}^{n-1} \mathcal{R}'_i) \cup  \mathcal{R}''_0 \cup \bigcup_{\{k_0,\ldots,k_{n-1}\} \subseteq \{0,\ldots,n-1\}}
+\mathcal{R}'''_{k_0,\ldots,k_{n-1}}
+\end{displaymath}
+ -->
+
+<IMG
+ STYLE="height: 7.93ex; vertical-align: -3.66ex; " SRC="img70.svg"
+ ALT="$\displaystyle \mathcal{R}_0 \cup (\bigcup_{i=1}^{n-1} \mathcal{R}'_i) \cup \mat...
+...dots,k_{n-1}\} \subseteq \{0,\ldots,n-1\}}
+\mathcal{R}'''_{k_0,\ldots,k_{n-1}}
+$">
+</DIV>
+where
+<DIV CLASS="displaymath">
+<!-- MATH
+ \begin{displaymath}
+\mathcal{R}_0 =
+\left\{
+\begin{array}{r@{\>}c@{\>}ll}
+   \mathsf{state}(\mathsf{noncrit}_0,\overrightarrow{{prc}_{1..n-1}},\overrightarrow{{p}_{0..n-1}},\overrightarrow{{y}_{1..n-1}},\mathit{c})
+ & \to
+ & \mathsf{state}(\mathsf{level}_{0,1},\overrightarrow{{prc}_{1..n-1}},\mathit{p}_0',\overrightarrow{{p}_{2..n-1}},\mathit{y}_1',\overrightarrow{{y}_{2..n-1}},\mathit{c}') 
+ & [\, \mathit{p}_0' = \mathsf{1} \land \mathit{y}_1' = \mathsf{0} \land \mathit{c}' = \mathsf{1} \,]
+ \\
+   \mathsf{state}(\mathsf{level}_{0,1},\overrightarrow{{prc}_{1..n-1}},\overrightarrow{{p}_{0..n-1}},\overrightarrow{{y}_{1..n-1}},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{level}_{0,2},\overrightarrow{{prc}_{1..n-1}},\mathit{p}_0',\overrightarrow{{p}_{2..n-1}},\mathit{y}_1,\mathit{y}_2',\overrightarrow{{y}_{3..n-1}},\mathit{c}) 
+ & [\, \phi_{0,1} \land \mathit{p}_0' = \mathsf{2} \land \mathit{y}_2' = \mathsf{0} \,]
+ \\
+ & \vdots \\
+   \mathsf{state}(\mathsf{level}_{0,n-2},\overrightarrow{{prc}_{1..n-1}},\overrightarrow{{p}_{0..n-1}},\overrightarrow{{y}_{1..n-1}},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{level}_{0,n-1},\overrightarrow{{prc}_{1..n-1}},\mathit{p}_0',\overrightarrow{{p}_{1..n-1}},\overrightarrow{{y}_{1..n-2}},\mathit{y}_{n-1}',\mathit{c}) 
+ & [\, \phi_{0,n-2} \land \mathit{p}_0' = n-1 \land \mathit{y}_{n-1}' = \mathsf{0} \,]
+ \\
+   \mathsf{state}(\mathsf{level}_{0,n-1},\overrightarrow{{prc}_{1..n-1}},\overrightarrow{{p}_{0..n-1}},\overrightarrow{{y}_{1..n-1}},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{crit}_0,\overrightarrow{{prc}_{1..n-1}},\overrightarrow{{p}_{0..n-1}},\overrightarrow{{y}_{1..n-1}},\mathit{c}') 
+ & [\, \phi_{i,n-1} \land \mathit{c}' = \mathsf{0} \,]
+ \\
+   \mathsf{state}(\mathsf{crit}_0,\overrightarrow{{prc}_{1..n-1}},\overrightarrow{{p}_{0..n-1}},\overrightarrow{{y}_{1..n-1}},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{nonicrit}_0,\overrightarrow{{prc}_{1..n-1}},\mathit{p}_0',\overrightarrow{{p}_{1..n-1}},\overrightarrow{{y}_{1..n-1}},\mathit{c}) 
+ & [\, \mathit{p}_0' = \mathsf{0} \,]
+ \\
+\end{array}
+\right\}
+\end{displaymath}
+ -->
+
+<IMG
+ STYLE="height: 18.43ex; vertical-align: -8.67ex; " SRC="img71.svg"
+ ALT="$\displaystyle \mathcal{R}_0 =
+\left\{
+\begin{array}{r@{\&gt;}c@{\&gt;}ll}
+\mathsf{st...
+...}},\mathit{c})
+&amp; [\, \mathit{p}_0' = \mathsf{0} \,]
+\\
+\end{array}\right\}
+$">
+</DIV>
+
+<DIV CLASS="displaymath">
+<!-- MATH
+ \begin{displaymath}
+\mathcal{R}'_i =
+\left\{
+\begin{array}{r@{\>}c@{\>}lr}
+   \mathsf{state}(\overrightarrow{{prc}_{0..i-1}},\mathsf{noncrit}_i,\overrightarrow{{prc}_{i+1..n-1}},\overrightarrow{{p}_{0..n}},\overrightarrow{{y}_{1..n-1}},\mathit{c})
+ & \to
+ & \mathsf{state}(\overrightarrow{{prc}_{0..i-1}},\mathsf{level}_{i,1},\overrightarrow{{prc}_{i+1..n-1}},\overrightarrow{{p}_{0..i-1}},\mathit{p}_i',\overrightarrow{{p}_{i+1..n-1}},\mathit{y}_1',\overrightarrow{{y}_{2..n-1}},\mathit{c}') 
+ & [\, \mathit{p}_i' = \mathsf{1} \land \mathit{y}_1' = i \land \mathit{c}' = \mathsf{inc}_{\geq\mathsf{1}}(c) \,]
+ \\
+   \mathsf{state}(\overrightarrow{{prc}_{0..i-1}},\mathsf{level}_{i,1},\overrightarrow{{prc}_{i+1..n-1}},\overrightarrow{{p}_{0..n}},\overrightarrow{{y}_{1..n-1}},\mathit{c})
+ & \to 
+ & \mathsf{state}(\overrightarrow{{prc}_{0..i-1}},\mathsf{level}_{i,2},\overrightarrow{{prc}_{i+1..n-1}},\overrightarrow{{p}_{0..i-1}},\mathit{p}_i',\overrightarrow{{p}_{i+1..n-1}},\mathit{y}_1,\mathit{y}_2',\overrightarrow{{y}_{3..n-1}},\mathit{c}') 
+ & [\, \phi_{i,1} \land \mathit{p}_i' = \mathsf{2} \land \mathit{y}_2' = i \land \mathit{c}' = \mathsf{inc}_{\geq\mathsf{1}}(c) \,]
+ \\
+ & \vdots \\
+   \mathsf{state}(\overrightarrow{{prc}_{0..i-1}},\mathsf{level}_{i,n-2},\overrightarrow{{prc}_{i+1..n-1}},\overrightarrow{{p}_{0..n}},\overrightarrow{{y}_{1..n-1}},\mathit{c})
+ & \to 
+ & \mathsf{state}(\overrightarrow{{prc}_{0..i-1}},\mathsf{level}_{i,n-1},\overrightarrow{{prc}_{i+1..n-1}},\overrightarrow{{p}_{0..i-1}},\mathit{p}_i',\overrightarrow{{p}_{i+1..n-1}},\overrightarrow{{y}_{1..n-2}},\mathit{y}_{n-1}',\mathit{c}') 
+ & [\, \phi_{i,n-2} \land \mathit{p}_i' = n-1 \land \mathit{y}_{n-1}' = i \land \mathit{c}' = \mathsf{inc}_{\geq\mathsf{1}}(c) \,]
+ \\
+   \mathsf{state}(\overrightarrow{{prc}_{0..i-1}},\mathsf{level}_{i,n-1},\overrightarrow{{prc}_{i+1..n-1}},\overrightarrow{{p}_{0..n}},\overrightarrow{{y}_{1..n-1}},\mathit{c})
+ & \to 
+ & \mathsf{state}(\overrightarrow{{prc}_{0..i-1}},\mathsf{crit}_i,\overrightarrow{{prc}_{i+1..n-1}},\overrightarrow{{p}_{0..n-1}},\overrightarrow{{y}_{1..n-1}},\mathit{c}') 
+ & [\, \phi_{i,n-1} \land \mathit{c}' = \mathsf{inc}_{\geq\mathsf{1}}(c) \,]
+ \\
+   \mathsf{state}(\overrightarrow{{prc}_{0..i-1}},\mathsf{crit}_i,\overrightarrow{{prc}_{i+1..n-1}},\overrightarrow{{p}_{0..n}},\overrightarrow{{y}_{1..n-1}},\mathit{c})
+ & \to 
+ & \mathsf{state}(\overrightarrow{{prc}_{0..i-1}},\mathsf{noncrit}_i,\overrightarrow{{prc}_{i+1..n-1}},\overrightarrow{{p}_{0..i-1}},\mathit{p}_i',\overrightarrow{{p}_{i+1..n-1}},\overrightarrow{{y}_{1..n-1}},\mathit{c}') 
+ & [\, \mathit{p}_i' = \mathsf{0} \land \mathit{c}' = \mathsf{inc}_{\geq\mathsf{1}}(c) \,]
+ \\
+\end{array}
+\right\}
+\end{displaymath}
+ -->
+
+<IMG
+ STYLE="height: 18.43ex; vertical-align: -8.67ex; " SRC="img72.svg"
+ ALT="$\displaystyle \mathcal{R}'_i =
+\left\{
+\begin{array}{r@{\&gt;}c@{\&gt;}lr}
+\mathsf{s...
+...nd \mathit{c}' = \mathsf{inc}_{\geq\mathsf{1}}(c) \,]
+\\
+\end{array}\right\}
+$">
+</DIV>
+
+<DIV CLASS="displaymath">
+<!-- MATH
+ \begin{displaymath}
+\mathcal{R}''_0=
+\left\{
+\begin{array}{r@{\>}c@{\>}ll}
+\mathsf{state}(\overrightarrow{{prc}_{0..n-1}},\overrightarrow{{p}_{0..n-1}},\overrightarrow{{y}_{1..n-1}},\mathit{c})
+ & \to
+ & \mathsf{success} \\
+   \mathsf{state}(\mathsf{level}_{0,1},\overrightarrow{{prc}_{1..n-1}},\overrightarrow{{p}_{0..n-1}}\overrightarrow{{y}_{1..n-1}},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{c}_{\mathit{max}} \,]\\
+ & \vdots \\
+   \mathsf{state}(\mathsf{level}_{0,n-1},\overrightarrow{{prc}_{1..n-1}},\overrightarrow{{p}_{0..n-1}}\overrightarrow{{y}_{1..n-1}},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{c}_{\mathit{max}} \,]\\
+\end{array}
+\right\}
+\end{displaymath}
+ -->
+
+<IMG
+ STYLE="height: 12.88ex; vertical-align: -5.88ex; " SRC="img73.svg"
+ ALT="$\displaystyle \mathcal{R}''_0=
+\left\{
+\begin{array}{r@{\&gt;}c@{\&gt;}ll}
+\mathsf{st...
+...rror}
+&amp; [\, \mathit{c} &gt; \mathsf{c}_{\mathit{max}} \,]\\
+\end{array}\right\}
+$">
+</DIV>
+
+<DIV CLASS="displaymath">
+<!-- MATH
+ \begin{displaymath}
+\mathcal{R}'''_{k_0,\ldots,k_{n-1}} =
+\{~
+   \mathsf{state}(\mathsf{level}_{0,k_0},\mathsf{level}_{1,k_1},\ldots,\mathsf{level}_{n-1,k_{n-1}},\overrightarrow{{p}_{0..n-1}},\overrightarrow{{y}_{1..n-1}},\mathit{c})
+   \to
+   \mathsf{error}
+   ~ [\, (\bigwedge_{i=0}^{n-1} \neg \phi_{i,k_i}) \land \mathit{c} > \mathsf{0} \,]
+   \\
+~\}
+\end{displaymath}
+ -->
+
+<IMG
+ STYLE="height: 7.36ex; vertical-align: -3.09ex; " SRC="img74.svg"
+ ALT="$\displaystyle \mathcal{R}'''_{k_0,\ldots,k_{n-1}} =
+\{~
+\mathsf{state}(\mathsf...
+...edge_{i=0}^{n-1} \neg \phi_{i,k_i}) \land \mathit{c} &gt; \mathsf{0} \,]
+\\
+~\}
+$">
+</DIV>
+
+<P>
+[<A
+ HREF="node1.html#BK08">1</A>, Exercise&nbsp;2.9]
+
+<P>
+Two processes <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.16ex; vertical-align: -0.46ex; " SRC="img19.svg"
+ ALT="$P_0$"></SPAN> and <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.16ex; vertical-align: -0.46ex; " SRC="img20.svg"
+ ALT="$P_1$"></SPAN> share two variables <SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.68ex; vertical-align: -0.57ex; " SRC="img75.svg"
+ ALT="$y_0$"></SPAN> and <SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.68ex; vertical-align: -0.57ex; " SRC="img76.svg"
+ ALT="$y_1$"></SPAN> that are initialized by <SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.72ex; vertical-align: -0.12ex; " SRC="img77.svg"
+ ALT="$0$"></SPAN>:
+<DIV CLASS="displaymath">
+<!-- MATH
+ \begin{displaymath}
+\xymatrix @C=7ex{
+            \ar[r] & \ovalbox{$\mathsf{noncrit}_i$} \ar[rrr]^{y_i := y_{i-1}+1} &&& \ovalbox{$\mathsf{wait}_i$} \ar[rrr]^{y_{i-1}=0\lor y_i<y_{i-1}} &&& \ovalbox{$\mathsf{crit}_i$} \ar@/^12pt/[llllll]^{y_i:=0}
+        }
+\end{displaymath}
+ -->
+
+<IMG
+ STYLE="height: 8.61ex; vertical-align: -5.08ex; " SRC="img78.svg"
+ ALT="$\displaystyle \xymatrix @C=7ex{
+\ar[r] &amp; \ovalbox{$\mathsf{noncrit}_i$} \ar[rr...
+...r y_i&lt;y_{i-1}} &amp;&amp;&amp; \ovalbox{$\mathsf{crit}_i$} \ar@/^12pt/[llllll]^{y_i:=0}
+}
+$">
+</DIV>
+To enter the critical section, <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.16ex; vertical-align: -0.46ex; " SRC="img1.svg"
+ ALT="$P_i$"></SPAN> moves to state <!-- MATH
+ $\mathsf{wait}_i$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.15ex; vertical-align: -0.46ex; " SRC="img79.svg"
+ ALT="$\mathsf{wait}_i$"></SPAN> with <!-- MATH
+ $y_i := y_{i-1}+1$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.26ex; vertical-align: -0.66ex; " SRC="img80.svg"
+ ALT="$y_i := y_{i-1}+1$"></SPAN>.
+If <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.17ex; vertical-align: -0.57ex; " SRC="img81.svg"
+ ALT="$y_i&gt;0$"></SPAN>, then process <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.16ex; vertical-align: -0.46ex; " SRC="img1.svg"
+ ALT="$P_i$"></SPAN> is waiting for the critical section;
+otherwise, <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.16ex; vertical-align: -0.46ex; " SRC="img1.svg"
+ ALT="$P_i$"></SPAN> is not waiting.
+If <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.14ex; vertical-align: -0.78ex; " SRC="img82.svg"
+ ALT="$y_i&lt;y_j$"></SPAN>, then <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.16ex; vertical-align: -0.46ex; " SRC="img1.svg"
+ ALT="$P_i$"></SPAN> has priority for the critical section because <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.48ex; vertical-align: -0.78ex; " SRC="img83.svg"
+ ALT="$P_j$"></SPAN> started waiting after <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.16ex; vertical-align: -0.46ex; " SRC="img1.svg"
+ ALT="$P_i$"></SPAN>.
+Therefore, <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.16ex; vertical-align: -0.46ex; " SRC="img1.svg"
+ ALT="$P_i$"></SPAN> can enter the critical section when <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.26ex; vertical-align: -0.66ex; " SRC="img84.svg"
+ ALT="$y_{i-1}=0$"></SPAN> or <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.02ex; vertical-align: -0.66ex; " SRC="img85.svg"
+ ALT="$y_i&lt;y_{i-1}$"></SPAN> hold.
+Note that this AITS is race- and starvation-free.
+
+<P>
+Starvation freedom for <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.16ex; vertical-align: -0.46ex; " SRC="img19.svg"
+ ALT="$P_0$"></SPAN> w.r.t. its critical section <!-- MATH
+ $\mathsf{crit}_0$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.15ex; vertical-align: -0.46ex; " SRC="img22.svg"
+ ALT="$\mathsf{crit}_0$"></SPAN> is reduced by our method to the APR problem
+<DIV CLASS="displaymath">
+<!-- MATH
+ \begin{displaymath}
+\langle \mathsf{state}(\mathsf{noncrit}_0,\mathsf{noncrit}_1,\mathsf{0},\mathsf{0},\mathsf{0}) \mid \mathsf{true} \rangle
+\Rightarrow
+\langle \mathsf{success} \mid \mathsf{true} \rangle
+\end{displaymath}
+ -->
+
+<IMG
+ STYLE="height: 2.55ex; vertical-align: -0.70ex; " SRC="img86.svg"
+ ALT="$\displaystyle \langle \mathsf{state}(\mathsf{noncrit}_0,\mathsf{noncrit}_1,\mat...
+...true} \rangle
+\Rightarrow
+\langle \mathsf{success} \mid \mathsf{true} \rangle
+$">
+</DIV>
+of the following LCTRS over the signature
+<!-- MATH
+ $\Sigma^{\mathit{int}}_{\mathit{theory}}\cup\{
+\mathsf{noncrit}_0,
+\mathsf{wait}_0,
+\mathsf{crit}_0,
+\mathsf{noncrit}_1,
+\mathsf{wait}_1,
+\mathsf{crit}_1 : \mathtt{loc}, ~
+\mathsf{state} : \mathtt{loc} \times \mathtt{loc} \times \mathtt{int} \times \mathtt{int} \times \mathtt{int} \Rightarrow \mathtt{state}, 
+\mathsf{success},
+\mathsf{error} : \mathtt{state}
+\}$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 3.11ex; vertical-align: -1.09ex; " SRC="img87.svg"
+ ALT="$\Sigma^{\mathit{int}}_{\mathit{theory}}\cup\{
+\mathsf{noncrit}_0,
+\mathsf{wait}...
+...ghtarrow \mathtt{state},
+\mathsf{success},
+\mathsf{error} : \mathtt{state}
+\}
+$"></SPAN>:
+<DIV CLASS="displaymath">
+<!-- MATH
+ \begin{displaymath}
+\left\{
+\begin{array}{r@{\>}c@{\>}ll}
+   \mathsf{state}(\mathsf{noncrit}_0,\mathit{p}_1,\mathit{y}_0,\mathit{y}_1,\mathit{c})
+ & \to
+ & \mathsf{state}(\mathsf{wait}_0,\mathit{p}_1,\mathit{y}_0',\mathit{y}_1,\mathit{c'})
+ & [\, \mathit{y}_0' = \mathit{y}_1 + \mathsf{1}\land\mathit{c'}=\mathsf{1} \,]\\
+   \mathsf{state}(\mathsf{wait}_0,\mathit{p}_1,\mathit{y}_0,\mathit{y}_1,\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{crit}_0,\mathit{p}_1,\mathit{y}_0,\mathit{y}_1,\mathit{c'})
+ & [\, ({\mathit{y}_1 = \mathsf{0}} \lor {\mathit{y}_0 < \mathit{y}_1})\land\mathit{c'}=\mathsf{0} \,]\\
+   \mathsf{state}(\mathsf{crit}_0,\mathit{p}_1,\mathit{y}_0,\mathit{y}_2,\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{noncrit}_0,\mathit{p}_1,\mathit{y}_0',\mathit{y}_1,\mathit{c})
+ & [\, \mathit{y}_0' = \mathsf{0} \,]\\[3pt]
+   \mathsf{state}(\mathit{p}_0,\mathsf{noncrit}_1,\mathit{y}_0,\mathit{y}_1,\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathit{p}_0,\mathsf{wait}_1,\mathit{y}_0,\mathit{y}_1',\mathit{c'})
+ & [\, \mathit{y}_1' = \mathit{y}_0 + \mathsf{1}\land\mathit{c'} = \mathsf{inc}_{\geq\mathsf{1}}(c) \,]\\
+   \mathsf{state}(\mathit{p}_0,\mathsf{wait}_1,\mathit{y}_0,\mathit{y}_1,\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathit{p}_0,\mathsf{crit}_1,\mathit{y}_0,\mathit{y}_1,\mathit{c'})
+ & [\, ({\mathit{y}_0 = \mathsf{0}} \lor {\mathit{y}_1 < \mathit{y}_0})\land\mathit{c'} = \mathsf{inc}_{\geq\mathsf{1}}(c) \,]\\
+   \mathsf{state}(\mathit{p}_0,\mathsf{crit}_1,\mathit{y}_0,\mathit{y}_1,\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathit{p}_0,\mathsf{noncrit}_1,\mathit{y}_0,\mathit{y}_1',\mathit{c'})
+ & [\, \mathit{y}_1' = \mathsf{0}\land\mathit{c'} = \mathsf{inc}_{\geq\mathsf{1}}(c) \,]\\%[3pt]
+   \mathsf{state}(\mathit{p}_0,\mathit{p}_1,\mathit{y}_0,\mathit{y}_1,\mathit{c})
+ & \to 
+ & \mathsf{success}\\
+   \mathsf{state}(\mathsf{wait}_0,\mathit{p}_1,\mathit{y}_0,\mathit{y}_1,\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{c}_{\mathit{max}} \,]\\
+ \mathsf{state}(\mathsf{wait}_0,\mathsf{wait}_1,\mathit{y}_0,\mathit{y}_1,\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \neg(\mathit{y}_0 {=} \mathsf{0}\lor\mathit{y}_0{<}\mathit{y}_1)\land \neg(\mathit{y}_1{=}\mathsf{0}\lor\mathit{y}_1{<}\mathit{y}_0)\land\mathit{c} > \mathsf{0} \,]\\
+\end{array}
+\right\}
+\end{displaymath}
+ -->
+
+<IMG
+ STYLE="height: 25.92ex; vertical-align: -12.43ex; " SRC="img88.svg"
+ ALT="$\displaystyle \left\{
+\begin{array}{r@{\&gt;}c@{\&gt;}ll}
+\mathsf{state}(\mathsf{non...
+...it{y}_1{&lt;}\mathit{y}_0)\land\mathit{c} &gt; \mathsf{0} \,]\\
+\end{array}\right\}
+$">
+</DIV>
+
+<P>
+Unfortunately, the proof system <!-- MATH
+ $\mathsf{DCC}^-$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.27ex; vertical-align: -0.12ex; " SRC="img89.svg"
+ ALT="$\mathsf{DCC}^-$"></SPAN> fails to prove the above APR problem because circularity cannot be used due to the initial values of <SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.68ex; vertical-align: -0.57ex; " SRC="img90.svg"
+ ALT="$y_0,y_1$"></SPAN> and the application of inference rules diverges.
+To solve such divergence, we prepare the following auxiliary APR problems that performs as lemmas for the above APR problem:
+<DIV CLASS="displaymath">
+<!-- MATH
+ \begin{displaymath}
+\begin{array}{r@{\>}c@{\>}ll}
+   \langle \mathsf{state}(\mathsf{noncrit}_0,\mathsf{wait}_1,\mathsf{0},\mathit{y}_1,\mathsf{0})
+   \mid \mathit{y}_1 > \mathsf{0}
+   \rangle
+ & \Rightarrow 
+ & \langle \mathsf{success} \mid \mathsf{true} \rangle
+ \\
+   \langle \mathsf{state}(\mathsf{wait}_0,\mathsf{noncrit}_1,\mathit{y}_0,\mathsf{0},\mathit{c})
+   \mid \mathit{y}_0 > \mathsf{0} \land \mathit{c} > \mathsf{0} \land \mathit{c} < \mathsf{c}_{\mathit{max}}\rangle
+ & \Rightarrow 
+ & \langle \mathsf{success} \mid \mathsf{true} \rangle 
+ \\
+\end{array}
+\end{displaymath}
+ -->
+
+<IMG
+ STYLE="height: 5.79ex; vertical-align: -2.32ex; " SRC="img91.svg"
+ ALT="$\displaystyle \begin{array}{r@{\&gt;}c@{\&gt;}ll}
+\langle \mathsf{state}(\mathsf{non...
+...arrow
+&amp; \langle \mathsf{success} \mid \mathsf{true} \rangle
+\\
+\end{array}$">
+</DIV>
+
+<P>
+Simplified Dijkstra’s Mutual Exclusion [<A
+ HREF="node1.html#BK08">1</A>, Exercise&nbsp;2.10]
+
+<P>
+Two processes <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.26ex; vertical-align: -0.57ex; " SRC="img3.svg"
+ ALT="$P_0,P_1$"></SPAN> share Boolean variables <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.29ex; vertical-align: -0.57ex; " SRC="img4.svg"
+ ALT="$b_0,b_1$"></SPAN> and an integer variable <SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.84ex; vertical-align: -0.12ex; " SRC="img92.svg"
+ ALT="$k$"></SPAN>:
+<DIV CLASS="displaymath">
+<!-- MATH
+ \begin{displaymath}
+\xymatrix @C=15ex{
+            & \ar[d] \\
+            & \ovalbox{$\mathsf{c0}_i$} \ar[d]_{b_i:=\mathsf{false}} \\
+            \ovalbox{$\mathsf{c2}_i$} \ar@(ul,ur)^{\lnot b_{i-1}} \ar[r]^{b_{i-1} : k:=i} & \ovalbox{$\mathsf{c1}_i$} \ar[d]_{k=i} \ar@<0.8ex>[l]^{k\ne i} \\
+            & \ovalbox{$\mathsf{crit}_i$} \ar@/_20pt/[uu]_{b_i:=\mathsf{true}}
+            }
+\end{displaymath}
+ -->
+
+<IMG
+ STYLE="height: 32.49ex; vertical-align: -31.51ex; " SRC="img93.svg"
+ ALT="$\displaystyle \xymatrix @C=15ex{
+&amp; \ar[d] \\
+&amp; \ovalbox{$\mathsf{c0}_i$} \ar...
+...i} \\
+&amp; \ovalbox{$\mathsf{crit}_i$} \ar@/_20pt/[uu]_{b_i:=\mathsf{true}}
+}
+$">
+</DIV>
+If <!-- MATH
+ $b_i = \mathsf{false}$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.19ex; vertical-align: -0.46ex; " SRC="img94.svg"
+ ALT="$b_i = \mathsf{false}$"></SPAN>, then <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.16ex; vertical-align: -0.46ex; " SRC="img1.svg"
+ ALT="$P_i$"></SPAN> is waiting for the critical section and the other case indicates that <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.16ex; vertical-align: -0.46ex; " SRC="img1.svg"
+ ALT="$P_i$"></SPAN> is not waiting.
+Variable <SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.84ex; vertical-align: -0.12ex; " SRC="img92.svg"
+ ALT="$k$"></SPAN> stores the identifier of the process that has priority for the critical section at that time.
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.16ex; vertical-align: -0.46ex; " SRC="img1.svg"
+ ALT="$P_i$"></SPAN> can enter the critical section when <SPAN CLASS="MATH"><IMG
+ STYLE="height: 1.84ex; vertical-align: -0.12ex; " SRC="img95.svg"
+ ALT="$k = i$"></SPAN> holds.
+If <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.29ex; vertical-align: -0.57ex; " SRC="img96.svg"
+ ALT="$k \ne i$"></SPAN>, then <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.16ex; vertical-align: -0.46ex; " SRC="img1.svg"
+ ALT="$P_i$"></SPAN> has to wait until <!-- MATH
+ $b_{i-1} = \mathsf{true}$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.38ex; vertical-align: -0.66ex; " SRC="img97.svg"
+ ALT="$b_{i-1} = \mathsf{true}$"></SPAN> holds, i.e., <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.35ex; vertical-align: -0.66ex; " SRC="img98.svg"
+ ALT="$P_{i-1}$"></SPAN> is not waiting for the critical section.
+Note that this AITS is race-free but not starvation-free due to unfairness.
+
+<P>
+Starvation freedom for <SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.16ex; vertical-align: -0.46ex; " SRC="img19.svg"
+ ALT="$P_0$"></SPAN> w.r.t. its critical section <!-- MATH
+ $\mathsf{crit}_0$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 2.15ex; vertical-align: -0.46ex; " SRC="img22.svg"
+ ALT="$\mathsf{crit}_0$"></SPAN> is reduced by our method to the APR problem
+<DIV CLASS="displaymath">
+<!-- MATH
+ \begin{displaymath}
+\langle \mathsf{state}(\mathsf{c0}_0,\mathsf{c0}_1,\mathsf{true},\mathsf{true},\mathit{k},\mathit{c}) \mid  \mathit{k} = \mathsf{0} \lor \mathit{k} = \mathsf{1} \rangle
+\Rightarrow
+\langle \mathsf{success} \mid \mathsf{true} \rangle
+\end{displaymath}
+ -->
+
+<IMG
+ STYLE="height: 2.55ex; vertical-align: -0.70ex; " SRC="img99.svg"
+ ALT="$\displaystyle \langle \mathsf{state}(\mathsf{c0}_0,\mathsf{c0}_1,\mathsf{true},...
+...sf{1} \rangle
+\Rightarrow
+\langle \mathsf{success} \mid \mathsf{true} \rangle
+$">
+</DIV>
+of the following LCTRS over the signature
+<!-- MATH
+ $\Sigma^{\mathit{int}}_{\mathit{theory}}\cup\{
+\mathsf{c0}_0,
+\mathsf{c1}_0,
+\mathsf{c2}_0,
+\mathsf{crit}_0,
+\mathsf{c0}_1,
+\mathsf{c1}_1,
+\mathsf{c2}_1,
+\mathsf{crit}_1 : \mathtt{loc}, ~
+\mathsf{state} : \mathtt{loc} \times \mathtt{loc} \times \mathtt{bool} \times \mathtt{bool} \times \mathtt{int} \times \mathtt{int} \Rightarrow \mathtt{state},
+\mathsf{success},
+\mathsf{error} : \mathtt{state}
+\}$
+ -->
+<SPAN CLASS="MATH"><IMG
+ STYLE="height: 3.11ex; vertical-align: -1.09ex; " SRC="img100.svg"
+ ALT="$\Sigma^{\mathit{int}}_{\mathit{theory}}\cup\{
+\mathsf{c0}_0,
+\mathsf{c1}_0,
+\ma...
+...ightarrow \mathtt{state},
+\mathsf{success},
+\mathsf{error} : \mathtt{state}
+\}
+$"></SPAN>:
+<DIV CLASS="displaymath">
+<!-- MATH
+ \begin{displaymath}
+\left\{
+\begin{array}{r@{\>}c@{\>}ll}
+   \mathsf{state}(\mathsf{c0}_0,\mathit{p}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c})
+ & \to
+ & \mathsf{state}(\mathsf{c1}_0,\mathit{p}_1,\mathit{b}_0',\mathit{b}_1,\mathit{k},\mathit{c'})
+ & [\, \mathit{b}_0'=\mathsf{false} \land \mathit{c'}=\mathsf{1} \,]\\
+   \mathsf{state}(\mathsf{c1}_0,\mathit{p}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{c2}_0,\mathit{p}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c})
+ & [\, \mathit{k} \ne \mathsf{0} \,]\\
+   \mathsf{state}(\mathsf{c1}_0,\mathit{p}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{crit}_0,\mathit{p}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c'})
+ & [\, \mathit{k} = \mathsf{0}\land \mathit{c'}=\mathsf{1} \,]\\
+   \mathsf{state}(\mathsf{c2}_0,\mathit{p}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{c1}_0,\mathit{p}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k}',\mathit{c})
+ & [\, \mathit{b}_1 \land {\mathit{k}' = \mathsf{0}} \,]\\
+   \mathsf{state}(\mathsf{crit}_0,\mathit{p}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathsf{c0}_0,\mathit{p}_1,\mathit{b}_0',\mathit{b}_1,\mathit{k},\mathit{c})
+ & [\, \mathit{b}_0'=\mathsf{true} \,]\\[3pt]
+   \mathsf{state}(\mathit{p}_0,\mathsf{c0}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathit{p}_0,\mathsf{c1}_1,\mathit{b}_0,\mathit{b}_1',\mathit{k},\mathit{c'})
+ & [\, \mathit{b}_1'=\mathsf{false} \land \mathit{c'} {=} \mathsf{inc}_{\geq\mathsf{1}}(c) \,]\\
+   \mathsf{state}(\mathit{p}_0,\mathsf{c1}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathit{p}_0,\mathsf{c2}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c'})
+ & [\, \mathit{k} \ne \mathsf{1} \land \mathit{c'} {=} \mathsf{inc}_{\geq\mathsf{1}}(c) \,]\\
+   \mathsf{state}(\mathit{p}_0,\mathsf{c1}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathit{p}_0,\mathsf{crit}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c'})
+ & [\, \mathit{k} = \mathsf{1} \land \mathit{c'} {=} \mathsf{inc}_{\geq\mathsf{1}}(c) \,]\\
+   \mathsf{state}(\mathit{p}_0,\mathsf{c2}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathit{p}_0,\mathsf{c1}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k}',\mathit{c'})
+ &  [\, \mathit{b}_0 \land {\mathit{k}' = \mathsf{1}} \land \mathit{c'} {=} \mathsf{inc}_{\geq\mathsf{1}}(c) \,]\\
+   \mathsf{state}(\mathit{p}_0,\mathsf{crit}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c})
+ & \to 
+ & \mathsf{state}(\mathit{p}_0,\mathsf{c0}_1,\mathit{b}_0,\mathit{b}_1',\mathit{k},\mathit{c'})
+ & [\, \mathit{b}_1'=\mathsf{true} \land \mathit{c'} {=} \mathsf{inc}_{\geq\mathsf{1}}(c) \,]\\[3pt]
+   \mathsf{state}(\mathit{p}_0,\mathit{p}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c})
+ & \to 
+ & \mathsf{success}\\
+   \mathsf{state}(\mathsf{c1}_0,\mathit{p}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{c}_{\mathit{max}} \,]\\
+    \mathsf{state}(\mathsf{c2}_0,\mathit{p}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \mathit{c} > \mathsf{c}_{\mathit{max}} \,]\\
+    \mathsf{state}(\mathsf{c2}_0,\mathsf{c2}_1,\mathit{b}_0,\mathit{b}_1,\mathit{k},\mathit{c})
+ & \to 
+ & \mathsf{error}
+ & [\, \lnot  \mathit{b}_0 \land \lnot \mathit{b}_1 \land \mathit{c} > \mathsf{0} \,]\\
+\end{array}
+\right\}
+\end{displaymath}
+ -->
+
+<IMG
+ STYLE="height: 40.49ex; vertical-align: -19.74ex; " SRC="img101.svg"
+ ALT="$\displaystyle \left\{
+\begin{array}{r@{\&gt;}c@{\&gt;}ll}
+\mathsf{state}(\mathsf{c0}...
+...nd \lnot \mathit{b}_1 \land \mathit{c} &gt; \mathsf{0} \,]\\
+\end{array}\right\}
+$">
+</DIV>
+
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A ID="CHILD_LINKS"></A>
+
+<UL CLASS="ChildLinks">
+<LI><A ID="tex2html1"
+  HREF="node1.html">References</A>
+<LI><A ID="tex2html2"
+  HREF="node2.html">About this document ...</A>
+</UL>
+<!--End of Table of Child-Links-->
+
+<DIV CLASS="navigation"><HR>
+<!--Navigation Panel-->
+<A
+ HREF="node1.html">
+<IMG WIDTH="37" HEIGHT="24" ALT="next" SRC="next.png"></A> 
+<IMG WIDTH="26" HEIGHT="24" ALT="up" SRC="up_g.png"> 
+<IMG WIDTH="63" HEIGHT="24" ALT="previous" SRC="prev_g.png">   
+<BR>
+<B> Next:</B> <A
+ HREF="node1.html">References</A></DIV>
+<!--End of Navigation Panel-->
+
+</BODY>
+</HTML>

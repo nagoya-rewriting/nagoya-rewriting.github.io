@@ -1,0 +1,10 @@
+(VAR v xs x1 b k u v1 x)
+(RULES
+  inv-eval(x) -> tp2(id,x)
+  inv-unbin(v1) -> tp1(u) | inv-eval(v1) -> tp2(k,b), inv-ub_tail(one,b,k) -> tp3(u,nil,id)
+  inv-inc(cons(0,x1)) -> tp1(cons(1,xs)) | inv-inc(x1) -> tp1(xs)
+  inv-inc(cons(0,nil)) -> tp1(nil)
+  inv-inc(cons(1,xs)) -> tp1(cons(0,xs))
+  inv-ub_tail(u,nil,id) -> tp3(u,nil,id)
+  inv-ub_tail(v,x1,k) -> inv-ub_tail(suc(v),b,k) | inv-inc(x1) -> tp1(b)
+)

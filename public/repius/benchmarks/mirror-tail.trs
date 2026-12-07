@@ -1,0 +1,10 @@
+(VAR x xs y k)
+(RULES
+  mirror(xs) -> mirror_tail(xs,id)
+  mirror_tail(nil,k) -> eval(k,nil)
+  mirror_tail(cons(x,xs),k) -> mirror_tail(xs,cont(k,x))
+  eval(id,x) -> x
+  eval(cont(k,x),y) -> eval(k,cons(x,snoc(y,x)))
+  snoc(nil,y) -> cons(y,nil)
+  snoc(cons(x,xs),y) -> cons(x,snoc(xs,y))
+)

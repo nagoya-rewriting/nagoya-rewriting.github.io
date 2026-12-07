@@ -1,0 +1,21 @@
+(define (double xs)
+    (let ((x) (double_tail xs (make id)))
+      (return x)))
+
+(define (double_tail xs0 k)
+    (case xs0
+      ((nil) 
+        (let ((y) (eval k (make nil)))
+          (return y)))
+      ((cons x xs)
+        (let ((y) (double_tail xs (make cont k x)))
+          (return y)))))
+
+(define (eval f y)
+  (case f
+    ((id) (return y))
+    ((cont k x)
+      (case (du (make tuple x))
+        ((tuple x1 x2)
+          (let ((z) (eval k (make cons x1 (make cons x2 y))))
+            (return z)))))))

@@ -1,0 +1,15 @@
+fun octbin [1]  = []
+  | octbin [2]  = [0,1]
+  | octbin [3]  = [1,1]
+  | octbin [4]  = [0,0,1]
+  | octbin [5]  = [1,0,1]
+  | octbin [6]  = [0,1,1]
+  | octbin [7]  = [1,1,1]
+  | octbin (0::xs) = 0 :: 0 :: 0 :: octbin xs
+  | octbin (1::xs) = 1 :: 0 :: 0 :: octbin xs
+  | octbin (2::xs) = 0 :: 1 :: 0 :: octbin xs
+  | octbin (3::xs) = 1 :: 1 :: 0 :: octbin xs
+  | octbin (4::xs) = 0 :: 0 :: 1 :: octbin xs
+  | octbin (5::xs) = 1 :: 0 :: 1 :: octbin xs
+  | octbin (6::xs) = 0 :: 1 :: 1 :: octbin xs
+  | octbin (7::xs) = 1 :: 1 :: 1 :: octbin xs;

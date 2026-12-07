@@ -1,0 +1,12 @@
+(VAR ys x xs y x1 x2 k)
+(RULES
+  reverse(xs) -> rev_tail(xs,nil,id)
+  rev_tail(nil,ys,k) -> eval(k,ys)
+  rev_tail(cons(x,nil),ys,k) -> eval(k,snoc(ys,x))
+  rev_tail(cons(x1,cons(x2,xs)),ys,k) -> rev_tail(xs,cons(x2,cons(x1,ys)),k)
+
+  snoc(nil,y) -> cons(y,nil)
+  snoc(cons(x,xs),y) -> cons(x,snoc(xs,y))
+
+  eval(id,x) -> x
+)

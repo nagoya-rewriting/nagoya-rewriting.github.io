@@ -1,0 +1,22 @@
+(* SML/NJ
+  datatype XmlTree = Leaf | Branch of string * XmlTree * XmlTree;
+  datatype XmlLabel = Open of string | Close of string;
+
+  fun prnxml cn t Leaf = (Close cn) :: t
+    | prnxml cn t (Branch(n,x1,x2)) = (Open n) :: (prnxml n (prnxml cn t x2) x1);
+
+  fun prnxmlnil Leaf = []
+    | prnxmlnil (Branch(n,x1,x2)) = (Open n) :: (prnxml n (prnxmlnil x2) x1);
+
+  fun printxml x = prnxmlnil x;
+*)
+(VAR x n x1 x2 cn t)
+(RULES
+  printxml( x ) -> prnxmlnil( x )
+  prnxmlnil( x ) -> case x
+                      of leaft => nil
+		       | branck( n, x1, x2 ) => cons( open(n), prnxml( n, prnxmlnil( x2 ), x1 ) )
+  prnxml( cn, t, x ) -> case x
+                          of leaf => cons( close( cn ), t )
+			   | branck( n, x1, x2 ) => cons( open(n), prnxml( n, prnxml( cn, t, x2 ), x1 ) )
+)

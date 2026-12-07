@@ -1,0 +1,14 @@
+SIGNATURE
+  err_sum1 : result_sum1 ;
+  ret_sum1 : IntArray * Int => result_sum1 ;
+  sum1 : IntArray * Int => result_sum1 ;
+  u_2 : IntArray * Int * Int * Int => result_sum1 ;
+  !INTEGER : Int ;
+  !ARRAY!INT : IntArray
+
+RULES
+  u_2(arr_1, n_1, ret_2, i_3) -> ret_sum1(arr_1, ret_2) [i_3 >= n_1] ;
+  u_2(arr_1, n_1, ret_2, i_3) -> err_sum1 [i_3 < n_1 /\ (0 > i_3 \/ i_3 >= size(arr_1))] ;
+  u_2(arr_1, n_1, ret_2, i_3) -> u_2(arr_1, n_1, ret_2 + select(arr_1, i_3), i_3 + 1) [i_3 < n_1 /\ 0 <= i_3 /\ i_3 < size(arr_1)] ;
+  sum1(arr_1, n_1) -> u_2(arr_1, n_1, 0, 0) ;
+

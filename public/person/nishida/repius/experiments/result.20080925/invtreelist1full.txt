@@ -1,0 +1,150 @@
+%%%%%%%% INPUT TRS %%%%%%%%
+(VAR t1 t2 v_4 v_3 y v_2 rs n x1 z xs v_1)
+(RULES
+  InvTreelist(Cons(0, Nil)) -> Tp1(Leaf)
+  InvTreelist(v_4) -> U_1(InvLetTreelist(v_4), v_4)
+  U_1(Tp1(v_3), v_4) -> U_2(InvAppendn(v_3), v_4, v_3)
+  U_2(Tp2(v_1, v_2), v_4, v_3) -> U_3(InvTreelist(v_1), InvTreelist(v_2), v_4, v_3, v_1, v_2)
+  U_3(Tp1(t1), Tp1(t2), v_4, v_3, v_1, v_2) -> Tp1(Bin(t1, t2))
+  InvAppendn(Pair(0, y)) -> Tp2(Nil, y)
+  InvAppendn(v_2) -> U_4(InvLetAppendn(v_2), v_2)
+  U_4(Tp2(v_1, x1), v_2) -> U_5(InvAppendn(v_1), v_2, v_1, x1)
+  U_5(Tp2(xs, y), v_2, v_1, x1) -> Tp2(Cons(x1, xs), y)
+  InvLetTreelist(Cons(n, rs)) -> Tp1(Pair(n, rs))
+  InvLetAppendn(Pair(v_1, Cons(x1, z))) -> U_6(InvInc(v_1), v_1, x1, z)
+  U_6(Tp1(n), v_1, x1, z) -> Tp2(Pair(n, z), x1)
+  InvInc(Cons(0, 1)) -> Tp1(1)
+  InvInc(Cons(1, xs)) -> Tp1(Cons(0, xs))
+  InvInc(Cons(0, v_1)) -> U_7(InvInc(v_1), v_1)
+  U_7(Tp1(xs), v_1) -> Tp1(Cons(1, xs))
+)
+%%%%%%%% TRY COMPLETION %%%%%%%%
+This TRS is SN.
+=== 0 step (preprocess) ===
+(VAR t1 t2 v_4 v_3 y v_2 rs n x1 z xs v_1)
+(RULES
+  InvTreelist(v_4) -> U_1(InvLetTreelist(v_4), v_4)
+  U_1(Tp1(v_3), v_4) -> U_2(InvAppendn(v_3), v_4, v_3)
+  U_2(Tp2(v_1, v_2), v_4, v_3) -> U_3(InvTreelist(v_1), InvTreelist(v_2), v_4, v_3, v_1, v_2)
+  U_3(Tp1(t1), Tp1(t2), v_4, v_3, v_1, v_2) -> Tp1(Bin(t1, t2))
+  InvAppendn(v_2) -> U_4(InvLetAppendn(v_2), v_2)
+  U_4(Tp2(v_1, x1), v_2) -> U_5(InvAppendn(v_1), v_2, v_1, x1)
+  U_5(Tp2(xs, y), v_2, v_1, x1) -> Tp2(Cons(x1, xs), y)
+  InvLetTreelist(Cons(n, rs)) -> Tp1(Pair(n, rs))
+  InvLetAppendn(Pair(v_1, Cons(x1, z))) -> U_6(InvInc(v_1), v_1, x1, z)
+  U_6(Tp1(n), v_1, x1, z) -> Tp2(Pair(n, z), x1)
+  InvInc(Cons(1, xs)) -> Tp1(Cons(0, xs))
+  InvInc(Cons(0, v_1)) -> U_7(InvInc(v_1), v_1)
+  U_7(Tp1(xs), v_1) -> Tp1(Cons(1, xs))
+)
+CP =
+[ Tp1(Leaf) = U_3(U_1(InvLetTreelist(Nil), Nil), U_1(InvLetTreelist(Nil), Nil), Cons(0, Nil), Pair(0, Nil), Nil, Nil),
+  Tp2(Nil, y) = U_4(InvLetAppendn(Pair(0, y)), Pair(0, y)),
+  Tp1(1) = U_7(InvInc(1), 1) ]
+=== 1 step ===
+(Selected Equation): U_4(InvLetAppendn(Pair(0, y)), Pair(0, y)) -> Tp2(Nil, y)
+(VAR t1 t2 v_4 v_3 v_2 rs n x1 z xs v_1 y)
+(RULES
+  InvTreelist(Cons(0, Nil)) -> Tp1(Leaf)
+  InvTreelist(v_4) -> U_1(InvLetTreelist(v_4), v_4)
+  U_1(Tp1(v_3), v_4) -> U_2(U_4(InvLetAppendn(v_3), v_3), v_4, v_3)
+  U_2(Tp2(v_1, v_2), v_4, v_3) -> U_3(U_1(InvLetTreelist(v_1), v_1), U_1(InvLetTreelist(v_2), v_2), v_4, v_3, v_1, v_2)
+  U_3(Tp1(t1), Tp1(t2), v_4, v_3, v_1, v_2) -> Tp1(Bin(t1, t2))
+  InvAppendn(Pair(0, y)) -> Tp2(Nil, y)
+  InvAppendn(v_2) -> U_4(InvLetAppendn(v_2), v_2)
+  U_4(Tp2(v_1, x1), v_2) -> U_5(U_4(InvLetAppendn(v_1), v_1), v_2, v_1, x1)
+  U_5(Tp2(xs, y), v_2, v_1, x1) -> Tp2(Cons(x1, xs), y)
+  InvLetTreelist(Cons(n, rs)) -> Tp1(Pair(n, rs))
+  InvLetAppendn(Pair(v_1, Cons(x1, z))) -> U_6(InvInc(v_1), v_1, x1, z)
+  U_6(Tp1(n), v_1, x1, z) -> Tp2(Pair(n, z), x1)
+  InvInc(Cons(0, 1)) -> Tp1(1)
+  InvInc(Cons(1, xs)) -> Tp1(Cons(0, xs))
+  InvInc(Cons(0, v_1)) -> U_7(InvInc(v_1), v_1)
+  U_7(Tp1(xs), v_1) -> Tp1(Cons(1, xs))
+  U_4(InvLetAppendn(Pair(0, y)), Pair(0, y)) -> Tp2(Nil, y)
+)
+E =
+[ U_7(InvInc(1), 1) = Tp1(1),
+  U_3(U_1(InvLetTreelist(Nil), Nil), U_1(InvLetTreelist(Nil), Nil), Cons(0, Nil), Pair(0, Nil), Nil, Nil) = Tp1(Leaf),
+  U_4(U_6(InvInc(0), 0, x1, z), Pair(0, Cons(x1, z))) = Tp2(Nil, Cons(x1, z)) ]
+=== 2 step ===
+(Selected Equation): U_7(InvInc(1), 1) -> Tp1(1)
+(VAR t1 t2 v_4 v_3 v_2 rs n x1 z xs v_1 y)
+(RULES
+  InvTreelist(Cons(0, Nil)) -> Tp1(Leaf)
+  InvTreelist(v_4) -> U_1(InvLetTreelist(v_4), v_4)
+  U_1(Tp1(v_3), v_4) -> U_2(U_4(InvLetAppendn(v_3), v_3), v_4, v_3)
+  U_2(Tp2(v_1, v_2), v_4, v_3) -> U_3(U_1(InvLetTreelist(v_1), v_1), U_1(InvLetTreelist(v_2), v_2), v_4, v_3, v_1, v_2)
+  U_3(Tp1(t1), Tp1(t2), v_4, v_3, v_1, v_2) -> Tp1(Bin(t1, t2))
+  InvAppendn(Pair(0, y)) -> Tp2(Nil, y)
+  InvAppendn(v_2) -> U_4(InvLetAppendn(v_2), v_2)
+  U_4(Tp2(v_1, x1), v_2) -> U_5(U_4(InvLetAppendn(v_1), v_1), v_2, v_1, x1)
+  U_5(Tp2(xs, y), v_2, v_1, x1) -> Tp2(Cons(x1, xs), y)
+  InvLetTreelist(Cons(n, rs)) -> Tp1(Pair(n, rs))
+  InvLetAppendn(Pair(v_1, Cons(x1, z))) -> U_6(InvInc(v_1), v_1, x1, z)
+  U_6(Tp1(n), v_1, x1, z) -> Tp2(Pair(n, z), x1)
+  InvInc(Cons(0, 1)) -> Tp1(1)
+  InvInc(Cons(1, xs)) -> Tp1(Cons(0, xs))
+  InvInc(Cons(0, v_1)) -> U_7(InvInc(v_1), v_1)
+  U_7(Tp1(xs), v_1) -> Tp1(Cons(1, xs))
+  U_4(InvLetAppendn(Pair(0, y)), Pair(0, y)) -> Tp2(Nil, y)
+  U_7(InvInc(1), 1) -> Tp1(1)
+)
+E =
+[ U_3(U_1(InvLetTreelist(Nil), Nil), U_1(InvLetTreelist(Nil), Nil), Cons(0, Nil), Pair(0, Nil), Nil, Nil) = Tp1(Leaf),
+  U_4(U_6(InvInc(0), 0, x1, z), Pair(0, Cons(x1, z))) = Tp2(Nil, Cons(x1, z)) ]
+=== 3 step ===
+(Selected Equation): U_4(U_6(InvInc(0), 0, x1, z), Pair(0, Cons(x1, z))) -> Tp2(Nil, Cons(x1, z))
+(VAR t1 t2 v_4 v_3 v_2 rs n xs v_1 y x1 z)
+(RULES
+  InvTreelist(Cons(0, Nil)) -> Tp1(Leaf)
+  InvTreelist(v_4) -> U_1(InvLetTreelist(v_4), v_4)
+  U_1(Tp1(v_3), v_4) -> U_2(U_4(InvLetAppendn(v_3), v_3), v_4, v_3)
+  U_2(Tp2(v_1, v_2), v_4, v_3) -> U_3(U_1(InvLetTreelist(v_1), v_1), U_1(InvLetTreelist(v_2), v_2), v_4, v_3, v_1, v_2)
+  U_3(Tp1(t1), Tp1(t2), v_4, v_3, v_1, v_2) -> Tp1(Bin(t1, t2))
+  InvAppendn(Pair(0, y)) -> Tp2(Nil, y)
+  InvAppendn(v_2) -> U_4(InvLetAppendn(v_2), v_2)
+  U_4(Tp2(v_1, x1), v_2) -> U_5(U_4(InvLetAppendn(v_1), v_1), v_2, v_1, x1)
+  U_5(Tp2(xs, y), v_2, v_1, x1) -> Tp2(Cons(x1, xs), y)
+  InvLetTreelist(Cons(n, rs)) -> Tp1(Pair(n, rs))
+  InvLetAppendn(Pair(v_1, Cons(x1, z))) -> U_6(InvInc(v_1), v_1, x1, z)
+  U_6(Tp1(n), v_1, x1, z) -> Tp2(Pair(n, z), x1)
+  InvInc(Cons(0, 1)) -> Tp1(1)
+  InvInc(Cons(1, xs)) -> Tp1(Cons(0, xs))
+  InvInc(Cons(0, v_1)) -> U_7(InvInc(v_1), v_1)
+  U_7(Tp1(xs), v_1) -> Tp1(Cons(1, xs))
+  U_4(InvLetAppendn(Pair(0, y)), Pair(0, y)) -> Tp2(Nil, y)
+  U_7(InvInc(1), 1) -> Tp1(1)
+  U_4(U_6(InvInc(0), 0, x1, z), Pair(0, Cons(x1, z))) -> Tp2(Nil, Cons(x1, z))
+)
+E =
+[ U_3(U_1(InvLetTreelist(Nil), Nil), U_1(InvLetTreelist(Nil), Nil), Cons(0, Nil), Pair(0, Nil), Nil, Nil) = Tp1(Leaf) ]
+=== 4 step ===
+(Selected Equation): U_3(U_1(InvLetTreelist(Nil), Nil), U_1(InvLetTreelist(Nil), Nil), Cons(0, Nil), Pair(0, Nil), Nil, Nil) -> Tp1(Leaf)
+(VAR t1 t2 v_4 v_3 v_2 rs n xs v_1 y x1 z)
+(RULES
+  InvTreelist(Cons(0, Nil)) -> Tp1(Leaf)
+  InvTreelist(v_4) -> U_1(InvLetTreelist(v_4), v_4)
+  U_1(Tp1(v_3), v_4) -> U_2(U_4(InvLetAppendn(v_3), v_3), v_4, v_3)
+  U_2(Tp2(v_1, v_2), v_4, v_3) -> U_3(U_1(InvLetTreelist(v_1), v_1), U_1(InvLetTreelist(v_2), v_2), v_4, v_3, v_1, v_2)
+  U_3(Tp1(t1), Tp1(t2), v_4, v_3, v_1, v_2) -> Tp1(Bin(t1, t2))
+  InvAppendn(Pair(0, y)) -> Tp2(Nil, y)
+  InvAppendn(v_2) -> U_4(InvLetAppendn(v_2), v_2)
+  U_4(Tp2(v_1, x1), v_2) -> U_5(U_4(InvLetAppendn(v_1), v_1), v_2, v_1, x1)
+  U_5(Tp2(xs, y), v_2, v_1, x1) -> Tp2(Cons(x1, xs), y)
+  InvLetTreelist(Cons(n, rs)) -> Tp1(Pair(n, rs))
+  InvLetAppendn(Pair(v_1, Cons(x1, z))) -> U_6(InvInc(v_1), v_1, x1, z)
+  U_6(Tp1(n), v_1, x1, z) -> Tp2(Pair(n, z), x1)
+  InvInc(Cons(0, 1)) -> Tp1(1)
+  InvInc(Cons(1, xs)) -> Tp1(Cons(0, xs))
+  InvInc(Cons(0, v_1)) -> U_7(InvInc(v_1), v_1)
+  U_7(Tp1(xs), v_1) -> Tp1(Cons(1, xs))
+  U_4(InvLetAppendn(Pair(0, y)), Pair(0, y)) -> Tp2(Nil, y)
+  U_7(InvInc(1), 1) -> Tp1(1)
+  U_4(U_6(InvInc(0), 0, x1, z), Pair(0, Cons(x1, z))) -> Tp2(Nil, Cons(x1, z))
+  U_3(U_1(InvLetTreelist(Nil), Nil), U_1(InvLetTreelist(Nil), Nil), Cons(0, Nil), Pair(0, Nil), Nil, Nil) -> Tp1(Leaf)
+)
+E =
+[] 
+Success (4 steps).
+(5 times to call AProVE.)

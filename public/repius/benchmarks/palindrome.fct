@@ -1,0 +1,12 @@
+(define (palindrome xs)
+  (let ((ys) (psub xs (make nil)))
+    (return ys)))
+
+(define (psub xs ys)
+  (case xs
+    ((nil) (return ys))
+    ((cons x1 xs1)
+      (case (du (make tuple x1))
+        ((tuple x2 x3)
+          (let ((zs) (psub xs1 (make cons x2 ys)))
+            (return (make cons x3 zs))))))))

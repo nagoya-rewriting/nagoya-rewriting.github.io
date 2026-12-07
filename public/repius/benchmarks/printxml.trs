@@ -1,0 +1,25 @@
+(COMMENT from Gluck and Kawabe's paper)
+(COMMENT
+  The function print-xml prints given XML trees represented by an
+  internally labeled binary tree. Here, `printing' means that we
+  produce a list of open tags and close tags. Text nodes are ignored.
+)
+(COMMENT
+  datatype XmlTree = Leaf | Branch of string * XmlTree * XmlTree;
+  datatype XmlLabel = Open of string | Close of string;
+
+  fun prnxml cn t Leaf = (Close cn) :: t
+    | prnxml cn t (Branch(n,x1,x2)) =
+      (Open n) :: (prnxml n (prnxml cn t x2) x1);
+
+  fun printxml Leaf = []
+    | printxml (Branch(n,x1,x2)) = (Open n) :: (prnxml n (printxml x2) x1);
+)
+(VAR x y n x1 x2 n1 n2 cn t)
+(RULES
+  printxml(leaf) -> nil
+  printxml(branch(n,x1,x2)) -> cons(open(n),prnxml(n,printxml(x2),x1))
+
+  prnxml(cn,t,leaf) -> cons(close(cn),t)
+  prnxml(cn,t,branch(n,x1,x2)) -> cons(open(n),prnxml(n,prnxml(cn,t,x2),x1))
+)

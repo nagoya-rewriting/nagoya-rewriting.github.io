@@ -1,0 +1,17 @@
+(COMMENT
+  This is obtained from printsexp.trs by transforming pcar into tail
+  recusion. 
+)
+(VAR s t x y k)
+(RULES
+  printsexp(s) -> pcar_tail(nil,s,id)
+  pcar_tail(t,symbol(x),k) -> eval(k,cons(str(x),t))
+  pcar_tail(t,bot,k) -> eval(k,cons(left,cons(right,t)))
+  pcar_tail(t,node(x,y),k) -> pcar_tail(pcdr(t,y),x,cont(k))
+  pcdr(t,symbol(x)) -> cons(dot,cons(str(x),cons(right,t)))
+  pcdr(t,bot) -> cons(right,t)
+  pcdr(t,node(x,y)) -> pcar_tail(pcdr(t,y),x,id)
+
+  eval(id,x) -> x
+  eval(cont(k),x) -> eval(k,cons(left,x))
+)

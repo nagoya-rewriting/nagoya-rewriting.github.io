@@ -1,0 +1,24 @@
+THEORY arrays;
+LOGIC QF_INTARRAY;
+SOLVER arrsolver;
+
+SIGNATURE
+  sum4: IntArray * Int => result_sum4;
+  err_sum4: result_sum4;
+  ret_sum4: IntArray * Int => result_sum4;
+  u_1: IntArray * Int * result_sum4 => result_sum4;
+  u_2: IntArray * Int * Int => result_sum4;
+  !INTEGER;
+  !ARRAY!Int : IntArray;
+
+RULES
+  sum4(arr_1, k_1) -> ret_sum4(arr_1, 0) <-- [(k_1 <= 0)];
+  sum4(arr_1, k_1) -> u_1(arr_1, k_1, sum4(arr_1, (k_1 - 1))) <-- [(k_1 > 0)];
+  u_1(arr_1, k_1, ret_sum4(w_2, w_1)) -> u_2(w_2, k_1, w_1);
+  u_1(arr_1, k_1, err_sum4) -> err_sum4;
+  u_2(arr_1, k_1, w_1) -> ret_sum4(arr_1, (select(arr_1, (k_1 - 1)) + w_1)) <-- [(0 <= (k_1 - 1) < size(arr_1))];
+  u_2(arr_1, k_1, w_1) -> err_sum4 <-- [(0 > (k_1 - 1) \/ (k_1 - 1) >= size(arr_1))];
+
+QUERY simplification [sum4]
+
+END OF FILE
