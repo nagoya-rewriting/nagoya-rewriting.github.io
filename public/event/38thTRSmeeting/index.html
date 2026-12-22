@@ -1,0 +1,169 @@
+<!?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="ja" lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<link rel="index" href="index.html" />
+<link rev="made" href="index.html" />
+<link rel="stylesheet" href="global.css" type="text/css" media="all" />
+<link rel="shortcut icon" href="favicon.ico" />
+<title>38th TRS meeting</title>
+<style type="text/css">
+  table.Program { width: auto; }
+  .aux          { color: #a52a2a; }
+  .Program td   { padding-right: 1em; font-family: italic; }
+  .title        { color: blue; font-size: large; }
+  .tba          { color: blue; font-family: italic; }
+</style>
+</head>
+<body>
+
+<!--?php
+
+ function modtime($file) {
+   $filemod = filemtime($file);
+   $filemodtime = date("Y/m/d", $filemod);
+   return $filemodtime;
+ }
+
+ function modtime_en($file) {
+   $filemod = filemtime($file);
+   $progmod = filemtime("program.html");
+   if( $filemod > $progmod ){
+     $filemodtime = date("M d, Y", $filemod);
+   }else{
+     $filemodtime = date("M d, Y", $progmod);
+   }
+   return $filemodtime;
+ }
+
+  $filename = basename($_SERVER['SCRIPT_NAME']);
+  $filemodtime = modtime_en($filename);
+
+  Print("<i>Last modified: $filemodtime </i>\n");
+?-->
+<div class="content">
+<h2>38th TRS meeting</h2>
+
+<p><center>
+   April 2, 2013 -- April 4, 2013<br />
+   Kofu, Yamanashi<br />
+   <a href="https://www.nagoya.rewriting.jp/event/38thTRSmeeting/">
+   https://www.nagoya.rewriting.jp/event/38thTRSmeeting/</a>
+   </center></p>
+
+<h3>About TRS meeting</h3>
+
+<p>
+Term Rewriting Meeting (TRS Meeting) is a biannual informal workshop
+that aims at promoting the research on rewriting and related areas.
+Participants are requested to give a talk(s) of approximately 15 - 60
+minutes in English on their research activities. The subject of the talk
+may not be one's original result; for example, explaining an interesting
+paper is perfectly OK. (See Rewriting Researchers Forum for further
+information: <a href="http://www.jaist.ac.jp/~hirokawa/trs-meeting/">
+http://www.jaist.ac.jp/~hirokawa/trs-meeting/</a>)
+</p>
+
+<h3>Information</h3>
+<table summary="Infomation">
+<tr>
+  <td class="key">Date:</td>
+  <td>April 2 (Tue) - 4 (Thr), 2013</td>
+</tr><tr>
+  <td valign="top" class="key">Venue:</td>
+  <td><a href="http://www.yougai.co.jp/">Ryokan Yogai</a>, Sekisuiji Onsen
+      (<a href="http://www.yougai.co.jp/">http://www.yougai.co.jp/)</a> <br />
+      Kofu, Yamanashi
+</td>
+</tr>
+</table>
+
+<h3>Access Information</h3>
+
+<p>Pick up bus will be arranged at Kofu station on 14:15</p>
+<!--
+
+<p>Please see <a href="https://www.nagoya.rewriting.jp/access-en.html">Access Information</a>.</p>
+-->
+
+<!-- PROGRAM  --->
+<h3>Program</h3>
+
+<ul>
+<li>Summary
+    <table summary="Infomation">
+    <tr>
+      <td class="key">Opening:</td>
+      <td>15:00 on April 2 (Tue)</td>
+    </tr><tr>
+      <td class="key">Closing:</td>
+      <td>noon on April 4 (Thr)</td>
+    </tr>
+    </table>
+</li>
+<li><a href="program.html">Detailed program</a>
+</li>
+</ul>
+
+<!?php
+  readfile("program.html");
+?>
+
+<h3>Participants</h3>
+
+<ul>
+<li>Yuki Chiba (JAIST)
+<li>Nao Hirokawa (JAIST)</li>
+<li>Koji Iwanuma (Univ. of Yamanashi)</li>
+<li>Aart Middeldorp (Univ. of Innsbruck / JAIST)</li>
+<li>Hidetomo Nabeshima (Univ. of Yamanashi)</li>
+<li>Mizuhito Ogawa (JAIST)</li>
+<li>Michio Oyamaguchi (Nagoya Univ.)</li>
+<li>Masahiko Sakai (Nagoya Univ.)</li>
+<li>Christian Sternagel (JAIST)</li>
+<li>Van Khanh To (JAIST)</li>
+<li>Akihisa Yamada (Nagoya Univ.)</li>
+</li>
+</ul>
+
+
+
+<h3>Registration</h3>
+
+<p>
+Please send the registration form below to Hidetomo Nabeshima and
+Masahiko Sakai 
+(mail: <i><span>nabesima</span> at <span>yamanashi.ac.jp</span></i>,
+ mail: <i><span>sakai</span> at <span>is.nagoya-u.ac.jp</span></i>) no
+later than <b>February 28</b>.  Registrations after this date will also be
+accepted only if room capacity is allowed.
+<pre>
+----------------------------------------------------------------------
+                Registration Form of 38th TRS meeting
+
+name:
+affiliation:
+
+title of talk *:
+approximate duration of talk * (in minutes):
+preference on your room: [A single room is prefered / A shared room is acceptable](choose one)
+
+(In case of partial participation, please contact us)
+----------------------------------------------------------------------
+</pre>
+The items marked with * can be sent later.
+</p>
+
+<h3>Contact</h3>
+Hidetomo Nabeshima 
+(mail: <i><span>nabesima</span> at <span>yamanashi.ac.jp</span></i>)<br />
+Masahiko Sakai 
+(mail: <i><span>sakai</span> at <span>is.nagoya-u.ac.jp</span></i>)
+
+
+</div>
+</body>
+</html>

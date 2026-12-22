@@ -1,0 +1,59 @@
+========================================================================
+
+                CALL FOR PARTICIPATION
+
+                   35th TRS Meeting
+    https://www.nagoya.rewriting.jp/event/35thTRSmeeting/
+
+                    Nagoya, Aichi
+
+* About TRS Meeting
+
+  The TRS meetings are biannual informal workshops aiming to promote
+  research on rewriting and related areas (e.g. term rewriting, lambda
+  calculi, ...). Participants are required to give a talk(s) of
+  approximately 15 - 60 minutes in English. The subject of the talk is
+  not restricted to one's own research; it's perfectly OK to explain
+  another paper in the field of rewriting. Please see the web site for
+  TRS meeting (http://www.jaist.ac.jp/~hirokawa/trs-meeting/) for more
+  info. 
+
+* Information
+
+  Date:  September 12 (Mon) - 14 (Wed), 2011
+  Venue: Room 588, 5F in IB (Integrated Building) south building
+         Nagoya University Higashiyama Campus
+         Furo-cho, Chikusa-ku, 464-8603 Nagoya, Japan
+
+* Program (tentative)
+
+  Opening: afternoon on Sept. 12
+  Closing: noon on Sept. 14
+  Banquet: 18:30 on Sept. 13, at Shirakawa (Imaike Gas Building)
+           http://www.hitsumabushi.jp/imaike.htm
+
+* Accommodation
+
+  All participants are kindly requested to book their own
+  accommodation. 
+
+* Registration
+
+  Please send the following registration form to Naoki Nishida
+  (nishida @ is.nagoya-u.ac.jp) by September 2, 2011: 
+
+-----------------------------------------------------------------------
+           Registration Form for the 35th TRS meeting
+
+  Name: 
+  Affiliation: 
+
+  Title of talk: 
+  Approximate duration of talk:
+
+  Will you attend the banquet? yes/no
+
+-----------------------------------------------------------------------
+The title and duration can be sent later.
+
+========================================================================

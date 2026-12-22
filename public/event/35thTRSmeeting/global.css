@@ -1,0 +1,93 @@
+body {
+  padding-left: 1em;
+  padding-right: 1em;
+  font-family: Helvetica,sans-serif;
+}
+
+h1 {
+  color: #66a;
+  font-size: x-large;
+  text-align: right;
+  padding-right: 4ex;
+  margin-bottom: 0;
+}
+
+h2 {
+  color: #44f;
+  background: white;
+  text-align: center;
+  font-size: x-large;
+}
+
+h3 {
+  color: #a00;
+  background: white;
+  font-size: large;
+}
+
+.weak {
+  color: #555;
+  background: white;
+}
+
+.weak h3 {
+  color: #a55;
+  background: white;
+}
+
+.header {
+  width: 100%;
+  border-bottom: 1px solid #ccc;
+  margin-bottom: 1em;
+}
+
+
+table.menu {
+  padding-left: 4em;
+  padding-right: 4em;
+  font-weight: bold;
+  text-align: left;
+}
+
+.menu td {
+  padding-left: 1em;
+  padding-right: 1em;
+}
+.menu td.key {
+  color: gray;
+  display: none;
+  text-align: right;
+}
+
+.menu td.language {
+  padding-left: 5em;
+}
+
+td.selected {
+  color: #a00;
+}
+
+.content {
+  padding-left: 1em;
+  padding-right: 1em;
+  clear: right;
+  width: 100%;
+}
+
+.content table { 
+  width: 98%; 
+  padding: 0 0 0 0;
+  margin: 1em 1em 1em 1em; 
+}
+.content td     { 
+  vertical-align: top; 
+}
+
+.content td.key { 
+  width: 15%;
+}
+
+.role { 
+  font-size: small;
+  color: gray; 
+}
